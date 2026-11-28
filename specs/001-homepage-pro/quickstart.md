@@ -1,0 +1,66 @@
+# Quickstart: valider la page d'accueil
+
+Guide de validation de bout en bout. Les commandes sont celles prévues par ce plan ; elles
+n'existeront qu'après l'implémentation.
+
+## Prérequis
+
+- Node.js ≥ 22 et npm.
+- Spec Kit installé (voir `README.md`), uniquement pour le workflow de spécification.
+- Une adresse e-mail de contact, pour la production.
+
+## Installation
+
+```sh
+npm install
+cp .env.example .env
+```
+
+Renseigner `PUBLIC_CONTACT_EMAIL` et `SITE_URL` dans `.env`, et créer `.identity-denylist` (ignoré par
+git) avec les termes à ne jamais publier, un par ligne.
+
+## Développement
+
+```sh
+npm run dev
+```
+
+Résultat attendu : la page s'ouvre sur `http://localhost:4321`. Sans adresse renseignée, un libellé
+provisoire est affiché à la place du lien de contact.
+
+## Validation complète
+
+```sh
+npm run check
+```
+
+Enchaîne le build de production, les contrôles de contraste et d'images, les tests unitaires et E2E.
+Résultat attendu : code de sortie 0, aucun avertissement de build.
+
+```sh
+npm run lhci
+```
+
+Résultat attendu : score ≥ 95 sur les quatre catégories, LCP < 1,5 s, CLS = 0.
+
+## Scénarios manuels
+
+1. **Identité (US1)** : ouvrir la page sur un écran de 375 px puis de 1440 px ; « Kinobo », le titre, la
+   localisation et l'accroche sont visibles sans défilement.
+2. **Contact (US2)** : activer le bouton de contact en haut, puis en bas ; un nouveau message adressé
+   à l'adresse configurée s'ouvre. L'adresse est visible en clair.
+3. **Parcours (US3)** : retrouver expertise par domaines, expériences, formation, contributions open
+   source ; vérifier que chaque lien externe s'ouvre.
+4. **Accessibilité (US4)** : parcourir la page au clavier seul ; passer le système en thème sombre
+   puis en mouvement réduit et vérifier le rendu.
+5. **Sans JavaScript** : désactiver JavaScript ; tout le contenu et le lien de contact fonctionnent.
+6. **Build sans adresse** : lancer le build de production sans `PUBLIC_CONTACT_EMAIL` ; il doit
+   échouer avec un message explicite.
+7. **Partage** : coller l'URL déployée dans un aperçu LinkedIn ; titre, description et image sont
+   corrects.
+8. **Vie privée** : dans les outils du navigateur, aucun cookie et aucune requête vers un domaine
+   tiers.
+9. **Pseudonymat (SC-008)** : `npm run check` exécute `check-identity` ; il doit échouer si l'un des
+   termes de `.identity-denylist` est ajouté volontairement dans le contenu.
+10. **Déploiement** : après achat de `kinobo.dev` et configuration DNS, vérifier que le site répond
+    en HTTPS sur le domaine et que l'adresse `*.github.io` redirige vers lui.

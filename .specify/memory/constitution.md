@@ -23,18 +23,29 @@ Pratiques et SEO. Les seuils suivants MUST être respectés : LCP < 1,5 s, CLS =
 
 Justification : la performance est la première vitrine de la qualité d'ingénierie.
 
-### III. Accessibilité (WCAG 2.1 AA) et sémantique HTML
-Le site MUST être conforme au niveau WCAG 2.1 AA.
+### III. Accessibilité (RGAA niveau AA) et sémantique HTML
+Le site MUST être conforme au RGAA (référentiel général d'amélioration de l'accessibilité), niveau
+AA, ce qui inclut le niveau WCAG 2.1 AA. Le RGAA ne s'impose pas légalement à ce site privé ; il est
+retenu comme exigence du projet.
 
 - Le balisage MUST utiliser les éléments HTML5 sémantiques (`<header>`, `<main>`, `<nav>`,
-  `<article>`, `<section>`, `<footer>`).
-- La navigation MUST être entièrement utilisable au clavier, avec indicateurs de focus visibles.
-- Le contraste du texte courant MUST être ≥ 4,5:1, en mode clair comme en mode sombre.
+  `<article>`, `<section>`, `<footer>`), avec une langue déclarée, un titre de page unique et des
+  titres hiérarchisés.
+- La navigation MUST être entièrement utilisable au clavier, avec des indicateurs de focus visibles
+  qu'aucun élément fixe ne masque, et un lien d'évitement.
+- Le contraste du texte courant MUST être ≥ 4,5:1 et celui des composants d'interface ≥ 3:1, en mode
+  clair comme en mode sombre ; l'information MUST NOT être portée par la couleur seule.
+- Le contenu MUST rester lisible et complet à 200 % d'agrandissement du texte, à 320 px de large,
+  avec un espacement du texte modifiable et en mode de contraste forcé.
 - Les images informatives MUST avoir un `alt` descriptif ; les images décoratives MUST avoir
-  `alt=""`.
+  `alt=""` ou être masquées aux technologies d'assistance.
+- Une déclaration d'accessibilité MUST figurer sur le site : état de conformité, date de
+  l'évaluation, méthode, limites connues, moyen de signaler un défaut et voies de recours.
+- Les critères RGAA applicables MUST être vérifiés avant livraison par un audit automatisé (axe) et
+  une revue manuelle (clavier, lecteur d'écran), dont le résultat alimente la déclaration.
 
 Justification : standard professionnel non négociable, qui améliore aussi le SEO et l'expérience
-globale.
+globale ; le RGAA est le référentiel français de référence.
 
 ### IV. Typage fort et qualité du code
 TypeScript MUST être en `strict: true`, sans `any` implicite ni explicite.
@@ -93,6 +104,25 @@ La documentation MUST être tenue à jour dans la même PR que le changement qui
 Justification : une documentation périmée est pire qu'une documentation absente, et un portfolio
 d'ingénieur est jugé aussi sur sa reproductibilité.
 
+### IX. Écoconception et sobriété (RGESN)
+Le site MUST respecter le RGESN (référentiel général d'écoconception de services numériques),
+appliqué avec proportion à un site statique. Le RGESN ne s'impose pas légalement à ce site privé ; il
+est retenu comme exigence du projet.
+
+- Les contenus et fonctionnalités MUST se limiter à ce qui sert l'objectif du site ; aucune vidéo ni
+  lecture automatique ; aucun motif trompeur.
+- Aucun script ni service tiers MUST être chargé ; les polices, images et icônes MUST être servies
+  par le site lui-même, en nombre et en poids limités.
+- Le chargement initial d'une page MUST transférer au plus 150 Ko, en au plus 10 requêtes, dont aucune
+  vers un tiers. Une page qui dépasse ce budget MUST faire l'objet d'une dérogation écrite (workflow).
+- Le contenu MUST rester accessible sans JavaScript et se dégrader proprement sur un navigateur ou un
+  appareil ancien.
+- Une déclaration de sobriété MUST accompagner la déclaration d'accessibilité : état de conformité au
+  RGESN, date, méthode et mesure EcoIndex (classe A visée), relevée après chaque changement majeur.
+
+Justification : la sobriété est une qualité d'ingénierie, réduit l'impact environnemental et
+améliore la performance perçue.
+
 ## Quality Gates
 
 Aucune fonctionnalité n'est terminée tant que les vérifications automatisées ne passent pas :
@@ -101,7 +131,10 @@ Aucune fonctionnalité n'est terminée tant que les vérifications automatisées
 - Les tests unitaires MUST couvrir la logique métier (validation des schémas de contenu et de
   la configuration, construction du lien de contact, tri/filtrage de projets).
 - Des tests E2E MUST couvrir les parcours critiques (navigation, accès au contact par e-mail via le lien `mailto:`).
-- Les seuils des principes II et III MUST être vérifiés (Lighthouse ≥ 95, WCAG 2.1 AA).
+- Les seuils des principes II et III MUST être vérifiés (Lighthouse ≥ 95, RGAA AA : axe et revue
+  manuelle).
+- Le budget du principe IX (poids, requêtes, absence de tiers) MUST être contrôlé automatiquement ;
+  la revue RGESN MUST être consignée dans la déclaration de sobriété.
 - La documentation MUST refléter le changement livré (principe VIII).
 
 ## Workflow de développement
@@ -119,7 +152,8 @@ Cette constitution prévaut sur toute autre pratique du projet.
 - **Versionnage** (SemVer) : MAJOR pour un retrait ou une redéfinition incompatible d'un principe ;
   MINOR pour un principe ou une section ajouté ou matériellement étendu ; PATCH pour une
   clarification ou correction de forme.
-- **Conformité** : chaque spec, plan et revue de PR MUST vérifier le respect des principes ; toute
+- **Conformité** : chaque spec, plan et revue de PR MUST vérifier le respect des principes, y compris le RGAA
+  (principe III) et le RGESN (principe IX) ; toute
   complexité ajoutée MUST être justifiée au regard du principe I.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 1.3.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

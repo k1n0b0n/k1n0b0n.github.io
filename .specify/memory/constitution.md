@@ -1,0 +1,110 @@
+# Kobbo Constitution
+
+Portfolio et site professionnel d'ingénieur web.
+
+## Core Principles
+
+### I. Simplicité d'abord (YAGNI)
+Le rendu statique (SSG) ou hybride léger MUST être le choix par défaut. Aucun JavaScript côté
+client MUST être introduit pour du contenu purement éditorial ou de présentation. Les composants
+serveur/statiques MUST être la norme ; l'interactivité client MUST être réservée aux composants qui
+l'exigent réellement (filtres dynamiques, formulaire de contact, changement de thème).
+
+Justification : un portfolio d'ingénieur démontre la maîtrise technique par la sobriété et la
+rapidité, pas par la sur-ingénierie.
+
+### II. Performance et Core Web Vitals (budget strict)
+Chaque page MUST atteindre un score Lighthouse ≥ 95 en Performance, Accessibilité, Bonnes
+Pratiques et SEO. Les seuils suivants MUST être respectés : LCP < 1,5 s, CLS = 0, INP < 100 ms.
+
+- Les images MUST utiliser un format moderne (WebP/AVIF), porter des attributs `width` et `height`
+  explicites et être chargées en `lazy` sous la ligne de flottaison.
+- Aucune bibliothèque lourde MUST être ajoutée sans justification écrite de son poids dans le bundle.
+
+Justification : la performance est la première vitrine de la qualité d'ingénierie.
+
+### III. Accessibilité (WCAG 2.1 AA) et sémantique HTML
+Le site MUST être conforme au niveau WCAG 2.1 AA.
+
+- Le balisage MUST utiliser les éléments HTML5 sémantiques (`<header>`, `<main>`, `<nav>`,
+  `<article>`, `<section>`, `<footer>`).
+- La navigation MUST être entièrement utilisable au clavier, avec indicateurs de focus visibles.
+- Le contraste du texte courant MUST être ≥ 4,5:1, en mode clair comme en mode sombre.
+- Les images informatives MUST avoir un `alt` descriptif ; les images décoratives MUST avoir
+  `alt=""`.
+
+Justification : standard professionnel non négociable, qui améliore aussi le SEO et l'expérience
+globale.
+
+### IV. Typage fort et qualité du code
+TypeScript MUST être en `strict: true`, sans `any` implicite ni explicite.
+
+- Les données externes (CMS, fichiers Markdown/MDX, formulaires) MUST être validées par des schémas
+  typés (ex. Zod).
+- Les composants MUST être petits, réutilisables et à responsabilité unique.
+- Le linting et le formatage MUST passer sans erreur avant tout commit.
+
+Justification : maintenabilité à long terme et suppression des erreurs d'exécution évitables.
+
+### V. SEO technique et découvrabilité
+Chaque page publique MUST être indexable, auto-descriptive et optimisée pour le partage social.
+
+- Chaque page MUST porter `<title>`, `<meta name="description">`, URL canonique, Open Graph et
+  Twitter Cards dynamiques.
+- `sitemap.xml` et `robots.txt` MUST être générés automatiquement.
+- Les données structurées JSON-LD MUST être présentes : `Person`, `WebSite`, et `Article` pour les
+  billets techniques.
+
+Justification : le site est le point d'entrée principal pour recruteurs, clients et pairs.
+
+### VI. Sécurité et protection des données (RGPD)
+Aucun secret MUST être exposé côté client ; la collecte de données personnelles MUST être minimale
+(Privacy by Design).
+
+- Les clés API (envoi d'e-mails, webhooks) MUST rester côté serveur ou dans des variables
+  d'environnement.
+- Les formulaires MUST avoir une protection anti-spam (honeypot ou rate-limiting) et une validation
+  stricte des entrées côté serveur.
+- La mesure d'audience MUST utiliser un outil sans cookies conforme RGPD (ex. Plausible, Umami),
+  de sorte qu'aucune bannière de cookies ne soit nécessaire.
+
+Justification : protéger l'infrastructure et respecter la vie privée des visiteurs.
+
+### VII. Design system et responsive
+L'approche MUST être Mobile-First et respecter `prefers-color-scheme` et `prefers-reduced-motion`.
+
+- Le design system MUST reposer sur des tokens CSS cohérents (espacements, typographie, couleurs).
+- Les animations complexes MUST être désactivées lorsque `prefers-reduced-motion` est actif.
+
+Justification : lisibilité irréprochable sur mobile (consultation fréquente depuis un lien LinkedIn
+ou CV) comme sur grand écran.
+
+## Quality Gates
+
+Aucune fonctionnalité n'est terminée tant que les vérifications automatisées ne passent pas :
+
+- Le build de production MUST s'achever sans avertissement ni erreur de type.
+- Les tests unitaires MUST couvrir la logique métier (validation de formulaire, tri/filtrage de
+  projets).
+- Des tests E2E MUST couvrir les parcours critiques (navigation, envoi du formulaire de contact).
+- Les seuils des principes II et III MUST être vérifiés (Lighthouse ≥ 95, WCAG 2.1 AA).
+
+## Workflow de développement
+
+- Les commits MUST suivre Conventional Commits, en mode impératif.
+- Aucun code commenté mort, `console.log` ni `var_dump` MUST subsister dans un commit.
+- Toute dérogation à un principe MUST être justifiée par écrit dans la spec ou la PR concernée.
+
+## Governance
+
+Cette constitution prévaut sur toute autre pratique du projet.
+
+- **Amendement** : toute modification MUST passer par `/speckit-constitution`, être documentée
+  (motif, principes touchés) et relue avant fusion.
+- **Versionnage** (SemVer) : MAJOR pour un retrait ou une redéfinition incompatible d'un principe ;
+  MINOR pour un principe ou une section ajouté ou matériellement étendu ; PATCH pour une
+  clarification ou correction de forme.
+- **Conformité** : chaque spec, plan et revue de PR MUST vérifier le respect des principes ; toute
+  complexité ajoutée MUST être justifiée au regard du principe I.
+
+**Version**: 1.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

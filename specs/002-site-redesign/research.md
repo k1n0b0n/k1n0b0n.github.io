@@ -43,22 +43,22 @@ Aucune ligne `NEEDS CLARIFICATION` ne subsistait. Les décisions fixent les choi
 - **Alternatives considered**: menu hamburger avec `<details>` (ne se referme pas après un clic sur une
   ancre sans JavaScript) ; liste d'ancres défilante sur mobile (encombre l'en-tête fixe).
 
-## D4. Révélation au défilement en CSS
+## D4. Un seul moment de mouvement : la cascade des tuiles
 
-- **Decision**: animations liées au défilement (`animation-timeline: view()`) uniquement sous
-  `@supports` et `prefers-reduced-motion: no-preference`. Amplitude faible (léger décalage vertical et
-  opacité de 0,6 à 1). Sans support ou en mouvement réduit : aucune animation, contenu visible.
-- **Rationale**: effet « moderne » sans JavaScript ; le contenu n'est jamais masqué en l'absence
-  d'animation (FR-012) ; RGESN : pas de boucle ni de calcul permanent.
-- **Alternatives considered**: IntersectionObserver (JavaScript, écarté) ; animations toujours actives
-  (contraire au mouvement réduit).
+- **Decision** (révisée après validation de `design-direction.md`) : **aucune révélation par section**
+  (tic de page générée). Un seul moment orchestré : au chargement, les tuiles du pavage se posent en
+  cascade (≈ 700 ms, une fois, CSS pur), uniquement sous `prefers-reduced-motion: no-preference`.
+  Les tuiles restent visibles sans animation. Le survol agit sur la couleur seulement (120 à 180 ms).
+- **Rationale**: un moment fort vaut mieux que des effets partout ; le contenu n'est jamais masqué
+  (FR-012) ; RGESN : pas de boucle ni de calcul permanent ; l'animation ne porte aucun texte.
+- **Alternatives considered**: animation liée au défilement par section (écartée : générique) ;
+  IntersectionObserver (JavaScript, écarté) ; animations toujours actives (contraire au mouvement réduit).
 
 ## D5. Typographie et poids
 
-- **Decision**: au plus deux fichiers de police auto-hébergés, au plus 90 Ko au total. Départ :
-  la police variable actuelle pour le texte ; une police d'affichage ou à chasse fixe pour les titres
-  et étiquettes uniquement si la direction de design la justifie, en sous-ensemble latin. Une seule
-  précharge, celle de la police du titre.
+- **Decision** (révisée après validation) : **Geist variable seule** (≈ 29 Ko, sous-ensemble latin,
+  `@fontsource-variable/geist`), graisses 400 et 500, chiffres tabulaires ; Inter est retirée. Pas de
+  police à chasse fixe. Une seule précharge.
 - **Rationale**: RGESN (peu de polices et de graisses), LCP, budget de 150 Ko. Les références utilisent
   trois ou quatre familles, ce qui dépasserait le budget.
 - **Alternatives considered**: polices système seules (le plus léger, moins distinctif) ; polices

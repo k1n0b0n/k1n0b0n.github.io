@@ -32,6 +32,7 @@ et le sur-mesure. Aucun fait absent du CV ni des indications de l'utilisateur.
 | Champ        | Type  | Règle de validation                                                                |
 | ------------ | ----- | ---------------------------------------------------------------------------------- |
 | `remoteNote` | texte | non vide, ≤ 60 caractères ; affiché avec la localisation, de façon discrète       |
+| `since`      | entier | année à 4 chiffres ; début de l'activité professionnelle (cartouche de l'accueil) |
 
 ## ExpertiseDomain (contenu ajouté)
 

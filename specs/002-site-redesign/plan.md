@@ -47,8 +47,8 @@ Garde-fous, qui priment sur les suggestions des skills :
 
 **Language/Version**: TypeScript 6 en `strict`, Node.js ≥ 22 (inchangé)
 
-**Primary Dependencies**: Astro 7, `@astrojs/sitemap`, police variable auto-hébergée existante ; une
-seconde police auto-hébergée seulement si la direction de design le justifie (voir budget). Aucune
+**Primary Dependencies**: Astro 7, `@astrojs/sitemap`, police variable auto-hébergée existante ; Geist
+variable seule (Inter retirée), validée par `design-direction.md`. Aucune
 nouvelle dépendance d'exécution : le motif est généré par un petit module TypeScript au build.
 
 **Storage**: fichiers YAML validés par Zod (inchangé), avec 3 nouvelles collections
@@ -77,7 +77,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 | Principe | Verdict | Justification |
 | -------- | ------- | ------------- |
-| I. Simplicité (YAGNI) | Pass | Rendu statique, **aucun JavaScript ajouté** : en-tête fixe, révélation au défilement et motif sont en HTML, CSS et SVG ; le motif dynamique est reporté à la spec 003 |
+| I. Simplicité (YAGNI) | Pass | Rendu statique, **aucun JavaScript ajouté** : en-tête fixe, cascade des tuiles et motif sont en HTML, CSS et SVG ; le motif dynamique est reporté à la spec 003 |
 | II. Performance | Pass | Budgets explicites (150 Ko, 10 requêtes) vérifiés par `check-budget` ; Lighthouse et LCP en gate ; une seule précharge de police |
 | III. Accessibilité | Pass | RGAA AA (FR-017) : contrastes pour les deux thèmes, focus non masqué (`scroll-padding`), contraste forcé, mouvement réduit ; axe + revue manuelle |
 | IV. Typage et qualité | Pass | Nouvelles collections validées par Zod ; générateur de motif typé et testé |
@@ -139,7 +139,7 @@ src/
 └── styles/
     ├── tokens.css            # deux thèmes, échelles de couleur, typographie, espacements
     ├── global.css            # base, focus, mouvement réduit, contraste forcé, scroll-padding
-    └── motion.css            # révélation au défilement, sous @supports et no-preference
+    └── motion.css            # survols, cascade des tuiles sous no-preference
 scripts/
 ├── check-contrast.mjs        # étendu aux nouveaux jetons, deux thèmes
 ├── check-budget.mjs          # poids et requêtes du chargement initial (RGESN)

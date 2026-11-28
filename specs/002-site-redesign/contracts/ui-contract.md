@@ -64,9 +64,9 @@ Aucune couleur écrite en dur hors de `tokens.css`.
 
 ## Mouvement
 
-- Révélation au défilement : uniquement sous `@supports (animation-timeline: view())` et
-  `prefers-reduced-motion: no-preference`, amplitude faible, contenu visible sans animation.
-- Aucune boucle d'animation, aucune animation au chargement, aucun défilement détourné.
+- Un seul moment : cascade des tuiles du motif au chargement, une fois, sous
+  `prefers-reduced-motion: no-preference`, contenu visible sans animation.
+- Aucune révélation par section, aucune boucle, aucun défilement détourné ; survol sur la couleur seulement.
 
 ## Budgets (chargement initial de `/`)
 
@@ -75,7 +75,7 @@ Aucune couleur écrite en dur hors de `tokens.css`.
 | Poids transféré (compressé)     | ≤ 150 Ko        | `check-budget`, Lighthouse    |
 | Requêtes                        | ≤ 10            | `check-budget`                |
 | Requêtes vers un tiers          | 0               | `check-budget`, E2E vie privée |
-| Fichiers de police              | ≤ 2, ≤ 90 Ko    | `check-budget`                |
+| Fichiers de police              | 1 (Geist), ≤ 90 Ko | `check-budget`             |
 | Lighthouse (4 catégories)       | ≥ 95            | `npm run lhci`                |
 | LCP / CLS / TBT                 | < 1,5 s / 0 / < 200 ms | `npm run lhci`         |
 | JavaScript exécuté              | 0 octet         | E2E vie privée                |

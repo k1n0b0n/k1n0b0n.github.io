@@ -62,8 +62,8 @@ Résultat attendu : score ≥ 95 sur les quatre catégories, LCP < 1,5 s, CLS = 
    tiers.
 9. **Pseudonymat (SC-008)** : `npm run check` exécute `check-identity` ; il doit échouer si l'un des
    termes de `.identity-denylist` est ajouté volontairement dans le contenu.
-10. **Déploiement** : après achat de `kinobo.dev` et configuration DNS, vérifier que le site répond
-    en HTTPS sur le domaine et que l'adresse `*.github.io` redirige vers lui.
+10. **Déploiement** : vérifier que `https://k1n0b0n.github.io` répond en HTTPS avec le bon contenu
+    et que l'ancien sous-domaine `kinobo.kobbo.fr` ne résout plus vers GitHub Pages.
 
 ## Résultats de la validation locale (2026-11-28)
 
@@ -78,7 +78,7 @@ Résultat attendu : score ≥ 95 sur les quatre catégories, LCP < 1,5 s, CLS = 
 | 7. Partage LinkedIn | À faire après déploiement (balises vérifiées par `seo.spec.ts`) |
 | 8. Vie privée | OK : `privacy.spec.ts` (aucun cookie, aucune requête tierce) |
 | 9. Pseudonymat | OK : `check-identity` échoue quand un terme interdit est injecté |
-| 10. Déploiement | À faire après l'achat de `kinobo.dev` et la configuration DNS |
+| 10. Déploiement | À valider après le passage en site utilisateur (voir ci-dessous) |
 
 Mesures Lighthouse (mobile) : performance 1, accessibilité 1, bonnes pratiques 0,96, SEO 1,
 LCP ≈ 0,9 s, CLS 0, TBT 0 ms, 57 Ko. Bureau : mêmes scores, LCP ≈ 0,25 s.

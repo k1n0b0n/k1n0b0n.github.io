@@ -66,7 +66,7 @@ villes et périodes restent nommés ; ils ne doivent contenir aucun terme interd
 | Champ | Source | Règle |
 |-------|--------|-------|
 | `email` | `PUBLIC_CONTACT_EMAIL` | adresse valide ; sans terme interdit ; obligatoire au build de production ; en développement, absence tolérée avec libellé provisoire |
-| `siteUrl` | `SITE_URL` | URL `https` du domaine personnalisé ; obligatoire en production ; sert aux canoniques, sitemap et aperçus |
+| `siteUrl` | `SITE_URL` | URL `https` du site ; obligatoire en production ; sert aux canoniques, sitemap et aperçus |
 
 Le lien est construit par `lib/contact.ts` : `mailto:<email>?subject=<sujet encodé>`.
 

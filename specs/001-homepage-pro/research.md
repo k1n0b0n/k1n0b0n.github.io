@@ -77,27 +77,27 @@ fixent les choix ouverts du plan.
 
 ## D9. Hébergement et déploiement
 
-- **Decision**: GitHub Pages, déployé par un workflow GitHub Actions (artefact Pages officiel) à
-  chaque fusion sur `main`, après build et checks. Le fichier `public/CNAME` porte `kinobo.dev`.
-- **Rationale**: choix imposé par la clarification ; le workflow réutilise les gates du principe
-  « Quality Gates » avant toute publication. GitHub Pages n'accepte ni en-têtes ni redirections
-  serveur : tout doit venir des fichiers statiques (FR-015). Les actions tierces sont épinglées par
-  SHA.
-- **Alternatives considered**: branche `gh-pages` poussée à la main (non reproductible) ; autre
-  hébergeur (écarté par le choix de l'utilisateur).
+- **Decision**: GitHub Pages en **site utilisateur** : le dépôt s'appelle `k1n0b0n.github.io` et le
+  site est servi à `https://k1n0b0n.github.io`. Déploiement par un workflow GitHub Actions
+  (artefact Pages officiel) à chaque fusion sur `main`, après build et checks.
+- **Rationale**: choix de l'utilisateur ; le certificat HTTPS est fourni par GitHub, sans DNS ni
+  achat de domaine. Le workflow réutilise les gates du principe « Quality Gates » avant toute
+  publication. GitHub Pages n'accepte ni en-têtes ni redirections serveur : tout doit venir des
+  fichiers statiques (FR-015). Les actions tierces sont épinglées par SHA.
+- **Alternatives considered**: site de projet `k1n0b0n.github.io/<dépôt>` (impose un chemin de base
+  à gérer) ; domaine personnalisé `kinobo.dev` ou `kinobo.kobbo.fr` (essayés puis abandonnés) ;
+  branche `gh-pages` poussée à la main (non reproductible).
 
-## D9b. Domaine personnalisé
+## D9b. Adresse publique
 
-- **Decision**: `kinobo.kobbo.fr` pour l'instant (enregistrement `CNAME` vers `k1n0b0n.github.io.`), `kinobo.dev` à terme, pas encore acheté. Le DNS (enregistrements `A`/`AAAA` du domaine
-  apex vers GitHub Pages) et l'option « Enforce HTTPS » sont configurés une fois le domaine acquis.
-  Le workflow ne déploie en production qu'une fois le domaine renseigné dans `public/CNAME` et la
-  variable `SITE_URL` définie.
-- **Rationale**: le `.dev` est dans la liste de préchargement HSTS : HTTPS est imposé par les
-  navigateurs, ce qui convient (FR-015). GitHub redirige `*.github.io` vers le domaine
-  personnalisé (FR-016) tant que le CNAME est actif.
-- **Alternatives considered**: sous-domaine de `kobbo.fr` (fallback si `kinobo.dev` n'est pas
-  obtenu : seules `SITE_URL` et `CNAME` changent). Utiliser le domaine d'identité réelle (écarté par
-  FR-017).
+- **Decision**: `SITE_URL=https://k1n0b0n.github.io`, fourni par une variable du dépôt. Aucun
+  fichier `CNAME`. L'ancien enregistrement DNS `kinobo.kobbo.fr` doit être supprimé : un
+  `CNAME` vers `k1n0b0n.github.io` laissé sans dépôt associé permettrait à un tiers de revendiquer
+  ce sous-domaine.
+- **Rationale**: pas de domaine à acheter ni à configurer ; l'adresse est stable tant que le compte
+  existe. L'adresse contient l'identifiant GitHub, déjà lié au site (accepté).
+- **Alternatives considered**: reprendre un domaine personnalisé plus tard (seuls `SITE_URL` et un
+  fichier `CNAME` changent).
 
 ## D11. Contrôle du pseudonymat
 

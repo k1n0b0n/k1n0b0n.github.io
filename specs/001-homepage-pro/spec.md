@@ -12,14 +12,16 @@
 
 ### Session 2026-11-28
 
-- Q: Où le site sera-t-il hébergé ? → A: GitHub Pages, avec un domaine personnalisé.
+- Q: Où le site sera-t-il hébergé ? → A: GitHub Pages (remplacé plus bas : site utilisateur, sans
+  domaine personnalisé).
 - Q: Le nom réel apparaît-il sur le site ? → A: Non, pseudonyme partout (page, métadonnées, données
   structurées, aperçus de partage, domaine).
 - Q: Jusqu'où anonymiser le parcours ? → A: Seul le nom est retiré ; employeurs, rôles, villes et
   périodes restent nommés.
 - Q: Quel pseudonyme afficher ? → A: Kinobo.
-- Q: Quel nom de domaine ? → A: `kinobo.dev`, probable mais pas encore acheté ; en attendant,
-  `kinobo.kobbo.fr`.
+- Q: Quel nom de domaine ? → A: d'abord `kinobo.dev`, puis `kinobo.kobbo.fr` (remplacés plus bas).
+- Q: Domaine personnalisé ou adresse GitHub ? → A: Le site est la page GitHub de l'utilisateur,
+  `https://k1n0b0n.github.io`, sans domaine personnalisé.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -123,8 +125,8 @@ réduit activés au niveau système.
 - JavaScript désactivé : tout le contenu et l'action de contact restent disponibles.
 - Navigation vers une adresse inexistante du site : une page d'erreur claire propose de revenir à
   l'accueil.
-- Le domaine personnalisé est momentanément mal configuré ou son certificat n'est pas encore émis :
-  le site ne doit pas être annoncé ni partagé avant que le domaine réponde en HTTPS.
+- Un ancien nom de domaine (`kinobo.kobbo.fr`) a pointé vers GitHub Pages : son enregistrement DNS
+  MUST être supprimé, sinon un tiers pourrait le revendiquer sur son propre site.
 
 ## Requirements *(mandatory)*
 
@@ -155,10 +157,9 @@ réduit activés au niveau système.
 - **FR-014**: Le site MUST se limiter à cette page d'accueil et à une page d'erreur ; aucune autre
   page n'est incluse.
 - **FR-015**: Le site MUST être servi uniquement sous forme de fichiers statiques, sans composant
-  serveur, sur GitHub Pages, et être accessible exclusivement via le domaine personnalisé, en HTTPS.
-- **FR-016**: Toute adresse de l'ancien nom d'hébergement (`*.github.io`) MUST rediriger vers le
-  domaine personnalisé, et les URL canoniques, le plan du site et les aperçus de partage MUST
-  utiliser le domaine personnalisé.
+  serveur, sur GitHub Pages (site utilisateur `k1n0b0n.github.io`), en HTTPS.
+- **FR-016**: Les URL canoniques, le plan du site et les aperçus de partage MUST utiliser l'adresse
+  publique du site (`https://k1n0b0n.github.io`).
 - **FR-017**: Le nom réel du propriétaire MUST NOT apparaître dans la page, ses métadonnées, ses
   données structurées, ses aperçus de partage, son code source publié, l'adresse e-mail de contact,
   le nom de domaine ni les adresses des liens externes.
@@ -199,7 +200,7 @@ réduit activés au niveau système.
   sélectionné pour rester synthétique. Employeurs, rôles, villes et périodes sont conservés ; seul
   le nom du propriétaire est retiré. Le pseudonyme est « Kinobo ».
 - L'adresse e-mail de contact ne doit contenir aucun élément du nom réel (voir FR-017). Elle est
-  publique et affichée en clair : il s'agit d'un alias dédié sur le domaine du site (par exemple
+  publique et affichée en clair : il s'agit d'un alias dédié (par exemple
   `contact@kobbo.fr`), redirigé vers la vraie boîte et remplaçable si le spam devient gênant.
 - **L'adresse e-mail n'est pas encore fournie** : elle est traitée comme une donnée de configuration
   du site. La publication est conditionnée à sa fourniture ; d'ici là, la page affiche un état
@@ -208,11 +209,11 @@ réduit activés au niveau système.
   donnée collectée, conformément à la simplicité et à la confidentialité demandées.
 - La page est en français uniquement ; une version anglaise est hors périmètre.
 - Les mesures d'audience sont hors périmètre de cette fonctionnalité.
-- L'hébergement est GitHub Pages avec domaine personnalisé : pas d'en-têtes HTTP ni de règles de
-  redirection configurables côté serveur ; le comportement attendu doit être obtenu avec des
-  fichiers statiques seuls.
-- Le domaine actuel est `kinobo.kobbo.fr` ; le domaine visé à terme est `kinobo.dev`, pas encore
-  acheté. Le site n'est pas publié tant que le domaine n'est pas configuré ; changer de domaine ne
-  modifie que sa valeur de configuration.
+- L'hébergement est GitHub Pages en site utilisateur (dépôt `k1n0b0n.github.io`) : pas d'en-têtes
+  HTTP ni de règles de redirection configurables côté serveur ; le comportement attendu doit être
+  obtenu avec des fichiers statiques seuls.
+- L'adresse du site est `https://k1n0b0n.github.io`, dérivée du compte GitHub ; aucun domaine
+  personnalisé n'est utilisé. Passer plus tard à un domaine personnalisé ne modifierait que la valeur
+  de configuration `SITE_URL` et l'ajout d'un fichier `CNAME`.
 - Les photographies et visuels sont optionnels ; la page doit rester efficace sans photo.
 - Un téléchargement du CV en PDF est hors périmètre pour cette première version.

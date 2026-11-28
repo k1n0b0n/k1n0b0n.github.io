@@ -7,7 +7,7 @@
 ## Summary
 
 Une page d'accueil statique en français (plus une page 404), publiée sous le pseudonyme « Kinobo »
-sur GitHub Pages avec le domaine `kinobo.dev`, qui présente le profil, l'expertise, le parcours et
+sur GitHub Pages (`https://k1n0b0n.github.io`), qui présente le profil, l'expertise, le parcours et
 les contributions open source, avec une action de contact par `mailto:` en haut et en bas
 de page. Le nom réel n'apparaît nulle part et un contrôle automatisé le garantit. Approche : site
 Astro généré statiquement, zéro JavaScript côté client par défaut, contenu
@@ -29,7 +29,7 @@ repris (Playwright, axe, Lighthouse CI) pour tenir les seuils de la constitution
 Lighthouse CI (seuils ≥ 95 et Core Web Vitals)
 
 **Target Platform**: navigateurs modernes mobile et bureau ; hébergement GitHub Pages (fichiers
-statiques, HTTPS, domaine personnalisé `kinobo.dev`)
+statiques, HTTPS, site utilisateur `k1n0b0n.github.io`)
 
 **Project Type**: site web statique mono-projet
 
@@ -102,7 +102,6 @@ src/
     ├── tokens.css            # couleurs, espacements, typographie, thèmes
     └── global.css
 public/
-├── CNAME                     # kinobo.dev
 ├── robots.txt
 └── og-image.png
 .github/

@@ -47,7 +47,7 @@ jobs:
       CI: 'true'
       IDENTITY_DENYLIST: ${{ secrets.IDENTITY_DENYLIST }}
       # Vraies valeurs : variables du dépôt (Settings > Secrets and variables > Actions > Variables).
-      # Le build échoue si elles sont absentes : rien n'est publié tant que le domaine n'est pas prêt.
+      # Le build échoue si elles sont absentes : rien n'est publié tant que la configuration n'est pas prête.
       SITE_URL: ${{ vars.SITE_URL }}
       PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
     steps:

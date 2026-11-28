@@ -224,6 +224,6 @@ T031 src/components/Education.astro + OpenSource.astro + Links.astro
 
 ### Notes
 
-- Ne publier qu'une fois l'adresse e-mail fournie et les variables du dépôt définies ; supprimer l'ancien enregistrement DNS `kinobo.kobbo.fr`
+- Ne publier qu'une fois l'adresse e-mail fournie et les variables du dépôt définies ; supprimer tout ancien enregistrement DNS de test
 - Aucune tâche ne doit écrire le nom réel dans le dépôt, y compris dans les tests (T009, T043 utilisent des valeurs fictives)
 - Valider avec `npm run check` avant chaque commit

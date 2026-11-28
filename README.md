@@ -83,9 +83,9 @@ Le workflow `.github/workflows/deploy.yml` vérifie (`npm run check`, `npm run l
 
 Si `SITE_URL` ou `PUBLIC_CONTACT_EMAIL` manque, le build de déploiement échoue et rien n'est publié.
 
-**Supprimer l'ancien DNS** : l'enregistrement `CNAME` `kinobo` de la zone `kobbo.fr` (créé pour un
-essai) doit être supprimé. Laissé vers `k1n0b0n.github.io`, il permettrait à un tiers de revendiquer
-ce sous-domaine.
+**Pas d'enregistrement DNS résiduel** : tout `CNAME` créé pour un essai de domaine personnalisé et
+resté vers `k1n0b0n.github.io` doit être supprimé, sinon un tiers pourrait revendiquer ce
+sous-domaine.
 
 **Passer plus tard à un domaine personnalisé** : ajouter `public/CNAME`, renseigner le domaine dans
 Settings → Pages, créer l'enregistrement DNS correspondant et changer la variable `SITE_URL`.

@@ -85,13 +85,13 @@ fixent les choix ouverts du plan.
   publication. GitHub Pages n'accepte ni en-têtes ni redirections serveur : tout doit venir des
   fichiers statiques (FR-015). Les actions tierces sont épinglées par SHA.
 - **Alternatives considered**: site de projet `k1n0b0n.github.io/<dépôt>` (impose un chemin de base
-  à gérer) ; domaine personnalisé `kinobo.dev` ou `kinobo.kobbo.fr` (essayés puis abandonnés) ;
+  à gérer) ; domaine personnalisé (essayé puis abandonné) ;
   branche `gh-pages` poussée à la main (non reproductible).
 
 ## D9b. Adresse publique
 
 - **Decision**: `SITE_URL=https://k1n0b0n.github.io`, fourni par une variable du dépôt. Aucun
-  fichier `CNAME`. L'ancien enregistrement DNS `kinobo.kobbo.fr` doit être supprimé : un
+  fichier `CNAME`. Tout ancien enregistrement DNS de test doit être supprimé : un
   `CNAME` vers `k1n0b0n.github.io` laissé sans dépôt associé permettrait à un tiers de revendiquer
   ce sous-domaine.
 - **Rationale**: pas de domaine à acheter ni à configurer ; l'adresse est stable tant que le compte

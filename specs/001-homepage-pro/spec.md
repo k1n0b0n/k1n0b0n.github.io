@@ -19,7 +19,7 @@
 - Q: Jusqu'où anonymiser le parcours ? → A: Seul le nom est retiré ; employeurs, rôles, villes et
   périodes restent nommés.
 - Q: Quel pseudonyme afficher ? → A: K1n0b0n.
-- Q: Quel nom de domaine ? → A: d'abord `kinobo.dev`, puis `kinobo.kobbo.fr` (remplacés plus bas).
+- Q: Quel nom de domaine ? → A: un domaine personnalisé a été envisagé puis abandonné (voir plus bas).
 - Q: Domaine personnalisé ou adresse GitHub ? → A: Le site est la page GitHub de l'utilisateur,
   `https://k1n0b0n.github.io`, sans domaine personnalisé.
 
@@ -125,7 +125,7 @@ réduit activés au niveau système.
 - JavaScript désactivé : tout le contenu et l'action de contact restent disponibles.
 - Navigation vers une adresse inexistante du site : une page d'erreur claire propose de revenir à
   l'accueil.
-- Un ancien nom de domaine (`kinobo.kobbo.fr`) a pointé vers GitHub Pages : son enregistrement DNS
+- Un ancien sous-domaine de test a pointé vers GitHub Pages : son enregistrement DNS
   MUST être supprimé, sinon un tiers pourrait le revendiquer sur son propre site.
 
 ## Requirements *(mandatory)*

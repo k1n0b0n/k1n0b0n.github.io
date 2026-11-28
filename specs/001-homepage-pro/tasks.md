@@ -24,14 +24,14 @@ description: "Task list for the Kinobo homepage"
 
 **Purpose**: initialisation du projet Astro/TypeScript
 
-- [ ] T001 Créer `package.json` (`"type": "module"`, `engines.node >= 22`, scripts `dev`, `build`, `preview`, `test`, `check`, `lhci`) à la racine
-- [ ] T002 Installer et épingler les dépendances exactes dans `package.json` : `astro`, `@astrojs/sitemap`, `@fontsource/*` (une famille retenue), `typescript`, `vitest`, `@playwright/test`, `@axe-core/playwright`, `@lhci/cli`, ESLint et Prettier ; reprendre les versions de `~/Code/k1n0b0n/ajat-mairie/package.json` quand elles existent
-- [ ] T003 [P] Créer `tsconfig.json` étendant `astro/tsconfigs/strictest` avec `strict: true`, sans `any`
-- [ ] T004 [P] Configurer le lint, le format et la vérification de types : `eslint.config.js` (règle `no-explicit-any` en erreur), `.prettierrc`, et dans `package.json` les scripts `lint`, `format:check` et `typecheck` (`astro check`, zéro erreur et zéro avertissement) (constitution IV et Quality Gates)
-- [ ] T005 [P] Compléter `.gitignore` : `node_modules/`, `dist/`, `.astro/`, `.env`, `.identity-denylist`, `test-results/`, `playwright-report/`, `.lighthouseci/`
-- [ ] T006 [P] Créer `astro.config.mjs` : `site` lu depuis `SITE_URL`, intégration `@astrojs/sitemap`, sortie statique
-- [ ] T007 [P] Créer `vitest.config.ts` et `playwright.config.ts` (serveur de prévisualisation sur un port dédié, projets Chromium et Firefox, viewports 375 px et 1440 px ; les tests et le build de test utilisent des valeurs fictives `PUBLIC_CONTACT_EMAIL=test@example.invalid` et `SITE_URL=https://example.invalid`, jamais les vraies)
-- [ ] T008 [P] Créer `.env.example` avec `PUBLIC_CONTACT_EMAIL=` et `SITE_URL=`, sans valeur
+- [X] T001 Créer `package.json` (`"type": "module"`, `engines.node >= 22`, scripts `dev`, `build`, `preview`, `test`, `check`, `lhci`) à la racine
+- [X] T002 Installer et épingler les dépendances exactes dans `package.json` : `astro`, `@astrojs/sitemap`, `@fontsource/*` (une famille retenue), `typescript`, `vitest`, `@playwright/test`, `@axe-core/playwright`, `@lhci/cli`, ESLint et Prettier ; reprendre les versions de `~/Code/k1n0b0n/ajat-mairie/package.json` quand elles existent
+- [X] T003 [P] Créer `tsconfig.json` étendant `astro/tsconfigs/strictest` avec `strict: true`, sans `any`
+- [X] T004 [P] Configurer le lint, le format et la vérification de types : `eslint.config.js` (règle `no-explicit-any` en erreur), `.prettierrc`, et dans `package.json` les scripts `lint`, `format:check` et `typecheck` (`astro check`, zéro erreur et zéro avertissement) (constitution IV et Quality Gates)
+- [X] T005 [P] Compléter `.gitignore` : `node_modules/`, `dist/`, `.astro/`, `.env`, `.identity-denylist`, `test-results/`, `playwright-report/`, `.lighthouseci/`
+- [X] T006 [P] Créer `astro.config.mjs` : `site` lu depuis `SITE_URL`, intégration `@astrojs/sitemap`, sortie statique
+- [X] T007 [P] Créer `vitest.config.ts` et `playwright.config.ts` (serveur de prévisualisation sur un port dédié, projets Chromium et Firefox, viewports 375 px et 1440 px ; les tests et le build de test utilisent des valeurs fictives `PUBLIC_CONTACT_EMAIL=test@example.invalid` et `SITE_URL=https://example.invalid`, jamais les vraies)
+- [X] T008 [P] Créer `.env.example` avec `PUBLIC_CONTACT_EMAIL=` et `SITE_URL=`, sans valeur
 
 ---
 
@@ -41,12 +41,12 @@ description: "Task list for the Kinobo homepage"
 
 **⚠️ CRITICAL**: aucune user story ne commence avant la fin de cette phase
 
-- [ ] T009 [P] Écrire les tests de schémas en échec dans `tests/unit/content-schema.test.ts` : cas valides et invalides pour chaque contrainte de `data-model.md` (`Profile.pseudonym`, `Profile.tagline`, `Profile.summary`, `Profile.links`, `ExpertiseDomain.name`, `ExpertiseDomain.skills`, `ExpertiseDomain.order`, `Experience.start`, `Experience.end`, `Experience.summary`, `Education.startYear`, `Education.endYear`, `OpenSourceContribution.url`)
-- [ ] T010 [P] Écrire les tests en échec de la configuration d'environnement dans `tests/unit/site.test.ts` : `ContactConfig.email` et `ContactConfig.siteUrl` de `data-model.md` (format, obligatoire en production, tolérance du développement)
-- [ ] T011 Définir les collections et schémas Zod dans `src/content.config.ts`, en appliquant les contraintes de `data-model.md` pour : `Profile.pseudonym`, `Profile.title`, `Profile.location`, `Profile.tagline`, `Profile.summary`, `Profile.links`, `Link.label`, `Link.url`, `ExpertiseDomain.name`, `ExpertiseDomain.skills`, `ExpertiseDomain.order`, `Experience.role`, `Experience.organization`, `Experience.start`, `Experience.end`, `Experience.summary`, `Education.degree`, `Education.institution`, `Education.startYear`, `Education.endYear`, `OpenSourceContribution.project`, `OpenSourceContribution.description`, `OpenSourceContribution.contribution`, `OpenSourceContribution.url` ; faire passer T009
-- [ ] T012 Implémenter la lecture et la validation de l'environnement dans `src/lib/site.ts` : `ContactConfig.email` et `ContactConfig.siteUrl` de `data-model.md` ; échec explicite du build de production si absents ou invalides ; faire passer T010
-- [ ] T013 [P] Créer les tokens CSS mobile-first (couleurs thème clair, espacements, typographie) dans `src/styles/tokens.css` et les styles de base dans `src/styles/global.css`, avec police auto-hébergée en `font-display: swap`
-- [ ] T014 Créer `src/layouts/BaseLayout.astro` : `<html lang="fr">`, `<title>`, `<meta name="description">`, structure `<header>`, `<main>`, `<footer>`, import des styles, précharge de la police du titre
+- [X] T009 [P] Écrire les tests de schémas en échec dans `tests/unit/content-schema.test.ts` : cas valides et invalides pour chaque contrainte de `data-model.md` (`Profile.pseudonym`, `Profile.tagline`, `Profile.summary`, `Profile.links`, `ExpertiseDomain.name`, `ExpertiseDomain.skills`, `ExpertiseDomain.order`, `Experience.start`, `Experience.end`, `Experience.summary`, `Education.startYear`, `Education.endYear`, `OpenSourceContribution.url`)
+- [X] T010 [P] Écrire les tests en échec de la configuration d'environnement dans `tests/unit/site.test.ts` : `ContactConfig.email` et `ContactConfig.siteUrl` de `data-model.md` (format, obligatoire en production, tolérance du développement)
+- [X] T011 Définir les collections et schémas Zod dans `src/content.config.ts`, en appliquant les contraintes de `data-model.md` pour : `Profile.pseudonym`, `Profile.title`, `Profile.location`, `Profile.tagline`, `Profile.summary`, `Profile.links`, `Link.label`, `Link.url`, `ExpertiseDomain.name`, `ExpertiseDomain.skills`, `ExpertiseDomain.order`, `Experience.role`, `Experience.organization`, `Experience.start`, `Experience.end`, `Experience.summary`, `Education.degree`, `Education.institution`, `Education.startYear`, `Education.endYear`, `OpenSourceContribution.project`, `OpenSourceContribution.description`, `OpenSourceContribution.contribution`, `OpenSourceContribution.url` ; faire passer T009
+- [X] T012 Implémenter la lecture et la validation de l'environnement dans `src/lib/site.ts` : `ContactConfig.email` et `ContactConfig.siteUrl` de `data-model.md` ; échec explicite du build de production si absents ou invalides ; faire passer T010
+- [X] T013 [P] Créer les tokens CSS mobile-first (couleurs thème clair, espacements, typographie) dans `src/styles/tokens.css` et les styles de base dans `src/styles/global.css`, avec police auto-hébergée en `font-display: swap`
+- [X] T014 Créer `src/layouts/BaseLayout.astro` : `<html lang="fr">`, `<title>`, `<meta name="description">`, structure `<header>`, `<main>`, `<footer>`, import des styles, précharge de la police du titre
 
 **Checkpoint**: fondations prêtes, les stories peuvent démarrer
 
@@ -60,13 +60,13 @@ description: "Task list for the Kinobo homepage"
 
 ### Tests for User Story 1
 
-- [ ] T015 [P] [US1] Écrire le test E2E en échec `tests/e2e/identity.spec.ts` : pseudonyme « Kinobo », titre, localisation et accroche visibles sans défilement à 375 px et 1440 px, pas de défilement horizontal à 320 px
+- [X] T015 [P] [US1] Écrire le test E2E en échec `tests/e2e/identity.spec.ts` : pseudonyme « Kinobo », titre, localisation et accroche visibles sans défilement à 375 px et 1440 px, pas de défilement horizontal à 320 px
 
 ### Implementation for User Story 1
 
-- [ ] T016 [P] [US1] Créer `src/content/profile.yaml` conforme à `Profile` de `data-model.md` : pseudonyme « Kinobo », titre d'ingénieur logiciel fullstack, localisation, accroche et résumé tirés de `~/Documents/career-ops/cv.md`, sans nom réel ni téléphone (FR-013, FR-017)
-- [ ] T017 [P] [US1] Créer `src/components/Hero.astro` : `<h1>` du pseudonyme, titre, localisation, accroche, sans JavaScript client
-- [ ] T018 [US1] Assembler `src/pages/index.astro` avec `BaseLayout` et `Hero`, chargement de `Profile` depuis la collection ; faire passer T015
+- [X] T016 [P] [US1] Créer `src/content/profile.yaml` conforme à `Profile` de `data-model.md` : pseudonyme « Kinobo », titre d'ingénieur logiciel fullstack, localisation, accroche et résumé tirés de `~/Documents/career-ops/cv.md`, sans nom réel ni téléphone (FR-013, FR-017)
+- [X] T017 [P] [US1] Créer `src/components/Hero.astro` : `<h1>` du pseudonyme, titre, localisation, accroche, sans JavaScript client
+- [X] T018 [US1] Assembler `src/pages/index.astro` avec `BaseLayout` et `Hero`, chargement de `Profile` depuis la collection ; faire passer T015
 
 **Checkpoint**: US1 livrable seule (MVP de lecture)
 
@@ -80,15 +80,15 @@ description: "Task list for the Kinobo homepage"
 
 ### Tests for User Story 2
 
-- [ ] T019 [P] [US2] Écrire les tests unitaires en échec `tests/unit/contact.test.ts` : construction du lien `mailto:` avec sujet encodé, adresse refusée si invalide (`ContactConfig.email` de `data-model.md` pour le format ; l'absence de terme interdit est contrôlée par T044 sur `dist/`)
-- [ ] T020 [P] [US2] Écrire le test E2E en échec `tests/e2e/contact.spec.ts` : bouton de contact présent en en-tête et en pied de page, `href` en `mailto:`, adresse affichée en clair, fonctionnement avec JavaScript désactivé
+- [X] T019 [P] [US2] Écrire les tests unitaires en échec `tests/unit/contact.test.ts` : construction du lien `mailto:` avec sujet encodé, adresse refusée si invalide (`ContactConfig.email` de `data-model.md` pour le format ; l'absence de terme interdit est contrôlée par T044 sur `dist/`)
+- [X] T020 [P] [US2] Écrire le test E2E en échec `tests/e2e/contact.spec.ts` : bouton de contact présent en en-tête et en pied de page, `href` en `mailto:`, adresse affichée en clair, fonctionnement avec JavaScript désactivé
 
 ### Implementation for User Story 2
 
-- [ ] T021 [US2] Implémenter `src/lib/contact.ts` : construction du lien à partir de `ContactConfig.email` de `data-model.md` ; faire passer T019
-- [ ] T022 [P] [US2] Créer `src/components/ContactButton.astro` : lien `mailto:` stylé en bouton, libellé provisoire explicite en développement si l'adresse est absente
-- [ ] T023 [P] [US2] Créer `src/components/ContactSection.astro` : adresse en clair sélectionnable et bouton, utilisée en pied de page
-- [ ] T024 [US2] Intégrer le bouton dans `src/components/Hero.astro` (haut de page) et la section dans `src/pages/index.astro` (bas de page) ; faire passer T020
+- [X] T021 [US2] Implémenter `src/lib/contact.ts` : construction du lien à partir de `ContactConfig.email` de `data-model.md` ; faire passer T019
+- [X] T022 [P] [US2] Créer `src/components/ContactButton.astro` : lien `mailto:` stylé en bouton, libellé provisoire explicite en développement si l'adresse est absente
+- [X] T023 [P] [US2] Créer `src/components/ContactSection.astro` : adresse en clair sélectionnable et bouton, utilisée en pied de page
+- [X] T024 [US2] Intégrer le bouton dans `src/components/Hero.astro` (haut de page) et la section dans `src/pages/index.astro` (bas de page) ; faire passer T020
 
 **Checkpoint**: US1 et US2 couvrent l'objectif principal du site
 
@@ -102,17 +102,17 @@ description: "Task list for the Kinobo homepage"
 
 ### Tests for User Story 3
 
-- [ ] T025 [P] [US3] Écrire le test E2E en échec `tests/e2e/career.spec.ts` : domaines d'expertise, expériences triées par `start` décroissant, formation, contributions open source, tous les liens externes en `https`, aucun lien vers un profil révélant l'identité (FR-006)
+- [X] T025 [P] [US3] Écrire le test E2E en échec `tests/e2e/career.spec.ts` : domaines d'expertise, expériences triées par `start` décroissant, formation, contributions open source, tous les liens externes en `https`, aucun lien vers un profil révélant l'identité (FR-006)
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Créer `src/content/expertise.yaml` conforme à `ExpertiseDomain` de `data-model.md` (backend, frontend, architecture, IA et développement assisté, qualité) depuis `~/Documents/career-ops/cv.md`
-- [ ] T027 [P] [US3] Créer `src/content/experiences.yaml` conforme à `Experience` de `data-model.md` : sélection d'expériences marquantes, employeurs, villes et périodes nommés, sans nom réel
-- [ ] T028 [P] [US3] Créer `src/content/education.yaml` conforme à `Education` de `data-model.md`
-- [ ] T029 [P] [US3] Créer `src/content/open-source.yaml` conforme à `OpenSourceContribution` de `data-model.md` (dépôts liés au compte pseudonyme uniquement)
-- [ ] T030 [P] [US3] Créer `src/components/Expertise.astro` et `src/components/Experiences.astro`
-- [ ] T031 [P] [US3] Créer `src/components/Education.astro`, `src/components/OpenSource.astro` et `src/components/Links.astro`
-- [ ] T032 [US3] Intégrer les sections dans `src/pages/index.astro`, dans l'ordre : accroche, expertise, parcours, formation, open source, contact ; faire passer T025
+- [X] T026 [P] [US3] Créer `src/content/expertise.yaml` conforme à `ExpertiseDomain` de `data-model.md` (backend, frontend, architecture, IA et développement assisté, qualité) depuis `~/Documents/career-ops/cv.md`
+- [X] T027 [P] [US3] Créer `src/content/experiences.yaml` conforme à `Experience` de `data-model.md` : sélection d'expériences marquantes, employeurs, villes et périodes nommés, sans nom réel
+- [X] T028 [P] [US3] Créer `src/content/education.yaml` conforme à `Education` de `data-model.md`
+- [X] T029 [P] [US3] Créer `src/content/open-source.yaml` conforme à `OpenSourceContribution` de `data-model.md` (dépôts liés au compte pseudonyme uniquement)
+- [X] T030 [P] [US3] Créer `src/components/Expertise.astro` et `src/components/Experiences.astro`
+- [X] T031 [P] [US3] Créer `src/components/Education.astro`, `src/components/OpenSource.astro` et `src/components/Links.astro`
+- [X] T032 [US3] Intégrer les sections dans `src/pages/index.astro`, dans l'ordre : accroche, expertise, parcours, formation, open source, contact ; faire passer T025
 
 **Checkpoint**: US1 à US3 fonctionnelles
 
@@ -126,16 +126,16 @@ description: "Task list for the Kinobo homepage"
 
 ### Tests for User Story 4
 
-- [ ] T033 [P] [US4] Écrire le test E2E en échec `tests/e2e/accessibility.spec.ts` : audit axe sans violation, ordre de tabulation logique avec focus visible, rendu en `prefers-color-scheme: dark`, absence d'animation avec `prefers-reduced-motion: reduce`
-- [ ] T034 [P] [US4] Écrire le test E2E en échec `tests/e2e/not-found.spec.ts` : une adresse inconnue affiche la page d'erreur avec un lien vers l'accueil
+- [X] T033 [P] [US4] Écrire le test E2E en échec `tests/e2e/accessibility.spec.ts` : audit axe sans violation, ordre de tabulation logique avec focus visible, rendu en `prefers-color-scheme: dark`, absence d'animation avec `prefers-reduced-motion: reduce`
+- [X] T034 [P] [US4] Écrire le test E2E en échec `tests/e2e/not-found.spec.ts` : une adresse inconnue affiche la page d'erreur avec un lien vers l'accueil
 
 ### Implementation for User Story 4
 
-- [ ] T035 [P] [US4] Ajouter le thème sombre dans `src/styles/tokens.css` via `@media (prefers-color-scheme: dark)`, sans JavaScript
-- [ ] T036 [P] [US4] Ajouter dans `src/styles/global.css` : `:focus-visible` marqué, lien d'évitement vers `<main>`, désactivation des animations sous `prefers-reduced-motion`
-- [ ] T037 [P] [US4] Créer `src/pages/404.astro` avec `BaseLayout` et lien de retour à l'accueil
-- [ ] T038 [P] [US4] Créer `scripts/check-contrast.mjs` : contrastes ≥ 4,5:1 pour le texte courant, thèmes clair et sombre, lus depuis `src/styles/tokens.css`
-- [ ] T039 [US4] Corriger les violations relevées par T033 et T038 dans les composants et styles ; faire passer T033 et T034
+- [X] T035 [P] [US4] Ajouter le thème sombre dans `src/styles/tokens.css` via `@media (prefers-color-scheme: dark)`, sans JavaScript
+- [X] T036 [P] [US4] Ajouter dans `src/styles/global.css` : `:focus-visible` marqué, lien d'évitement vers `<main>`, désactivation des animations sous `prefers-reduced-motion`
+- [X] T037 [P] [US4] Créer `src/pages/404.astro` avec `BaseLayout` et lien de retour à l'accueil
+- [X] T038 [P] [US4] Créer `scripts/check-contrast.mjs` : contrastes ≥ 4,5:1 pour le texte courant, thèmes clair et sombre, lus depuis `src/styles/tokens.css`
+- [X] T039 [US4] Corriger les violations relevées par T033 et T038 dans les composants et styles ; faire passer T033 et T034
 
 **Checkpoint**: les 4 stories sont fonctionnelles
 
@@ -145,17 +145,17 @@ description: "Task list for the Kinobo homepage"
 
 **Purpose**: SEO, pseudonymat, gates de qualité et déploiement
 
-- [ ] T040 [P] Écrire d'abord le test E2E en échec `tests/e2e/seo.spec.ts` (titre, description, URL canonique sur `ContactConfig.siteUrl`, Open Graph et Twitter Cards, JSON-LD `Person` et `WebSite`, URLs du sitemap sur le domaine personnalisé), puis ajouter ces éléments à `src/layouts/BaseLayout.astro` (FR-011, FR-016, SC-006, principe V)
-- [ ] T041 [P] Créer `public/robots.txt` et une image Open Graph `public/og-image.png` sans métadonnées d'identité
-- [ ] T042 [P] Créer `scripts/check-images.mjs` : `width`/`height` explicites, formats WebP/AVIF, `loading="lazy"` sous la ligne de flottaison
-- [ ] T043 [P] Écrire les tests unitaires en échec `tests/unit/identity.test.ts` pour `scripts/check-identity.mjs` : détection insensible à la casse et aux accents, détection d'un numéro de téléphone fictif et absence de faux positifs sur des années, identifiants et empreintes, échec si la liste est vide ou absente en CI
-- [ ] T044 Créer `scripts/check-identity.mjs` : recherche des termes de `.identity-denylist` (ou du secret `IDENTITY_DENYLIST` en CI) dans `dist/`, les noms de fichiers et les métadonnées d'images, plus détection des numéros de téléphone aux formats français (`0X XX XX XX XX`, `+33 …`), sans faux positif sur les années, identifiants et empreintes d'assets (FR-013) (SC-008, FR-017) ; faire passer T043
-- [ ] T045 [P] Créer `lighthouserc.json` et `scripts/lhci.mjs` : deux séries de mesures (profil mobile et profil bureau), seuil 0,95 sur performance, accessibilité, bonnes pratiques et SEO, assertions LCP < 1,5 s et CLS = 0 ; l'INP n'étant pas mesurable en laboratoire, assertion TBT < 200 ms comme approximation, et mesure réelle de l'INP à faire après déploiement ; budget de poids : assertion sur la taille totale de la page (par exemple 300 Ko) pour contrôler les bibliothèques ajoutées (principe II) (SC-003, SC-004)
-- [ ] T046 [P] Ajouter un test E2E `tests/e2e/privacy.spec.ts` : aucun cookie et aucune requête vers un domaine tiers (SC-007), aucun JavaScript client chargé pour le contenu éditorial
-- [ ] T047 Câbler `npm run check` dans `package.json` : `lint`, `format:check`, `typecheck`, build, `check-contrast`, `check-images`, `check-identity`, tests Vitest et Playwright
-- [ ] T048 [P] Créer `public/CNAME` avec `kinobo.dev` et `.github/workflows/deploy.yml` : `npm ci`, `npx playwright install --with-deps`, `npm run check` avec les valeurs fictives de T007 et le secret `IDENTITY_DENYLIST`, puis build de déploiement avec les variables du dépôt `SITE_URL` et `PUBLIC_CONTACT_EMAIL` (vraies valeurs), puis déploiement GitHub Pages ; actions tierces épinglées par SHA (research D9, D9b)
-- [ ] T049 [P] Compléter `README.md` : installation, variables `PUBLIC_CONTACT_EMAIL` et `SITE_URL`, `.identity-denylist`, commandes de build et de test, hébergement GitHub Pages, configuration DNS du domaine, activation de « Enforce HTTPS » et vérification de la redirection depuis `*.github.io` (FR-015, FR-016 ; réglages de plateforme non testables automatiquement) (principe VIII)
-- [ ] T050 Exécuter les scénarios de `specs/001-homepage-pro/quickstart.md` et cocher chaque résultat ; corriger tout écart
+- [X] T040 [P] Écrire d'abord le test E2E en échec `tests/e2e/seo.spec.ts` (titre, description, URL canonique sur `ContactConfig.siteUrl`, Open Graph et Twitter Cards, JSON-LD `Person` et `WebSite`, URLs du sitemap sur le domaine personnalisé), puis ajouter ces éléments à `src/layouts/BaseLayout.astro` (FR-011, FR-016, SC-006, principe V)
+- [X] T041 [P] Créer `robots.txt` (endpoint `src/pages/robots.txt.ts`, pour que le `Sitemap:` suive `SITE_URL`) et une image Open Graph `public/og-image.png` sans métadonnées d'identité
+- [X] T042 [P] Créer `scripts/check-images.mjs` : `width`/`height` explicites, formats WebP/AVIF, `loading="lazy"` sous la ligne de flottaison
+- [X] T043 [P] Écrire les tests unitaires en échec `tests/unit/identity.test.ts` pour `scripts/check-identity.mjs` : détection insensible à la casse et aux accents, détection d'un numéro de téléphone fictif et absence de faux positifs sur des années, identifiants et empreintes, échec si la liste est vide ou absente en CI
+- [X] T044 Créer `scripts/check-identity.mjs` : recherche des termes de `.identity-denylist` (ou du secret `IDENTITY_DENYLIST` en CI) dans `dist/`, les noms de fichiers et les métadonnées d'images, plus détection des numéros de téléphone aux formats français (`0X XX XX XX XX`, `+33 …`), sans faux positif sur les années, identifiants et empreintes d'assets (FR-013) (SC-008, FR-017) ; faire passer T043
+- [X] T045 [P] Créer `lighthouserc.json` et `scripts/lhci.mjs` : deux séries de mesures (profil mobile et profil bureau), seuil 0,95 sur performance, accessibilité, bonnes pratiques et SEO, assertions LCP < 1,5 s et CLS = 0 ; l'INP n'étant pas mesurable en laboratoire, assertion TBT < 200 ms comme approximation, et mesure réelle de l'INP à faire après déploiement ; budget de poids : assertion sur la taille totale de la page (par exemple 300 Ko) pour contrôler les bibliothèques ajoutées (principe II) (SC-003, SC-004)
+- [X] T046 [P] Ajouter un test E2E `tests/e2e/privacy.spec.ts` : aucun cookie et aucune requête vers un domaine tiers (SC-007), aucun JavaScript client chargé pour le contenu éditorial
+- [X] T047 Câbler `npm run check` dans `package.json` : `lint`, `format:check`, `typecheck`, build, `check-contrast`, `check-images`, `check-identity`, tests Vitest et Playwright
+- [X] T048 [P] Créer `public/CNAME` avec `kinobo.dev` et `.github/workflows/deploy.yml` : `npm ci`, `npx playwright install --with-deps`, `npm run check` avec les valeurs fictives de T007 et le secret `IDENTITY_DENYLIST`, puis build de déploiement avec les variables du dépôt `SITE_URL` et `PUBLIC_CONTACT_EMAIL` (vraies valeurs), puis déploiement GitHub Pages ; actions tierces épinglées par SHA (research D9, D9b)
+- [X] T049 [P] Compléter `README.md` : installation, variables `PUBLIC_CONTACT_EMAIL` et `SITE_URL`, `.identity-denylist`, commandes de build et de test, hébergement GitHub Pages, configuration DNS du domaine, activation de « Enforce HTTPS » et vérification de la redirection depuis `*.github.io` (FR-015, FR-016 ; réglages de plateforme non testables automatiquement) (principe VIII)
+- [ ] T050 (scénarios 1 à 6, 8 et 9 validés en local ; reste 7 et 10, qui exigent le déploiement sur `kinobo.dev`) Exécuter les scénarios de `specs/001-homepage-pro/quickstart.md` et cocher chaque résultat ; corriger tout écart
 
 ---
 

@@ -64,3 +64,21 @@ Résultat attendu : score ≥ 95 sur les quatre catégories, LCP < 1,5 s, CLS = 
    termes de `.identity-denylist` est ajouté volontairement dans le contenu.
 10. **Déploiement** : après achat de `kinobo.dev` et configuration DNS, vérifier que le site répond
     en HTTPS sur le domaine et que l'adresse `*.github.io` redirige vers lui.
+
+## Résultats de la validation locale (2026-11-28)
+
+| Scénario | Résultat |
+|----------|----------|
+| 1. Identité | OK : test E2E `identity.spec.ts` (375, 1440 et 320 px) |
+| 2. Contact | OK : `contact.spec.ts`, bouton en haut et en bas, adresse en clair |
+| 3. Parcours | OK : `career.spec.ts`, liens en https, aucun profil révélant l'identité |
+| 4. Accessibilité | OK : `accessibility.spec.ts` (axe clair et sombre, clavier, mouvement réduit) |
+| 5. Sans JavaScript | OK : `contact.spec.ts` et `privacy.spec.ts` (aucun script chargé) |
+| 6. Build sans adresse | OK : échec explicite sans `PUBLIC_CONTACT_EMAIL` ni `SITE_URL` |
+| 7. Partage LinkedIn | À faire après déploiement (balises vérifiées par `seo.spec.ts`) |
+| 8. Vie privée | OK : `privacy.spec.ts` (aucun cookie, aucune requête tierce) |
+| 9. Pseudonymat | OK : `check-identity` échoue quand un terme interdit est injecté |
+| 10. Déploiement | À faire après l'achat de `kinobo.dev` et la configuration DNS |
+
+Mesures Lighthouse (mobile) : performance 1, accessibilité 1, bonnes pratiques 0,96, SEO 1,
+LCP ≈ 0,9 s, CLS 0, TBT 0 ms, 57 Ko. Bureau : mêmes scores, LCP ≈ 0,25 s.

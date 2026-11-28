@@ -1,0 +1,27 @@
+---
+import type { Profile } from '../lib/schemas';
+
+interface Props {
+  links: Profile['links'];
+}
+
+const { links } = Astro.props;
+---
+
+<ul class="liens">
+  {links.map((link) => (
+    <li>
+      <a href={link.url} rel="noopener me">
+        {link.label}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-4);
+  }
+</style>

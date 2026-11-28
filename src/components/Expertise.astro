@@ -1,0 +1,61 @@
+---
+import type { ExpertiseDomain } from '../lib/schemas';
+
+interface Props {
+  domains: ExpertiseDomain[];
+}
+
+const { domains } = Astro.props;
+---
+
+<section id="expertise" class="section" aria-labelledby="expertise-titre">
+  <div class="conteneur">
+    <h2 id="expertise-titre" class="section__titre">
+      Expertise
+    </h2>
+    <div class="domaines">
+      {domains.map((domain) => (
+        <article class="domaine" data-testid="expertise-domain">
+          <h3 class="domaine__nom">{domain.name}</h3>
+          <ul class="domaine__competences">
+            {domain.skills.map((skill) => (
+              <li>{skill}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .domaines {
+    display: grid;
+    gap: var(--espace-4);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .domaine {
+    padding: var(--espace-5);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--fond-doux);
+  }
+  .domaine__nom {
+    margin-bottom: var(--espace-3);
+    font-size: var(--texte-l);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .domaine__competences {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-2);
+  }
+  .domaine__competences li {
+    padding: var(--espace-1) var(--espace-3);
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: var(--fond);
+    font-size: var(--texte-s);
+  }
+</style>

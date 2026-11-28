@@ -1,0 +1,55 @@
+---
+import ContactButton from './ContactButton.astro';
+
+interface Props {
+  email: string | null;
+}
+
+const { email } = Astro.props;
+---
+
+<section
+  id="contact"
+  class="section contact"
+  data-testid="contact-section"
+  aria-labelledby="contact-titre"
+>
+  <div class="conteneur contact__contenu">
+    <h2 id="contact-titre" class="section__titre">
+      Parlons de votre projet
+    </h2>
+    <p class="contact__texte">
+      Une mission, une question, une idée ? Un e-mail suffit, je réponds rapidement.
+    </p>
+    <ContactButton email={email} label="Écrire un e-mail" />
+    {email !== null && (
+      <p class="contact__adresse">
+        Ou directement à <span class="contact__email">{email}</span>
+      </p>
+    )}
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--fond-doux);
+  }
+  .contact__contenu {
+    display: grid;
+    justify-items: start;
+    gap: var(--espace-4);
+  }
+  .contact__texte {
+    max-width: var(--lecture);
+    font-size: var(--texte-l);
+  }
+  .contact__adresse {
+    color: var(--texte-doux);
+  }
+  .contact__email {
+    color: var(--texte);
+    font-weight: 600;
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+</style>

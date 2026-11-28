@@ -1,0 +1,155 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Expertise from '../components/Expertise.astro';
+import Experiences from '../components/Experiences.astro';
+import Education from '../components/Education.astro';
+import OpenSource from '../components/OpenSource.astro';
+import ContactButton from '../components/ContactButton.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Links from '../components/Links.astro';
+import { getContactConfig } from '../lib/site';
+import { expertiseListSchema } from '../lib/schemas';
+
+const [entry] = await getCollection('profile');
+if (!entry) {
+  throw new Error('Le contenu du profil est introuvable (src/content/profile.yaml).');
+}
+const profile = entry.data;
+const { email } = getContactConfig();
+
+const domains = expertiseListSchema
+  .parse((await getCollection('expertise')).map((item) => item.data))
+  .sort((a, b) => a.order - b.order);
+const experiences = (await getCollection('experiences'))
+  .map((item) => item.data)
+  .sort((a, b) => b.start.localeCompare(a.start));
+const education = (await getCollection('education'))
+  .map((item) => item.data)
+  .sort((a, b) => b.endYear - a.endYear);
+const contributions = (await getCollection('openSource')).map((item) => item.data);
+const siteUrl = Astro.site?.href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: profile.pseudonym,
+      jobTitle: profile.title,
+      description: profile.tagline,
+      ...(siteUrl && { url: siteUrl }),
+      sameAs: profile.links.map((link) => link.url),
+    },
+    {
+      '@type': 'WebSite',
+      name: profile.pseudonym,
+      inLanguage: 'fr',
+      ...(siteUrl && { url: siteUrl }),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${profile.pseudonym} — ${profile.title}`}
+  description={profile.tagline}
+  jsonLd={jsonLd}
+>
+  <header slot="header" class="entete">
+    <div class="conteneur entete__contenu">
+      <a class="entete__marque" href="/">
+        {profile.pseudonym}
+      </a>
+      <nav aria-label="Sections">
+        <ul class="entete__liens">
+          <li>
+            <a href="#expertise">Expertise</a>
+          </li>
+          <li>
+            <a href="#parcours">Parcours</a>
+          </li>
+          <li>
+            <a href="#contact">Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <Hero profile={profile}>
+    <div class="hero-action">
+      <ContactButton email={email} />
+    </div>
+  </Hero>
+  <section class="section" aria-labelledby="presentation-titre">
+    <div class="conteneur presentation">
+      <h2 id="presentation-titre" class="section__titre">
+        En bref
+      </h2>
+      <div class="presentation__texte">
+        {profile.summary.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Expertise domains={domains} />
+  <Experiences experiences={experiences} />
+  <Education education={education} />
+  <OpenSource contributions={contributions} />
+  <ContactSection email={email} />
+  <footer slot="footer" class="pied">
+    <div class="conteneur pied__contenu">
+      <p>
+        © {new Date().getFullYear()} {profile.pseudonym}
+      </p>
+      <Links links={profile.links} />
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  .entete {
+    border-bottom: 1px solid var(--bordure);
+  }
+  .entete__contenu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-3);
+    padding-block: var(--espace-3);
+  }
+  .entete__marque {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .entete__liens {
+    display: flex;
+    gap: var(--espace-5);
+    font-size: var(--texte-s);
+  }
+  .hero-action {
+    margin-top: var(--espace-3);
+  }
+  .presentation__texte {
+    display: grid;
+    gap: var(--espace-4);
+    max-width: var(--lecture);
+    font-size: var(--texte-l);
+    line-height: 1.5;
+  }
+  .pied {
+    padding-block: var(--espace-5);
+    border-top: 1px solid var(--bordure);
+    font-size: var(--texte-s);
+  }
+  .pied__contenu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-3);
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import type { OpenSourceContribution } from '../lib/schemas';
+
+interface Props {
+  contributions: OpenSourceContribution[];
+}
+
+const { contributions } = Astro.props;
+---
+
+<section id="open-source" class="section section--douce" aria-labelledby="open-source-titre">
+  <div class="conteneur">
+    <h2 id="open-source-titre" class="section__titre">
+      Open source
+    </h2>
+    <ul class="contributions">
+      {contributions.map((item) => (
+        <li class="contribution" data-testid="open-source-item">
+          <h3 class="contribution__projet">
+            <a href={item.url} rel="noopener">
+              {item.project}
+            </a>
+          </h3>
+          <p class="contribution__description">{item.description}</p>
+          <p>{item.contribution}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .section--douce {
+    background: var(--fond-doux);
+  }
+  .contributions {
+    display: grid;
+    gap: var(--espace-5);
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  }
+  .contribution {
+    padding: var(--espace-5);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--fond);
+  }
+  .contribution__projet {
+    font-size: var(--texte-l);
+    font-weight: 700;
+  }
+  .contribution__projet a {
+    color: var(--accent);
+  }
+  .contribution__description {
+    margin-bottom: var(--espace-2);
+    color: var(--texte-doux);
+  }
+</style>

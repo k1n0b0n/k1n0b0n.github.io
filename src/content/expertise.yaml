@@ -1,0 +1,24 @@
+backend:
+  name: Backend
+  order: 1
+  skills: [PHP, Laravel, Symfony, API Platform, CakePHP, Node.js]
+frontend:
+  name: Frontend
+  order: 2
+  skills: [Vue.js, TypeScript, Angular, Inertia.js]
+architecture:
+  name: Architecture
+  order: 3
+  skills: [Architecture hexagonale, CQRS, DDD, API REST, OAuth2, WebSockets]
+donnees:
+  name: Messagerie et données
+  order: 4
+  skills: [Kafka / Redpanda, RabbitMQ, PostgreSQL, Redis]
+ia:
+  name: IA et développement assisté
+  order: 5
+  skills: [Claude Code, Skills et sous-agents, MCP, Revue de code automatisée]
+qualite:
+  name: Qualité et livraison
+  order: 6
+  skills: [Analyse statique, Tests fonctionnels, Revue de code, Principes SOLID, GitLab CI]

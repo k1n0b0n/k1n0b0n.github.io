@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page introuvable — Kinobo" description="Cette page n’existe pas." noindex>
+  <section class="section">
+    <div class="conteneur erreur">
+      <p class="erreur__code">404</p>
+      <h1 class="erreur__titre">Page introuvable</h1>
+      <p>L’adresse demandée n’existe pas ou a été déplacée.</p>
+      <a class="erreur__retour" href="/">
+        Retour à l’accueil
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .erreur {
+    display: grid;
+    justify-items: start;
+    gap: var(--espace-4);
+    padding-block: var(--espace-7);
+  }
+  .erreur__code {
+    color: var(--accent);
+    font-size: var(--texte-s);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .erreur__titre {
+    font-size: var(--titre-1);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .erreur__retour {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>

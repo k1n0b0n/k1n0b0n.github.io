@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light;
+
+  --fond: #fbfaf7;
+  --fond-doux: #f0eee7;
+  --texte: #16181d;
+  --texte-doux: #484d5a;
+  --accent: #2b35c9;
+  --accent-texte: #ffffff;
+  --bordure: #d6d2c6;
+  --bordure-forte: #7a7f8c;
+  --focus: #2b35c9;
+
+  --police: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --police-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --espace-1: 0.25rem;
+  --espace-2: 0.5rem;
+  --espace-3: 0.75rem;
+  --espace-4: 1rem;
+  --espace-5: 1.5rem;
+  --espace-6: 2.5rem;
+  --espace-7: 4rem;
+  --espace-8: 6rem;
+
+  --texte-s: 0.875rem;
+  --texte-m: 1.0625rem;
+  --texte-l: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --titre-2: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  --titre-1: clamp(2.75rem, 1.8rem + 4.5vw, 5.5rem);
+
+  --rayon: 0.75rem;
+  --largeur: 68rem;
+  --lecture: 40rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --fond: #0f1218;
+    --fond-doux: #171b24;
+    --texte: #eceef3;
+    --texte-doux: #b3b8c6;
+    --accent: #8f9bff;
+    --accent-texte: #0b0d18;
+    --bordure: #2a3040;
+    --bordure-forte: #7d8497;
+    --focus: #b3baff;
+  }
+}

@@ -1,0 +1,60 @@
+---
+import type { Profile } from '../lib/schemas';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section class="hero" data-testid="hero" aria-labelledby="hero-titre">
+  <div class="conteneur hero__contenu">
+    <p class="hero__titre-pro" data-testid="hero-title">
+      {profile.title}
+    </p>
+    <h1 id="hero-titre" class="hero__nom">
+      {profile.pseudonym}
+    </h1>
+    <p class="hero__lieu" data-testid="hero-location">
+      {profile.location}
+    </p>
+    <p class="hero__accroche" data-testid="hero-tagline">
+      {profile.tagline}
+    </p>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--espace-6) var(--espace-7);
+    border-bottom: 1px solid var(--bordure);
+  }
+  .hero__contenu {
+    display: grid;
+    gap: var(--espace-4);
+  }
+  .hero__titre-pro {
+    color: var(--accent);
+    font-size: var(--texte-s);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero__nom {
+    font-size: var(--titre-1);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .hero__lieu {
+    color: var(--texte-doux);
+    font-size: var(--texte-s);
+  }
+  .hero__accroche {
+    max-width: var(--lecture);
+    font-size: var(--texte-l);
+    line-height: 1.4;
+  }
+</style>

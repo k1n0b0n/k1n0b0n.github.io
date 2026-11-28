@@ -1,0 +1,30 @@
+balise:
+  project: balise
+  description: Carte en direct des véhicules de transport public, à partir de flux temps réel ouverts (Laravel, Livewire, MapLibre).
+  contribution: Projet personnel open source, conçu et développé de bout en bout.
+  url: https://github.com/k1n0b0n/balise
+maillon:
+  project: maillon
+  description: 'Itinéraire porte à porte à Bordeaux : marche, vélo, transports en commun, et transports avec son vélo à bord (TypeScript).'
+  contribution: Projet personnel open source, conçu et développé de bout en bout.
+  url: https://github.com/k1n0b0n/maillon
+ajat-mairie:
+  project: ajat-mairie
+  description: 'Site statique d’une mairie : accessible (RGAA), sobre (RGESN), sans cookie et modifiable par les élus sans toucher au code.'
+  contribution: Projet bénévole open source, conçu et développé de bout en bout.
+  url: https://github.com/k1n0b0n/ajat-mairie
+profondeurs:
+  project: les-profondeurs
+  description: Jeu de donjon en vue subjective, jouable sur mobile (three.js).
+  contribution: Projet personnel open source, conçu et développé de bout en bout.
+  url: https://github.com/k1n0b0n/les-profondeurs
+macparakeet:
+  project: macparakeet
+  description: Application macOS de transcription locale, écrite en Swift.
+  contribution: 'Contributions fusionnées sur la diarisation (identification des locuteurs) : embeddings de locuteurs, empreintes vocales, scoring des locuteurs et attribution des mots.'
+  url: https://github.com/moona3k/macparakeet
+fluidaudio:
+  project: FluidAudio
+  description: SDK Swift de modèles audio CoreML.
+  contribution: Deux correctifs fusionnés sur le diariseur hors ligne.
+  url: https://github.com/FluidInference/FluidAudio

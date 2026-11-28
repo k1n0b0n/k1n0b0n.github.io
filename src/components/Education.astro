@@ -1,0 +1,41 @@
+---
+import type { Education } from '../lib/schemas';
+
+interface Props {
+  education: Education[];
+}
+
+const { education } = Astro.props;
+---
+
+<section id="formation" class="section" aria-labelledby="formation-titre">
+  <div class="conteneur">
+    <h2 id="formation-titre" class="section__titre">
+      Formation
+    </h2>
+    <ul class="formations">
+      {education.map((item) => (
+        <li>
+          <p class="formation__diplome">{item.degree}</p>
+          <p class="formation__lieu">
+            {item.institution} · {item.startYear}–{item.endYear}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .formations {
+    display: grid;
+    gap: var(--espace-4);
+  }
+  .formation__diplome {
+    font-size: var(--texte-l);
+    font-weight: 700;
+  }
+  .formation__lieu {
+    color: var(--texte-doux);
+  }
+</style>

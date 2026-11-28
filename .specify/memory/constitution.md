@@ -79,6 +79,19 @@ L'approche MUST être Mobile-First et respecter `prefers-color-scheme` et `prefe
 Justification : lisibilité irréprochable sur mobile (consultation fréquente depuis un lien LinkedIn
 ou CV) comme sur grand écran.
 
+### VIII. Documentation à jour
+La documentation MUST être tenue à jour dans la même PR que le changement qui la rend obsolète.
+
+- Le `README.md` MUST décrire l'installation de Spec Kit (version épinglée), le lancement du projet
+  en local, les commandes de build et de test, et les variables d'environnement requises.
+- Toute modification de comportement, de commande, de configuration ou d'architecture MUST mettre à
+  jour la documentation concernée.
+- Les fichiers générés par Spec Kit (`.claude/skills`) MUST rester non versionnés ; leur
+  réinstallation MUST être documentée.
+
+Justification : une documentation périmée est pire qu'une documentation absente, et un portfolio
+d'ingénieur est jugé aussi sur sa reproductibilité.
+
 ## Quality Gates
 
 Aucune fonctionnalité n'est terminée tant que les vérifications automatisées ne passent pas :
@@ -88,6 +101,7 @@ Aucune fonctionnalité n'est terminée tant que les vérifications automatisées
   projets).
 - Des tests E2E MUST couvrir les parcours critiques (navigation, envoi du formulaire de contact).
 - Les seuils des principes II et III MUST être vérifiés (Lighthouse ≥ 95, WCAG 2.1 AA).
+- La documentation MUST refléter le changement livré (principe VIII).
 
 ## Workflow de développement
 
@@ -107,4 +121,4 @@ Cette constitution prévaut sur toute autre pratique du projet.
 - **Conformité** : chaque spec, plan et revue de PR MUST vérifier le respect des principes ; toute
   complexité ajoutée MUST être justifiée au regard du principe I.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 1.1.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

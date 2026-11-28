@@ -1,7 +1,7 @@
 # Kinobo
 
 Site professionnel d'ingénieur logiciel : une page d'accueil statique en français, publiée sous le
-pseudonyme « Kinobo » sur GitHub Pages (`kinobo.dev`).
+pseudonyme « Kinobo » sur GitHub Pages (`kinobo.kobbo.fr`, puis `kinobo.dev`).
 
 Les règles du projet sont dans [`.specify/memory/constitution.md`](.specify/memory/constitution.md).
 La spécification, le plan et les tâches sont dans [`specs/001-homepage-pro/`](specs/001-homepage-pro/).
@@ -63,7 +63,7 @@ l'adresse e-mail, ni dans le domaine, ni dans les liens, ni dans l'historique gi
 ## Contact
 
 Pas de formulaire : un lien `mailto:` et l'adresse en clair. Utiliser un **alias dédié** sur le
-domaine du site (par exemple `contact@kinobo.dev`), redirigé vers la vraie boîte et remplaçable si
+domaine du site (par exemple `contact@kobbo.fr`), redirigé vers la vraie boîte et remplaçable si
 le spam devient gênant.
 
 ## Hébergement : GitHub Pages et domaine personnalisé
@@ -71,21 +71,26 @@ le spam devient gênant.
 Le workflow `.github/workflows/deploy.yml` vérifie (`npm run check`, `npm run lhci`) puis déploie
 `dist/` à chaque fusion sur `main`.
 
+Domaine actuel : `kinobo.kobbo.fr`. Le domaine visé à terme est `kinobo.dev`, pas encore acheté.
+
 1. **Dépôt GitHub** : Settings → Pages → _Source_ : **GitHub Actions**.
 2. **Variables** (Settings → Secrets and variables → Actions → _Variables_) : `SITE_URL`
-   (`https://kinobo.dev`) et `PUBLIC_CONTACT_EMAIL`. **Secret** : `IDENTITY_DENYLIST`.
-3. **Domaine** : acheter `kinobo.dev`, puis renseigner Settings → Pages → _Custom domain_.
-4. **DNS** (domaine apex) : enregistrements `A` vers `185.199.108.153`, `185.199.109.153`,
-   `185.199.110.153`, `185.199.111.153` et `AAAA` vers `2606:50c0:8000::153`,
-   `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` (à vérifier dans la
-   [documentation GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)).
-5. **HTTPS** : une fois le certificat émis, cocher _Enforce HTTPS_. L'extension `.dev` impose déjà
-   HTTPS aux navigateurs.
-6. **Redirection** : vérifier que `<compte>.github.io/<dépôt>` redirige vers `kinobo.dev`
-   (comportement de GitHub Pages quand le domaine personnalisé est actif).
+   (`https://kinobo.kobbo.fr`) et `PUBLIC_CONTACT_EMAIL`. **Secret** : `IDENTITY_DENYLIST`
+   (`gh secret set IDENTITY_DENYLIST < .identity-denylist`).
+3. **Domaine** : Settings → Pages → _Custom domain_ : `kinobo.kobbo.fr`.
+4. **DNS** : un enregistrement `CNAME` `kinobo` vers `k1n0b0n.github.io.` dans la zone `kobbo.fr`
+   (même principe que `ajat.kobbo.fr`).
+5. **HTTPS** : une fois le certificat émis, cocher _Enforce HTTPS_.
+6. **Redirection** : vérifier que `k1n0b0n.github.io/<dépôt>` redirige vers le domaine
+   personnalisé (comportement de GitHub Pages quand il est actif).
 
-Tant que le domaine n'est pas acquis et configuré, ne pas annoncer ni partager le site. Si
-`kinobo.dev` n'est pas obtenu, seuls `SITE_URL` et `public/CNAME` changent.
+Tant que le domaine n'est pas configuré et que `PUBLIC_CONTACT_EMAIL` n'est pas défini, le build de
+déploiement échoue et rien n'est publié.
+
+**Passer à `kinobo.dev`** : changer `public/CNAME` et la variable `SITE_URL`, puis, pour un domaine
+apex, créer les enregistrements `A` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
+`185.199.111.153`) et `AAAA` (`2606:50c0:8000::153` à `2606:50c0:8003::153`) à vérifier dans la
+[documentation GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
 
 GitHub Pages ne permet ni en-têtes HTTP ni règles serveur : tout le comportement vient des fichiers
 statiques.

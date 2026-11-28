@@ -88,7 +88,7 @@ fixent les choix ouverts du plan.
 
 ## D9b. Domaine personnalisé
 
-- **Decision**: `kinobo.dev`, pas encore acheté. Le DNS (enregistrements `A`/`AAAA` du domaine
+- **Decision**: `kinobo.kobbo.fr` pour l'instant (enregistrement `CNAME` vers `k1n0b0n.github.io.`), `kinobo.dev` à terme, pas encore acheté. Le DNS (enregistrements `A`/`AAAA` du domaine
   apex vers GitHub Pages) et l'option « Enforce HTTPS » sont configurés une fois le domaine acquis.
   Le workflow ne déploie en production qu'une fois le domaine renseigné dans `public/CNAME` et la
   variable `SITE_URL` définie.

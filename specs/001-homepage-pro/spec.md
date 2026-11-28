@@ -18,7 +18,8 @@
 - Q: Jusqu'où anonymiser le parcours ? → A: Seul le nom est retiré ; employeurs, rôles, villes et
   périodes restent nommés.
 - Q: Quel pseudonyme afficher ? → A: Kinobo.
-- Q: Quel nom de domaine ? → A: `kinobo.dev`, probable mais pas encore acheté.
+- Q: Quel nom de domaine ? → A: `kinobo.dev`, probable mais pas encore acheté ; en attendant,
+  `kinobo.kobbo.fr`.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -199,7 +200,7 @@ réduit activés au niveau système.
   le nom du propriétaire est retiré. Le pseudonyme est « Kinobo ».
 - L'adresse e-mail de contact ne doit contenir aucun élément du nom réel (voir FR-017). Elle est
   publique et affichée en clair : il s'agit d'un alias dédié sur le domaine du site (par exemple
-  `contact@kinobo.dev`), redirigé vers la vraie boîte et remplaçable si le spam devient gênant.
+  `contact@kobbo.fr`), redirigé vers la vraie boîte et remplaçable si le spam devient gênant.
 - **L'adresse e-mail n'est pas encore fournie** : elle est traitée comme une donnée de configuration
   du site. La publication est conditionnée à sa fourniture ; d'ici là, la page affiche un état
   clairement marqué comme provisoire en développement uniquement.
@@ -210,8 +211,8 @@ réduit activés au niveau système.
 - L'hébergement est GitHub Pages avec domaine personnalisé : pas d'en-têtes HTTP ni de règles de
   redirection configurables côté serveur ; le comportement attendu doit être obtenu avec des
   fichiers statiques seuls.
-- Le domaine visé est `kinobo.dev`, pas encore acheté. Tant qu'il n'est pas acquis et configuré, le
-  site n'est pas publié ; si ce domaine n'est finalement pas obtenu, seule sa valeur de configuration
-  change.
+- Le domaine actuel est `kinobo.kobbo.fr` ; le domaine visé à terme est `kinobo.dev`, pas encore
+  acheté. Le site n'est pas publié tant que le domaine n'est pas configuré ; changer de domaine ne
+  modifie que sa valeur de configuration.
 - Les photographies et visuels sont optionnels ; la page doit rester efficace sans photo.
 - Un téléchargement du CV en PDF est hors périmètre pour cette première version.

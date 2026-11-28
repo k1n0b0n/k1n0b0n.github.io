@@ -155,7 +155,7 @@ description: "Task list for the Kinobo homepage"
 - [X] T047 Câbler `npm run check` dans `package.json` : `lint`, `format:check`, `typecheck`, build, `check-contrast`, `check-images`, `check-identity`, tests Vitest et Playwright
 - [X] T048 [P] Créer `.github/workflows/deploy.yml` : `npm ci`, `npx playwright install --with-deps`, `npm run check` avec les valeurs fictives de T007 et le secret `IDENTITY_DENYLIST`, puis build de déploiement avec les variables du dépôt `SITE_URL` et `PUBLIC_CONTACT_EMAIL` (vraies valeurs), puis déploiement GitHub Pages ; actions tierces épinglées par SHA (research D9, D9b)
 - [X] T049 [P] Compléter `README.md` : installation, variables `PUBLIC_CONTACT_EMAIL` et `SITE_URL`, `.identity-denylist`, commandes de build et de test, hébergement GitHub Pages, configuration DNS du domaine, activation de « Enforce HTTPS » et vérification de la redirection depuis `*.github.io` (FR-015, FR-016 ; réglages de plateforme non testables automatiquement) (principe VIII)
-- [ ] T050 (scénarios 1 à 6, 8 et 9 validés en local ; reste 7, aperçu LinkedIn, et 10, qui concerne le déploiement) Exécuter les scénarios de `specs/001-homepage-pro/quickstart.md` et cocher chaque résultat ; corriger tout écart
+- [ ] T050 (scénarios 1 à 6, 8 et 9 validés en local ; reste 7, aperçu LinkedIn, à vérifier à la main ; le scénario 10 est validé) Exécuter les scénarios de `specs/001-homepage-pro/quickstart.md` et cocher chaque résultat ; corriger tout écart
 
 ---
 

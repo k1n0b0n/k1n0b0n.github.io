@@ -78,7 +78,7 @@ Résultat attendu : score ≥ 95 sur les quatre catégories, LCP < 1,5 s, CLS = 
 | 7. Partage LinkedIn | À faire après déploiement (balises vérifiées par `seo.spec.ts`) |
 | 8. Vie privée | OK : `privacy.spec.ts` (aucun cookie, aucune requête tierce) |
 | 9. Pseudonymat | OK : `check-identity` échoue quand un terme interdit est injecté |
-| 10. Déploiement | À valider après le passage en site utilisateur (voir ci-dessous) |
+| 10. Déploiement | OK (2026-11-28) : `https://k1n0b0n.github.io` répond en HTTPS valide, canonique, Open Graph, sitemap et `robots.txt` sur cette adresse, contact `mailto:`, 404 correcte. Reste à supprimer l'ancien DNS `kinobo.kobbo.fr` |
 
 Mesures Lighthouse (mobile) : performance 1, accessibilité 1, bonnes pratiques 0,96, SEO 1,
 LCP ≈ 0,9 s, CLS 0, TBT 0 ms, 57 Ko. Bureau : mêmes scores, LCP ≈ 0,25 s.

@@ -8,7 +8,7 @@ Portfolio et site professionnel d'ingénieur web.
 Le rendu statique (SSG) ou hybride léger MUST être le choix par défaut. Aucun JavaScript côté
 client MUST être introduit pour du contenu purement éditorial ou de présentation. Les composants
 serveur/statiques MUST être la norme ; l'interactivité client MUST être réservée aux composants qui
-l'exigent réellement (filtres dynamiques, formulaire de contact, changement de thème).
+l'exigent réellement (filtres dynamiques, changement de thème).
 
 Justification : un portfolio d'ingénieur démontre la maîtrise technique par la sobriété et la
 rapidité, pas par la sur-ingénierie.
@@ -39,7 +39,7 @@ globale.
 ### IV. Typage fort et qualité du code
 TypeScript MUST être en `strict: true`, sans `any` implicite ni explicite.
 
-- Les données externes (CMS, fichiers Markdown/MDX, formulaires) MUST être validées par des schémas
+- Les données externes (CMS, fichiers Markdown/MDX, variables d'environnement) MUST être validées par des schémas
   typés (ex. Zod).
 - Les composants MUST être petits, réutilisables et à responsabilité unique.
 - Le linting et le formatage MUST passer sans erreur avant tout commit.
@@ -63,8 +63,9 @@ Aucun secret MUST être exposé côté client ; la collecte de données personne
 
 - Les clés API (envoi d'e-mails, webhooks) MUST rester côté serveur ou dans des variables
   d'environnement.
-- Les formulaires MUST avoir une protection anti-spam (honeypot ou rate-limiting) et une validation
-  stricte des entrées côté serveur.
+- Le site MUST NOT comporter de formulaire de contact ni de traitement serveur de messages : le
+  contact MUST passer par un lien `mailto:` dont l'adresse est affichée en clair. Tout ajout d'un
+  formulaire MUST d'abord faire l'objet d'un amendement de cette constitution.
 - La mesure d'audience MUST utiliser un outil sans cookies conforme RGPD (ex. Plausible, Umami),
   de sorte qu'aucune bannière de cookies ne soit nécessaire.
 
@@ -97,9 +98,9 @@ d'ingénieur est jugé aussi sur sa reproductibilité.
 Aucune fonctionnalité n'est terminée tant que les vérifications automatisées ne passent pas :
 
 - Le build de production MUST s'achever sans avertissement ni erreur de type.
-- Les tests unitaires MUST couvrir la logique métier (validation de formulaire, tri/filtrage de
-  projets).
-- Des tests E2E MUST couvrir les parcours critiques (navigation, envoi du formulaire de contact).
+- Les tests unitaires MUST couvrir la logique métier (validation des schémas de contenu et de
+  la configuration, construction du lien de contact, tri/filtrage de projets).
+- Des tests E2E MUST couvrir les parcours critiques (navigation, accès au contact par e-mail via le lien `mailto:`).
 - Les seuils des principes II et III MUST être vérifiés (Lighthouse ≥ 95, WCAG 2.1 AA).
 - La documentation MUST refléter le changement livré (principe VIII).
 
@@ -121,4 +122,4 @@ Cette constitution prévaut sur toute autre pratique du projet.
 - **Conformité** : chaque spec, plan et revue de PR MUST vérifier le respect des principes ; toute
   complexité ajoutée MUST être justifiée au regard du principe I.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 1.2.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

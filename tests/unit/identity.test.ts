@@ -10,7 +10,7 @@ describe('findTerms', () => {
     expect(findTerms('dupontel', ['Dupôntél'])).toEqual(['Dupôntél']);
   });
   it('ne renvoie rien en l’absence de terme', () => {
-    expect(findTerms('Kinobo, ingénieur logiciel', ['dupontel'])).toEqual([]);
+    expect(findTerms('K1n0b0n, ingénieur logiciel', ['dupontel'])).toEqual([]);
   });
 });
 

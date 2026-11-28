@@ -11,6 +11,6 @@ test.describe('Page d’erreur (US4)', () => {
     await expect(link).toBeVisible();
     await link.click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'Kinobo' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'K1n0b0n' })).toBeVisible();
   });
 });

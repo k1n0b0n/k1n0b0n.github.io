@@ -1,4 +1,4 @@
-# Implementation Plan: Page d'accueil professionnelle (Kinobo)
+# Implementation Plan: Page d'accueil professionnelle (K1n0b0n)
 
 **Branch**: `001-homepage-pro` | **Date**: 2026-11-28 (révisé après clarifications) | **Spec**: [spec.md](spec.md)
 
@@ -6,7 +6,7 @@
 
 ## Summary
 
-Une page d'accueil statique en français (plus une page 404), publiée sous le pseudonyme « Kinobo »
+Une page d'accueil statique en français (plus une page 404), publiée sous le pseudonyme « K1n0b0n »
 sur GitHub Pages (`https://k1n0b0n.github.io`), qui présente le profil, l'expertise, le parcours et
 les contributions open source, avec une action de contact par `mailto:` en haut et en bas
 de page. Le nom réel n'apparaît nulle part et un contrôle automatisé le garantit. Approche : site

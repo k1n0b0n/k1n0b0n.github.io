@@ -1,9 +1,9 @@
 ---
 
-description: "Task list for the Kinobo homepage"
+description: "Task list for the K1n0b0n homepage"
 ---
 
-# Tasks: Page d'accueil professionnelle (Kinobo)
+# Tasks: Page d'accueil professionnelle (K1n0b0n)
 
 **Input**: Design documents from `/specs/001-homepage-pro/`
 
@@ -60,11 +60,11 @@ description: "Task list for the Kinobo homepage"
 
 ### Tests for User Story 1
 
-- [X] T015 [P] [US1] Écrire le test E2E en échec `tests/e2e/identity.spec.ts` : pseudonyme « Kinobo », titre, localisation et accroche visibles sans défilement à 375 px et 1440 px, pas de défilement horizontal à 320 px
+- [X] T015 [P] [US1] Écrire le test E2E en échec `tests/e2e/identity.spec.ts` : pseudonyme « K1n0b0n », titre, localisation et accroche visibles sans défilement à 375 px et 1440 px, pas de défilement horizontal à 320 px
 
 ### Implementation for User Story 1
 
-- [X] T016 [P] [US1] Créer `src/content/profile.yaml` conforme à `Profile` de `data-model.md` : pseudonyme « Kinobo », titre d'ingénieur logiciel fullstack, localisation, accroche et résumé tirés de `~/Documents/career-ops/cv.md`, sans nom réel ni téléphone (FR-013, FR-017)
+- [X] T016 [P] [US1] Créer `src/content/profile.yaml` conforme à `Profile` de `data-model.md` : pseudonyme « K1n0b0n », titre d'ingénieur logiciel fullstack, localisation, accroche et résumé tirés de `~/Documents/career-ops/cv.md`, sans nom réel ni téléphone (FR-013, FR-017)
 - [X] T017 [P] [US1] Créer `src/components/Hero.astro` : `<h1>` du pseudonyme, titre, localisation, accroche, sans JavaScript client
 - [X] T018 [US1] Assembler `src/pages/index.astro` avec `BaseLayout` et `Hero`, chargement de `Profile` depuis la collection ; faire passer T015
 

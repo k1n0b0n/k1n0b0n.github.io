@@ -1,7 +1,7 @@
-# Kinobo
+# K1n0b0n
 
 Site professionnel d'ingénieur logiciel : une page d'accueil statique en français, publiée sous le
-pseudonyme « Kinobo » sur GitHub Pages : `https://k1n0b0n.github.io`.
+pseudonyme « K1n0b0n » sur GitHub Pages : `https://k1n0b0n.github.io`.
 
 Les règles du projet sont dans [`.specify/memory/constitution.md`](.specify/memory/constitution.md).
 La spécification, le plan et les tâches sont dans [`specs/001-homepage-pro/`](specs/001-homepage-pro/).

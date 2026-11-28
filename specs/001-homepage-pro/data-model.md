@@ -9,7 +9,7 @@ de session, aucune transition d'état.
 
 | Champ | Type | Règle de validation |
 |-------|------|---------------------|
-| `pseudonym` | texte | non vide ; « Kinobo » ; ne doit contenir aucun terme interdit |
+| `pseudonym` | texte | non vide ; « K1n0b0n » ; ne doit contenir aucun terme interdit |
 | `title` | texte | non vide ; titre professionnel affiché |
 | `location` | texte | non vide |
 | `tagline` | texte | non vide, ≤ 200 caractères |

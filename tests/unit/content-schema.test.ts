@@ -11,7 +11,7 @@ import {
 
 const link = { label: 'GitHub', url: 'https://github.com/exemple' };
 const profile = {
-  pseudonym: 'Kinobo',
+  pseudonym: 'K1n0b0n',
   title: 'Ingénieur logiciel fullstack',
   location: 'Bordeaux',
   tagline: 'Des produits web durables.',

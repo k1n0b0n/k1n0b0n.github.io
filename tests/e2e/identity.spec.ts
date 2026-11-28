@@ -4,7 +4,7 @@ test.describe('Identité (US1)', () => {
   test('affiche pseudonyme, titre, localisation et accroche sans défilement', async ({ page }) => {
     await page.goto('/');
     const hero = page.locator('[data-testid="hero"]');
-    await expect(hero.getByRole('heading', { level: 1, name: 'Kinobo' })).toBeVisible();
+    await expect(hero.getByRole('heading', { level: 1, name: 'K1n0b0n' })).toBeVisible();
     const viewport = page.viewportSize();
     expect(viewport).not.toBeNull();
 

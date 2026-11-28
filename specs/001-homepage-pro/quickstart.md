@@ -45,7 +45,7 @@ Résultat attendu : score ≥ 95 sur les quatre catégories, LCP < 1,5 s, CLS = 
 
 ## Scénarios manuels
 
-1. **Identité (US1)** : ouvrir la page sur un écran de 375 px puis de 1440 px ; « Kinobo », le titre, la
+1. **Identité (US1)** : ouvrir la page sur un écran de 375 px puis de 1440 px ; « K1n0b0n », le titre, la
    localisation et l'accroche sont visibles sans défilement.
 2. **Contact (US2)** : activer le bouton de contact en haut, puis en bas ; un nouveau message adressé
    à l'adresse configurée s'ouvre. L'adresse est visible en clair.

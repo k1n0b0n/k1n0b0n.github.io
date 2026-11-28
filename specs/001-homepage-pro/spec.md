@@ -18,7 +18,7 @@
   structurées, aperçus de partage, domaine).
 - Q: Jusqu'où anonymiser le parcours ? → A: Seul le nom est retiré ; employeurs, rôles, villes et
   périodes restent nommés.
-- Q: Quel pseudonyme afficher ? → A: Kinobo.
+- Q: Quel pseudonyme afficher ? → A: K1n0b0n.
 - Q: Quel nom de domaine ? → A: d'abord `kinobo.dev`, puis `kinobo.kobbo.fr` (remplacés plus bas).
 - Q: Domaine personnalisé ou adresse GitHub ? → A: Le site est la page GitHub de l'utilisateur,
   `https://k1n0b0n.github.io`, sans domaine personnalisé.
@@ -198,7 +198,7 @@ réduit activés au niveau système.
 
 - Le propriétaire s'exprime sous un pseudonyme ; le contenu est issu de son CV (dossier career-ops),
   sélectionné pour rester synthétique. Employeurs, rôles, villes et périodes sont conservés ; seul
-  le nom du propriétaire est retiré. Le pseudonyme est « Kinobo ».
+  le nom du propriétaire est retiré. Le pseudonyme est « K1n0b0n ».
 - L'adresse e-mail de contact ne doit contenir aucun élément du nom réel (voir FR-017). Elle est
   publique et affichée en clair : il s'agit d'un alias dédié (par exemple
   `contact@kobbo.fr`), redirigé vers la vraie boîte et remplaçable si le spam devient gênant.

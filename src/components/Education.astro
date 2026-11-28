@@ -9,17 +9,20 @@ const { education } = Astro.props;
 ---
 
 <section id="formation" class="section" aria-labelledby="formation-titre">
-  <div class="conteneur">
+  <div class="conteneur section__corps">
     <h2 id="formation-titre" class="section__titre">
       Formation
     </h2>
     <ul class="formations">
       {education.map((item) => (
-        <li>
-          <p class="formation__diplome">{item.degree}</p>
-          <p class="formation__lieu">
-            {item.institution} · {item.startYear}–{item.endYear}
+        <li class="formation">
+          <p class="formation__annees">
+            {item.startYear}–{item.endYear}
           </p>
+          <div>
+            <p class="formation__diplome">{item.degree}</p>
+            <p class="formation__lieu">{item.institution}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -27,15 +30,28 @@ const { education } = Astro.props;
 </section>
 
 <style>
-  .formations {
+  .formation {
     display: grid;
-    gap: var(--espace-4);
+    gap: var(--espace-1);
+    padding-block: var(--espace-4);
+    border-top: 1px solid var(--bordure);
   }
-  .formation__diplome {
-    font-size: var(--texte-l);
-    font-weight: 700;
+  .formation:first-child {
+    border-top-color: var(--bordure-forte);
   }
+  .formation__annees,
   .formation__lieu {
     color: var(--texte-doux);
+    font-size: var(--texte-s);
+  }
+  .formation__diplome {
+    font-size: var(--texte-m);
+    font-weight: 500;
+  }
+  @media (min-width: 48rem) {
+    .formation {
+      grid-template-columns: 12rem 1fr;
+      gap: var(--espace-5);
+    }
   }
 </style>

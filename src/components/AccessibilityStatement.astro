@@ -1,0 +1,119 @@
+---
+import type { Declaration } from '../lib/schemas';
+import { buildMailto } from '../lib/contact';
+
+interface Props {
+  declaration: Declaration;
+  email: string | null;
+}
+
+const { declaration, email } = Astro.props;
+const status = {
+  total: 'Totalement conforme',
+  partial: 'Partiellement conforme',
+  none: 'Non conforme',
+} as const;
+const date = new Date(`${declaration.evaluatedOn}T00:00:00Z`).toLocaleDateString('fr-FR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<section id="declaration" class="declaration" aria-labelledby="declaration-titre">
+  <div class="conteneur section__corps">
+    <h2 id="declaration-titre" class="declaration__titre">
+      Accessibilité et sobriété
+    </h2>
+    <div class="declaration__corps">
+      <dl class="declaration__etats">
+        <div>
+          <dt>RGAA</dt>
+          <dd>{status[declaration.rgaaStatus]}</dd>
+        </div>
+        <div>
+          <dt>RGESN</dt>
+          <dd>{status[declaration.rgesnStatus]}</dd>
+        </div>
+        {declaration.ecoIndex && (
+          <div>
+            <dt>EcoIndex</dt>
+            <dd>Classe {declaration.ecoIndex}</dd>
+          </div>
+        )}
+      </dl>
+      <p>
+        Évaluation du <time datetime={declaration.evaluatedOn}>{date}</time>.
+        <span data-testid="declaration-method"> {declaration.method}</span>
+      </p>
+      {declaration.limits && declaration.limits.length > 0 && (
+        <ul class="declaration__limites">
+          {declaration.limits.map((limit) => (
+            <li data-testid="declaration-limit">{limit}</li>
+          ))}
+        </ul>
+      )}
+      <p>
+        Un défaut d’accessibilité à signaler ?
+        {email !== null ? (
+          <a href={buildMailto(email, 'Signaler un défaut d’accessibilité')}>
+            Écrire à l’adresse de contact
+          </a>
+        ) : (
+          <span> Adresse de contact à renseigner.</span>
+        )}
+        En cas de réponse insatisfaisante, vous pouvez saisir le
+        <a href="https://formulaire.defenseurdesdroits.fr/" rel="noopener">
+          Défenseur des droits
+        </a>
+        .
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .declaration {
+    padding-block: var(--espace-6);
+    border-top: 1px solid var(--bordure);
+    font-size: var(--texte-s);
+  }
+  .declaration__titre {
+    font-size: var(--texte-m);
+    font-weight: 500;
+  }
+  .declaration__corps {
+    display: grid;
+    gap: var(--espace-3);
+    max-width: var(--lecture);
+    color: var(--texte-doux);
+  }
+  .declaration__etats {
+    display: grid;
+    margin: 0;
+    border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon);
+    background: var(--surface);
+  }
+  .declaration__etats div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: var(--espace-3);
+    padding: var(--espace-2) var(--espace-4);
+  }
+  .declaration__etats div + div {
+    border-top: 1px solid var(--bordure);
+  }
+  .declaration__etats dd {
+    margin: 0;
+    color: var(--texte);
+  }
+  .declaration__limites {
+    list-style: disc;
+    padding-left: var(--espace-5);
+  }
+  a {
+    color: var(--accent);
+  }
+</style>

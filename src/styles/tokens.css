@@ -1,18 +1,22 @@
 :root {
   color-scheme: light;
 
-  --fond: #fbfaf7;
-  --fond-doux: #f0eee7;
-  --texte: #16181d;
-  --texte-doux: #484d5a;
-  --accent: #2b35c9;
+  /* Papier calque : fond froid, encre bleue */
+  --fond: #f5f7fa;
+  --surface: #ffffff;
+  --surface-haute: #eceff4;
+  --texte: #111827;
+  --texte-doux: #4b5565;
+  --accent: #1f5fae;
   --accent-texte: #ffffff;
-  --bordure: #d6d2c6;
-  --bordure-forte: #7a7f8c;
-  --focus: #2b35c9;
+  --bordure: #dde2ea;
+  --bordure-forte: #6b7585;
+  --focus: #1f5fae;
+  --motif-1: #1f5fae;
+  --motif-2: #d3dff0;
 
-  --police: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --police-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --police:
+    'Geist Variable', 'Geist Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --espace-1: 0.25rem;
   --espace-2: 0.5rem;
@@ -26,26 +30,38 @@
   --texte-s: 0.875rem;
   --texte-m: 1.0625rem;
   --texte-l: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --titre-2: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
-  --titre-1: clamp(2.75rem, 1.8rem + 4.5vw, 5.5rem);
+  --titre-2: clamp(1.75rem, 1.5rem + 0.9vw, 2rem);
+  --titre-1: clamp(2.25rem, 1.6rem + 3vw, 4.5rem);
 
-  --rayon: 0.75rem;
-  --largeur: 68rem;
-  --lecture: 40rem;
+  --rayon: 0.5rem;
+  --largeur: 72rem;
+  --lecture: 42rem;
+  --hauteur-entete: 3.5rem;
+  --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --hauteur-entete: 4rem;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
 
-    --fond: #0f1218;
-    --fond-doux: #171b24;
-    --texte: #eceef3;
-    --texte-doux: #b3b8c6;
-    --accent: #8f9bff;
-    --accent-texte: #0b0d18;
-    --bordure: #2a3040;
-    --bordure-forte: #7d8497;
-    --focus: #b3baff;
+    /* Cyanotype : bleu nuit, traits clairs */
+    --fond: #0b0d14;
+    --surface: #11141c;
+    --surface-haute: #1a1e28;
+    --texte: #eef0f5;
+    --texte-doux: #a3a9b8;
+    --accent: #8cc0ff;
+    --accent-texte: #0b0d14;
+    --bordure: #232836;
+    --bordure-forte: #7b8499;
+    --focus: #8cc0ff;
+    --motif-1: #4a82c4;
+    --motif-2: #16233a;
   }
 }

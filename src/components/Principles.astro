@@ -1,0 +1,52 @@
+---
+import type { Principle } from '../lib/schemas';
+
+interface Props {
+  principles: Principle[];
+}
+
+const { principles } = Astro.props;
+---
+
+<section id="methode" class="section" aria-labelledby="methode-titre">
+  <div class="conteneur section__corps">
+    <h2 id="methode-titre" class="section__titre">
+      Manière de travailler
+    </h2>
+    <ul class="principes">
+      {principles.map((principle) => (
+        <li class="principe" data-testid="principle">
+          <h3 class="principe__titre">{principle.title}</h3>
+          <p class="principe__texte">{principle.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .principes {
+    display: grid;
+    gap: var(--espace-5);
+  }
+  .principe {
+    padding-top: var(--espace-3);
+    border-top: 1px solid var(--bordure-forte);
+  }
+  .principe__titre {
+    font-size: var(--texte-m);
+    font-weight: 500;
+  }
+  .principe__texte {
+    max-width: 46ch;
+    margin-top: var(--espace-2);
+    color: var(--texte-doux);
+  }
+  @media (min-width: 48rem) {
+    .principes {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--espace-6);
+      row-gap: var(--espace-6);
+    }
+  }
+</style>

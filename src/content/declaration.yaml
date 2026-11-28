@@ -1,0 +1,7 @@
+declaration:
+  rgaaStatus: partial
+  rgesnStatus: partial
+  evaluatedOn: '2026-11-28'
+  method: Auto-évaluation en cours, avec des contrôles automatiques et une revue manuelle.
+  limits:
+    - Revue manuelle à effectuer.

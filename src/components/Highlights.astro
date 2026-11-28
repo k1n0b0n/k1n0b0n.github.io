@@ -1,0 +1,57 @@
+---
+import type { Highlight } from '../lib/schemas';
+
+interface Props {
+  highlights: Highlight[];
+}
+
+const { highlights } = Astro.props;
+---
+
+<ul class="messages">
+  {highlights.map((highlight) => (
+    <li class="message" data-testid="highlight">
+      <p class="message__titre">{highlight.title}</p>
+      <p class="message__texte">{highlight.text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .messages {
+    display: grid;
+    border-block: 1px solid var(--bordure-forte);
+  }
+  .message {
+    padding: var(--espace-3) 0;
+  }
+  .message + .message {
+    border-top: 1px solid var(--bordure);
+  }
+  .message__titre {
+    font-size: var(--texte-m);
+    font-weight: 500;
+  }
+  .message__texte {
+    margin-top: var(--espace-1);
+    color: var(--texte-doux);
+    font-size: var(--texte-s);
+    line-height: 1.45;
+  }
+
+  @media (min-width: 48rem) {
+    .messages {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .message {
+      padding: var(--espace-4) var(--espace-5);
+    }
+    .message:first-child {
+      padding-left: 0;
+    }
+    .message + .message {
+      border-top: 0;
+      border-left: 1px solid var(--bordure);
+    }
+  }
+</style>

@@ -6,8 +6,8 @@ test.describe('Expertise et parcours (US3)', () => {
     const section = page.locator('#expertise');
     await expect(section.getByRole('heading', { level: 2 })).toBeVisible();
     const domaines = section.locator('[data-testid="expertise-domain"]');
-    expect(await domaines.count()).toBeGreaterThanOrEqual(5);
-    for (const nom of ['Backend', 'Frontend', 'Architecture', 'IA', 'Qualité']) {
+    expect(await domaines.count()).toBeGreaterThanOrEqual(7);
+    for (const nom of ['Backend', 'Frontend', 'Architecture', 'IA', 'Qualité', 'DevOps', 'UX']) {
       await expect(section).toContainText(nom);
     }
     for (const domaine of await domaines.all()) {
@@ -31,11 +31,44 @@ test.describe('Expertise et parcours (US3)', () => {
     }
   });
 
-  test('présente la formation et les contributions open source', async ({ page }) => {
+  test('présente la manière de travailler en quatre principes', async ({ page }) => {
+    await page.goto('/');
+    const principes = page.locator('#methode [data-testid="principle"]');
+    await expect(principes).toHaveCount(4);
+    for (const principe of await principes.all()) {
+      await expect(principe.locator('h3')).not.toBeEmpty();
+    }
+  });
+
+  test('sépare les projets personnels des contributions à des tiers', async ({ page }) => {
+    await page.goto('/');
+    const projets = page.locator('#projets [data-testid="project-card"]');
+    expect(await projets.count()).toBeGreaterThanOrEqual(4);
+    const contributions = page.locator('#contributions [data-testid="open-source-item"]');
+    expect(await contributions.count()).toBeGreaterThanOrEqual(2);
+    await expect(page.locator('#projets [data-testid="open-source-item"]')).toHaveCount(0);
+  });
+
+  test('présente la formation', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#formation')).toContainText('ingénieur');
-    const contributions = page.locator('#open-source [data-testid="open-source-item"]');
-    expect(await contributions.count()).toBeGreaterThanOrEqual(6);
+  });
+
+  test('ordonne les sections comme le contrat', async ({ page }) => {
+    await page.goto('/');
+    const ids = await page
+      .locator('main section[id]')
+      .evaluateAll((nodes) => nodes.map((node) => node.id));
+    expect(ids).toEqual([
+      'accueil',
+      'expertise',
+      'methode',
+      'parcours',
+      'projets',
+      'contributions',
+      'formation',
+      'contact',
+    ]);
   });
 
   test('tous les liens externes sont en https et ne révèlent pas l’identité', async ({ page }) => {

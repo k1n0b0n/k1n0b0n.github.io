@@ -15,31 +15,38 @@ test.describe('Accessibilité et préférences (US4)', () => {
 
   test('la navigation au clavier est complète, ordonnée et visible', async ({ page }) => {
     await page.goto('/');
-    const expected = await page.locator('a[href]').count();
+    const expected = await page.evaluate(
+      () =>
+        Array.from(document.querySelectorAll('a[href]')).filter(
+          (a) => a.getClientRects().length > 0,
+        ).length,
+    );
     const order: string[] = [];
-    const tops: number[] = [];
+    const positions: number[] = [];
     for (let index = 0; index < expected; index += 1) {
       await page.keyboard.press('Tab');
       const info = await page.evaluate(() => {
         const element = document.activeElement as HTMLElement | null;
         if (!element || element === document.body) return null;
         const style = getComputedStyle(element);
-        const rect = element.getBoundingClientRect();
         return {
           href: element.getAttribute('href') ?? '',
           outlineWidth: parseFloat(style.outlineWidth),
           outlineStyle: style.outlineStyle,
-          top: rect.top + window.scrollY,
+          position: Array.from(document.querySelectorAll('a[href]'))
+            .filter((a) => a.getClientRects().length > 0)
+            .indexOf(element),
         };
       });
       expect(info, `élément focalisé n°${index + 1}`).not.toBeNull();
       expect(info!.outlineStyle).not.toBe('none');
       expect(info!.outlineWidth).toBeGreaterThanOrEqual(2);
       order.push(info!.href);
-      tops.push(info!.top);
+      positions.push(info!.position);
     }
     expect(order[0]).toBe('#contenu');
-    expect([...tops].sort((a, b) => a - b)).toEqual(tops);
+    // L'ordre de tabulation suit l'ordre du document (l'en-tête fixe ne change pas la suite).
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
   });
 
   test('le thème sombre s’applique avec prefers-color-scheme', async ({ page }) => {
@@ -76,5 +83,136 @@ test.describe('Accessibilité et préférences (US4)', () => {
     expect(await page.locator('main').count()).toBe(1);
     expect(await page.locator('header').count()).toBeGreaterThanOrEqual(1);
     expect(await page.locator('footer').count()).toBe(1);
+  });
+
+  test('ne masque jamais l’élément focalisé sous l’en-tête fixe', async ({ page }) => {
+    await page.goto('/');
+    const count = await page.evaluate(
+      () =>
+        Array.from(document.querySelectorAll('a[href]')).filter(
+          (a) => a.getClientRects().length > 0,
+        ).length,
+    );
+    for (let index = 0; index < count; index += 1) {
+      await page.keyboard.press('Tab');
+      const hidden = await page.evaluate(() => {
+        const element = document.activeElement as HTMLElement;
+        const header = document.querySelector('header') as HTMLElement;
+        if (header.contains(element) || element.classList.contains('lien-evitement')) return false;
+        return element.getBoundingClientRect().top < header.getBoundingClientRect().bottom;
+      });
+      expect(hidden, `élément focalisé n°${index + 1}`).toBe(false);
+    }
+  });
+
+  for (const [width, zoom] of [
+    [320, 1],
+    [640, 2],
+  ] as const) {
+    test(`ne déborde pas à ${width} px (zoom ${zoom}) avec un espacement du texte modifié`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('/');
+      await page.addStyleTag({
+        content:
+          '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}',
+      });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test('contraste forcé : le motif disparaît, le texte et les actions restent visibles', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ forcedColors: 'active' });
+    await page.goto('/');
+    await expect(page.locator('[data-motif]')).toBeHidden();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('header a[href^="mailto:"]')).toBeVisible();
+  });
+
+  test('mouvement réduit : aucune animation sur le motif', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const names = await page
+      .locator('[data-motif] .m1')
+      .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).animationName));
+    expect(names.every((name) => name === 'none')).toBe(true);
+  });
+
+  test('sans JavaScript, toutes les sections restent visibles et opaques', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4323/');
+    for (const id of [
+      'expertise',
+      'methode',
+      'parcours',
+      'projets',
+      'contributions',
+      'formation',
+      'contact',
+      'declaration',
+    ]) {
+      const section = page.locator(`#${id}`);
+      await expect(section).toBeVisible();
+      expect(await section.evaluate((node) => getComputedStyle(node).opacity)).toBe('1');
+    }
+    await context.close();
+  });
+
+  test('les liens ont un nom accessible et la même destination pour le même nom', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const links = await page.locator('a[href]').evaluateAll((nodes) =>
+      nodes
+        .filter((node) => node.getClientRects().length > 0)
+        .map((node) => ({
+          name: (node.textContent ?? '').trim().replace(/\s+/g, ' '),
+          href: node.getAttribute('href'),
+        })),
+    );
+    const byName = new Map<string, Set<string | null>>();
+    for (const link of links) {
+      expect(link.name, `lien ${link.href}`).not.toBe('');
+      byName.set(link.name, (byName.get(link.name) ?? new Set()).add(link.href));
+    }
+    for (const [name, hrefs] of byName) {
+      expect(hrefs.size, `intitulé « ${name} »`).toBe(1);
+    }
+  });
+
+  test('sans les polices : pas de défilement horizontal ni de décalage', async ({ page }) => {
+    await page.route('**/*.woff2', (route) => route.abort());
+    await page.goto('/');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test('des textes très longs ne débordent pas', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/');
+    await page.evaluate(() => {
+      const long = 'Mot'.repeat(40) + ' ' + 'très long texte '.repeat(30);
+      for (const selector of [
+        '[data-testid="hero-tagline"]',
+        '.experience__resume',
+        '.vedette__description',
+      ]) {
+        const node = document.querySelector(selector);
+        if (node) node.textContent = long;
+      }
+    });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 });

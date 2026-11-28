@@ -35,4 +35,13 @@ test.describe('Vie privée et JavaScript (FR-012, SC-007)', () => {
       page.getByText(/accepter (tous )?les cookies|gérer (mes )?cookies|consentement/i),
     ).toHaveCount(0);
   });
+
+  test('le thème ne dépend d’aucun script ni stockage', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    expect(await page.locator('html').getAttribute('data-theme')).toBeNull();
+    expect(await page.evaluate(() => localStorage.length)).toBe(0);
+    const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(background).toBe('rgb(11, 13, 20)');
+  });
 });

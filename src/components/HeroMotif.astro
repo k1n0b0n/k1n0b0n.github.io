@@ -1,0 +1,43 @@
+---
+import { renderMotif } from '../lib/motif';
+
+const svg = renderMotif();
+---
+
+<div class="motif" data-motif aria-hidden="true" set:html={svg} />
+
+<style is:global>
+  .motif {
+    overflow: hidden;
+    border-radius: var(--rayon);
+    background: var(--motif-2);
+    aspect-ratio: 3 / 2;
+  }
+  .motif svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .motif .m2 {
+    fill: var(--motif-2);
+  }
+  .motif .m1 {
+    fill: var(--motif-1);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Un seul moment de mouvement : les pièces se posent en diagonale, une fois. */
+  @media (prefers-reduced-motion: no-preference) {
+    .motif .m1 {
+      animation: motif-pose 480ms var(--courbe) backwards;
+      animation-delay: calc(var(--d) * 28ms);
+    }
+  }
+  @keyframes motif-pose {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+</style>

@@ -28,14 +28,14 @@ production échoue si l'une manque ou est invalide : rien ne peut être publié 
 
 ### Commandes
 
-| Commande           | Effet                                                                                           |
-| ------------------ | ----------------------------------------------------------------------------------------------- |
-| `npm run dev`      | Serveur de développement                                                                        |
-| `npm run build`    | Build de production dans `dist/`                                                                |
-| `npm run check`    | Toutes les vérifications : lint, format, types, tests, build, contrastes, images, identité, E2E |
-| `npm test`         | Tests unitaires (Vitest)                                                                        |
-| `npm run test:e2e` | Tests E2E (Playwright) sur `dist/` déjà construit                                               |
-| `npm run lhci`     | Lighthouse CI mobile et bureau (seuil 0,95, LCP, CLS, TBT, poids)                               |
+| Commande           | Effet                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------- |
+| `npm run dev`      | Serveur de développement                                                                                |
+| `npm run build`    | Build de production dans `dist/`                                                                        |
+| `npm run check`    | Toutes les vérifications : lint, format, types, tests, build, contrastes, budget, images, identité, E2E |
+| `npm test`         | Tests unitaires (Vitest)                                                                                |
+| `npm run test:e2e` | Tests E2E (Playwright) sur `dist/` déjà construit                                                       |
+| `npm run lhci`     | Lighthouse CI mobile et bureau (seuil 0,95, LCP, CLS, TBT, poids)                                       |
 
 `npm run check` construit avec des valeurs **fictives** (`test@example.invalid`,
 `https://example.invalid`) : les tests ne dépendent jamais des vraies valeurs. Il faut les
@@ -45,9 +45,23 @@ déploiement.
 
 ### Contenu
 
-Le texte du site est dans `src/content/*.yaml` (profil, expertise, expériences, formation, open
-source). Il est validé au build par des schémas Zod (`src/lib/schemas.ts`) : une erreur de contenu
-fait échouer le build. Les couleurs sont des jetons dans `src/styles/tokens.css`.
+Le texte du site est dans `src/content/*.yaml` (profil, messages clés, expertise, principes,
+expériences, formation, projets et contributions, déclaration). Il est validé au build par des schémas Zod (`src/lib/schemas.ts`) : une erreur de contenu
+fait échouer le build. Les couleurs sont des jetons dans `src/styles/tokens.css`, réglés
+séparément pour les thèmes clair et sombre (`prefers-color-scheme`, sans bascule ni JavaScript).
+
+### Design, accessibilité et sobriété
+
+- La direction visuelle (plan d'architecte, pavage géométrique, cartouche, Geist seule) est décrite dans
+  `specs/002-site-redesign/design-direction.md`. Elle est issue des skills `/unslop` (plugin
+  `unslop@heydamir`) et `frontend-design`.
+- `scripts/check-budget.mjs` vérifie le budget de la page d'accueil : 150 Ko, 10 requêtes, aucun
+  tiers, une police.
+- Le site vise le RGAA niveau AA et le RGESN. La déclaration d'accessibilité et de sobriété est dans
+  `src/content/declaration.yaml` et s'affiche en pied de page : ses états ne passent à `total`
+  qu'après la revue manuelle (clavier, lecteur d'écran, 200 %, contraste forcé).
+- Le motif de l'accueil est généré au build par `src/lib/motif.ts` (graine fixe) ; la variante
+  aléatoire à chaque chargement est prévue dans une spec séparée.
 
 ## Pseudonymat
 

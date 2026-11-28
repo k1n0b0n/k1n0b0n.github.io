@@ -8,10 +8,10 @@ interface Props {
 const { contributions } = Astro.props;
 ---
 
-<section id="open-source" class="section section--douce" aria-labelledby="open-source-titre">
-  <div class="conteneur">
-    <h2 id="open-source-titre" class="section__titre">
-      Open source
+<section id="contributions" class="section" aria-labelledby="contributions-titre">
+  <div class="conteneur section__corps">
+    <h2 id="contributions-titre" class="section__titre">
+      Contributions open source
     </h2>
     <ul class="contributions">
       {contributions.map((item) => (
@@ -21,8 +21,10 @@ const { contributions } = Astro.props;
               {item.project}
             </a>
           </h3>
-          <p class="contribution__description">{item.description}</p>
-          <p>{item.contribution}</p>
+          <div>
+            <p>{item.description}</p>
+            <p class="contribution__detail">{item.contribution}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -30,29 +32,31 @@ const { contributions } = Astro.props;
 </section>
 
 <style>
-  .section--douce {
-    background: var(--fond-doux);
-  }
-  .contributions {
-    display: grid;
-    gap: var(--espace-5);
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  }
   .contribution {
-    padding: var(--espace-5);
-    border: 1px solid var(--bordure);
-    border-radius: var(--rayon);
-    background: var(--fond);
+    display: grid;
+    gap: var(--espace-1);
+    padding-block: var(--espace-4);
+    border-top: 1px solid var(--bordure);
+  }
+  .contribution:first-child {
+    border-top-color: var(--bordure-forte);
   }
   .contribution__projet {
-    font-size: var(--texte-l);
-    font-weight: 700;
+    font-size: var(--texte-m);
+    font-weight: 500;
   }
   .contribution__projet a {
     color: var(--accent);
   }
-  .contribution__description {
-    margin-bottom: var(--espace-2);
+  .contribution__detail {
+    margin-top: var(--espace-1);
     color: var(--texte-doux);
+    font-size: var(--texte-s);
+  }
+  @media (min-width: 48rem) {
+    .contribution {
+      grid-template-columns: 12rem 1fr;
+      gap: var(--espace-5);
+    }
   }
 </style>

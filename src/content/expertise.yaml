@@ -22,3 +22,11 @@ qualite:
   name: Qualité et livraison
   order: 6
   skills: [Analyse statique, Tests fonctionnels, Revue de code, Principes SOLID, GitLab CI]
+devops:
+  name: DevOps et administration système
+  order: 7
+  skills: [Administration Linux, Bash, GitLab CI]
+ux:
+  name: Relation utilisateur et UX design
+  order: 8
+  skills: [Ateliers utilisateurs, Maquettage (Balsamiq), Pratique de l’UX design]

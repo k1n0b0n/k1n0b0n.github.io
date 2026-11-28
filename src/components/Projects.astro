@@ -1,0 +1,111 @@
+---
+import type { OpenSourceContribution } from '../lib/schemas';
+import Cartouche from './Cartouche.astro';
+
+interface Props {
+  projects: OpenSourceContribution[];
+}
+
+const { projects } = Astro.props;
+const [featured, ...others] = projects;
+---
+
+<section id="projets" class="section" aria-labelledby="projets-titre">
+  <div class="conteneur section__corps">
+    <h2 id="projets-titre" class="section__titre">
+      Projets personnels
+    </h2>
+    <div>
+      {featured && (
+        <article class="vedette" data-testid="project-card">
+          <div class="vedette__texte">
+            <h3 class="projet__nom">
+              <a href={featured.url} rel="noopener">
+                {featured.project}
+              </a>
+            </h3>
+            <p class="vedette__description">{featured.description}</p>
+            <p class="projet__nature">{featured.contribution}</p>
+          </div>
+          <Cartouche
+            label={`${featured.project} : fiche`}
+            items={[
+              { label: 'Nature', value: 'Projet personnel' },
+              ...(featured.technologies
+                ? [{ label: 'Technologies', value: featured.technologies.join(', ') }]
+                : []),
+            ]}
+          />
+        </article>
+      )}
+      <ul class="projets">
+        {others.map((project) => (
+          <li class="projet" data-testid="project-card">
+            <h3 class="projet__nom">
+              <a href={project.url} rel="noopener">
+                {project.project}
+              </a>
+            </h3>
+            <div>
+              <p>{project.description}</p>
+              {project.technologies && (
+                <p class="projet__technologies">{project.technologies.join(', ')}</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vedette {
+    display: grid;
+    gap: var(--espace-4);
+    padding-bottom: var(--espace-5);
+    border-top: 1px solid var(--bordure-forte);
+    padding-top: var(--espace-4);
+  }
+  .vedette__texte {
+    display: grid;
+    align-content: start;
+    gap: var(--espace-3);
+  }
+  .vedette .projet__nom {
+    font-size: var(--titre-2);
+  }
+  .vedette__description {
+    max-width: 40ch;
+    font-size: var(--texte-l);
+    line-height: 1.35;
+  }
+  .projet__nature,
+  .projet__technologies {
+    color: var(--texte-doux);
+    font-size: var(--texte-s);
+  }
+  .projet {
+    display: grid;
+    gap: var(--espace-1);
+    padding-block: var(--espace-4);
+    border-top: 1px solid var(--bordure);
+  }
+  .projet__nom {
+    font-size: var(--texte-m);
+    font-weight: 500;
+  }
+  .projet__nom a {
+    color: var(--accent);
+  }
+  @media (min-width: 48rem) {
+    .vedette {
+      grid-template-columns: 1.3fr 1fr;
+      gap: var(--espace-6);
+    }
+    .projet {
+      grid-template-columns: 12rem 1fr;
+      gap: var(--espace-5);
+    }
+  }
+</style>

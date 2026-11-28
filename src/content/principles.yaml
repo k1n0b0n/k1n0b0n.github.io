@@ -1,0 +1,16 @@
+besoin:
+  title: Partir du besoin fonctionnel
+  text: Je pars de ce que les utilisateurs doivent accomplir, puis je construis du sur-mesure qui y répond.
+  order: 1
+code:
+  title: Clean code, clean architecture
+  text: Un code lisible et une architecture qui sépare les responsabilités, vérifiés par des revues, de l’analyse statique et des tests.
+  order: 2
+existant:
+  title: Reprendre l’existant
+  text: Je préfère faire évoluer une base de code en place plutôt que tout réécrire.
+  order: 3
+ia:
+  title: Une IA cadrée
+  text: J’utilise l’assistance par IA au quotidien, cadrée par des règles d’architecture et des contrôles automatiques, avec une relecture humaine.
+  order: 4

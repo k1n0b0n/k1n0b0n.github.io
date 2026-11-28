@@ -4,17 +4,18 @@ import { buildMailto } from '../lib/contact';
 interface Props {
   email: string | null;
   label?: string;
+  compact?: boolean;
 }
 
-const { email, label = 'Me contacter par e-mail' } = Astro.props;
+const { email, label = 'Me contacter par e-mail', compact = false } = Astro.props;
 ---
 
 {email === null ? (
-  <span class="bouton bouton--provisoire" role="note">
+  <span class:list={['bouton', 'bouton--provisoire', { 'bouton--compact': compact }]} role="note">
     Adresse de contact à renseigner (aperçu de développement)
   </span>
 ) : (
-  <a class="bouton" href={buildMailto(email)}>
+  <a class:list={['bouton', { 'bouton--compact': compact }]} href={buildMailto(email)}>
     {label}
   </a>
 )}
@@ -29,12 +30,17 @@ const { email, label = 'Me contacter par e-mail' } = Astro.props;
     border-radius: var(--rayon);
     background: var(--accent);
     color: var(--accent-texte);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
-    transition: transform 0.15s ease;
+    transition: background-color 150ms var(--courbe);
   }
   .bouton:hover {
-    transform: translateY(-1px);
+    background: color-mix(in srgb, var(--accent) 86%, var(--texte));
+  }
+  .bouton--compact {
+    min-height: 2.5rem;
+    padding: var(--espace-2) var(--espace-4);
+    font-size: var(--texte-s);
   }
   .bouton--provisoire {
     border: 2px dashed var(--bordure-forte);

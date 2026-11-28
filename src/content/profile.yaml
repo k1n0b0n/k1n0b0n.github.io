@@ -2,7 +2,9 @@ kinobo:
   pseudonym: K1n0b0n
   title: Ingénieur logiciel fullstack
   location: Bordeaux, France
-  tagline: Je conçois et fais évoluer des applications web durables, du backend Laravel au frontend Vue.js.
+  remoteNote: Full remote possible
+  since: 2010
+  tagline: Des logiciels sur-mesure, centrés sur le besoin, construits pour durer
   summary:
     - Plus de quinze ans de développement fullstack et une formation d’ingénieur. À l’aise sur le frontend Vue.js et TypeScript comme sur le backend PHP, avec Laravel et Symfony.
     - Je préfère reprendre et faire évoluer l’existant plutôt que tout réécrire, partir des besoins des utilisateurs et construire pour durer, avec des revues de code, de l’analyse statique et des tests.

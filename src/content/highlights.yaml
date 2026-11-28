@@ -1,0 +1,12 @@
+experience:
+  title: Plus de quinze ans de métier
+  text: Concevoir, livrer et faire évoluer des applications web en production, du backend au frontend.
+  order: 1
+rigueur:
+  title: Un code qui dure
+  text: 'Clean code et clean architecture : revues de code, analyse statique, tests, principes SOLID.'
+  order: 2
+besoin:
+  title: Pensé pour l’usage
+  text: Le besoin fonctionnel d’abord, pour des logiciels sur-mesure vraiment adaptés aux utilisateurs.
+  order: 3

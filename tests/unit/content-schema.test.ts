@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
+  declarationSchema,
   educationSchema,
   experienceSchema,
   expertiseDomainSchema,
   expertiseListSchema,
+  highlightListSchema,
+  highlightSchema,
   linkSchema,
   openSourceSchema,
+  principleListSchema,
+  principleSchema,
   profileSchema,
 } from '../../src/lib/schemas';
 
@@ -15,6 +20,8 @@ const profile = {
   title: 'Ingénieur logiciel fullstack',
   location: 'Bordeaux',
   tagline: 'Des produits web durables.',
+  remoteNote: 'Full remote possible',
+  since: 2010,
   summary: ['Un paragraphe.'],
   links: [link],
 };
@@ -38,6 +45,23 @@ describe('Profile', () => {
   });
   it('exige au moins un lien', () => {
     expect(profileSchema.safeParse({ ...profile, links: [] }).success).toBe(false);
+  });
+});
+
+describe('Profile.remoteNote', () => {
+  it('est obligatoire, non vide et limité à 60 caractères', () => {
+    const { remoteNote: _note, ...sans } = profile;
+    expect(profileSchema.safeParse(sans).success).toBe(false);
+    expect(profileSchema.safeParse({ ...profile, remoteNote: '' }).success).toBe(false);
+    expect(profileSchema.safeParse({ ...profile, remoteNote: 'x'.repeat(61) }).success).toBe(false);
+    expect(profileSchema.safeParse({ ...profile, remoteNote: 'x'.repeat(60) }).success).toBe(true);
+  });
+});
+
+describe('Profile.since', () => {
+  it('est une année à 4 chiffres', () => {
+    expect(profileSchema.safeParse({ ...profile, since: 99 }).success).toBe(false);
+    expect(profileSchema.safeParse({ ...profile, since: '2010' }).success).toBe(false);
   });
 });
 
@@ -126,6 +150,7 @@ describe('OpenSourceContribution', () => {
     description: 'Une application.',
     contribution: 'Correctifs fusionnés.',
     url: 'https://github.com/exemple/projet',
+    kind: 'contribution' as const,
   };
   it('accepte une contribution valide', () => {
     expect(openSourceSchema.safeParse(oss).success).toBe(true);
@@ -135,5 +160,104 @@ describe('OpenSourceContribution', () => {
     expect(openSourceSchema.safeParse({ ...oss, project: '' }).success).toBe(false);
     expect(openSourceSchema.safeParse({ ...oss, description: '' }).success).toBe(false);
     expect(openSourceSchema.safeParse({ ...oss, contribution: '' }).success).toBe(false);
+  });
+});
+
+describe('Project.kind et Project.technologies', () => {
+  const projet = {
+    project: 'Projet',
+    description: 'Une application.',
+    contribution: 'Projet personnel.',
+    url: 'https://github.com/exemple/projet',
+    kind: 'personal' as const,
+  };
+  it('exige un type personal ou contribution', () => {
+    const { kind: _kind, ...sans } = projet;
+    expect(openSourceSchema.safeParse(sans).success).toBe(false);
+    expect(openSourceSchema.safeParse({ ...projet, kind: 'autre' }).success).toBe(false);
+    expect(openSourceSchema.safeParse({ ...projet, kind: 'contribution' }).success).toBe(true);
+  });
+  it('accepte de 0 à 6 technologies sans doublon', () => {
+    expect(openSourceSchema.safeParse(projet).success).toBe(true);
+    expect(openSourceSchema.safeParse({ ...projet, technologies: ['PHP', 'Vue.js'] }).success).toBe(
+      true,
+    );
+    expect(openSourceSchema.safeParse({ ...projet, technologies: ['PHP', 'PHP'] }).success).toBe(
+      false,
+    );
+    expect(openSourceSchema.safeParse({ ...projet, technologies: [''] }).success).toBe(false);
+    const sept = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+    expect(openSourceSchema.safeParse({ ...projet, technologies: sept }).success).toBe(false);
+  });
+});
+
+describe('Highlight', () => {
+  const h = { title: 'Un code qui dure', text: 'Clean code et clean architecture.', order: 1 };
+  it('limite le titre à 40 caractères et le texte à 160', () => {
+    expect(highlightSchema.safeParse(h).success).toBe(true);
+    expect(highlightSchema.safeParse({ ...h, title: '' }).success).toBe(false);
+    expect(highlightSchema.safeParse({ ...h, title: 'x'.repeat(41) }).success).toBe(false);
+    expect(highlightSchema.safeParse({ ...h, text: 'x'.repeat(161) }).success).toBe(false);
+    expect(highlightSchema.safeParse({ ...h, text: 'x'.repeat(160) }).success).toBe(true);
+  });
+  it('exige exactement 3 entrées à ordre unique', () => {
+    const trois = [1, 2, 3].map((order) => ({ ...h, order }));
+    expect(highlightListSchema.safeParse(trois).success).toBe(true);
+    expect(highlightListSchema.safeParse(trois.slice(0, 2)).success).toBe(false);
+    expect(highlightListSchema.safeParse([...trois, { ...h, order: 4 }]).success).toBe(false);
+    expect(highlightListSchema.safeParse([trois[0], trois[1], { ...h, order: 2 }]).success).toBe(
+      false,
+    );
+  });
+});
+
+describe('Principle', () => {
+  const p = { title: 'Partir du besoin', text: 'Le besoin fonctionnel d’abord.', order: 1 };
+  it('limite le titre à 50 caractères et le texte à 200', () => {
+    expect(principleSchema.safeParse(p).success).toBe(true);
+    expect(principleSchema.safeParse({ ...p, title: 'x'.repeat(51) }).success).toBe(false);
+    expect(principleSchema.safeParse({ ...p, text: 'x'.repeat(201) }).success).toBe(false);
+    expect(principleSchema.safeParse({ ...p, text: '' }).success).toBe(false);
+  });
+  it('exige exactement 4 entrées à ordre unique', () => {
+    const quatre = [1, 2, 3, 4].map((order) => ({ ...p, order }));
+    expect(principleListSchema.safeParse(quatre).success).toBe(true);
+    expect(principleListSchema.safeParse(quatre.slice(0, 3)).success).toBe(false);
+    expect(principleListSchema.safeParse([...quatre, { ...p, order: 5 }]).success).toBe(false);
+    expect(principleListSchema.safeParse([...quatre.slice(0, 3), { ...p, order: 3 }]).success).toBe(
+      false,
+    );
+  });
+});
+
+describe('Declaration', () => {
+  const d = {
+    rgaaStatus: 'partial' as const,
+    rgesnStatus: 'partial' as const,
+    evaluatedOn: '2026-01-15',
+    method: 'Auto-évaluation avec axe et Lighthouse, revue manuelle.',
+    limits: ['Revue manuelle à effectuer.'],
+    ecoIndex: 'A' as const,
+  };
+  it('accepte une déclaration valide', () => {
+    expect(declarationSchema.safeParse(d).success).toBe(true);
+  });
+  it('limite les états à total, partial, none', () => {
+    expect(declarationSchema.safeParse({ ...d, rgaaStatus: 'oui' }).success).toBe(false);
+    expect(declarationSchema.safeParse({ ...d, rgesnStatus: 'total' }).success).toBe(true);
+    expect(declarationSchema.safeParse({ ...d, rgesnStatus: 'none' }).success).toBe(true);
+  });
+  it('exige une date valide non postérieure à aujourd’hui', () => {
+    expect(declarationSchema.safeParse({ ...d, evaluatedOn: '2026-13-01' }).success).toBe(false);
+    expect(declarationSchema.safeParse({ ...d, evaluatedOn: '2026-02-30' }).success).toBe(false);
+    expect(declarationSchema.safeParse({ ...d, evaluatedOn: '2999-01-01' }).success).toBe(false);
+    expect(declarationSchema.safeParse({ ...d, evaluatedOn: '15/01/2026' }).success).toBe(false);
+  });
+  it('exige une méthode non vide, des limites non vides et un EcoIndex de A à G', () => {
+    expect(declarationSchema.safeParse({ ...d, method: '' }).success).toBe(false);
+    expect(declarationSchema.safeParse({ ...d, limits: [''] }).success).toBe(false);
+    expect(declarationSchema.safeParse({ ...d, ecoIndex: 'H' }).success).toBe(false);
+    const { limits: _l, ecoIndex: _e, ...minimal } = d;
+    expect(declarationSchema.safeParse(minimal).success).toBe(true);
   });
 });

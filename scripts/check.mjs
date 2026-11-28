@@ -15,6 +15,7 @@ const steps = [
   ['tests unitaires', ['npm', 'test']],
   ['build', ['npm', 'run', 'build']],
   ['contrastes', ['node', 'scripts/check-contrast.mjs']],
+  ['budget', ['node', 'scripts/check-budget.mjs']],
   ['images', ['node', 'scripts/check-images.mjs']],
   ['identité', ['node', 'scripts/check-identity.mjs']],
   ['tests E2E', ['npm', 'run', 'test:e2e']],

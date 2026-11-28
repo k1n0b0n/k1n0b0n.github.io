@@ -7,16 +7,16 @@ import { parse } from 'yaml';
 
 const profile = Object.values(parse(readFileSync('src/content/profile.yaml', 'utf8')))[0];
 const font = pathToFileURL(
-  'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
 ).href;
 
 const html = `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:'Inter Variable';src:url('${font}') format('woff2-variations');font-weight:100 900}
-body{margin:0;width:1200px;height:630px;background:#0f1218;color:#eceef3;font-family:'Inter Variable',sans-serif;
+@font-face{font-family:'Geist Variable';src:url('${font}') format('woff2-variations');font-weight:100 900}
+body{margin:0;width:1200px;height:630px;background:#0b0d14;color:#eef0f5;font-family:'Geist Variable',sans-serif;
 display:flex;flex-direction:column;justify-content:center;padding:0 96px;box-sizing:border-box}
-p{margin:0}.t{color:#8f9bff;font-size:28px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-h1{margin:16px 0;font-size:168px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.a{font-size:36px;line-height:1.35;color:#b3b8c6;max-width:900px}
+p{margin:0}.t{color:#8cc0ff;font-size:32px;font-weight:500}
+h1{margin:16px 0;font-size:168px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.a{font-size:36px;line-height:1.35;color:#a3a9b8;max-width:900px}
 </style><p class="t">${profile.title}</p><h1>${profile.pseudonym}</h1><p class="a">${profile.tagline}</p>`;
 
 const browser = await chromium.launch();

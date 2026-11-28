@@ -32,16 +32,18 @@ const ratio = (a, b) => {
 // [premier plan, arrière-plan, seuil]
 const pairs = [
   ['texte', 'fond', 4.5],
-  ['texte', 'fond-doux', 4.5],
+  ['texte', 'surface', 4.5],
+  ['texte', 'surface-haute', 4.5],
   ['texte-doux', 'fond', 4.5],
-  ['texte-doux', 'fond-doux', 4.5],
+  ['texte-doux', 'surface', 4.5],
+  ['texte-doux', 'surface-haute', 4.5],
   ['accent', 'fond', 4.5],
-  ['accent', 'fond-doux', 4.5],
+  ['accent', 'surface', 4.5],
   ['accent-texte', 'accent', 4.5],
   ['focus', 'fond', 3],
-  ['focus', 'fond-doux', 3],
+  ['focus', 'surface', 3],
   ['bordure-forte', 'fond', 3],
-  ['bordure-forte', 'fond-doux', 3],
+  ['bordure-forte', 'surface', 3],
 ];
 
 let failures = 0;

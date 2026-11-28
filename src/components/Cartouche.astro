@@ -1,0 +1,48 @@
+---
+interface Item {
+  label: string;
+  value: string;
+  testid?: string;
+}
+
+interface Props {
+  items: Item[];
+  label: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<dl class="cartouche" aria-label={label}>
+  {items.map((item) => (
+    <div class="cartouche__ligne">
+      <dt>{item.label}</dt>
+      <dd data-testid={item.testid}>{item.value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .cartouche {
+    margin: 0;
+    border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon);
+    background: var(--surface);
+    font-size: var(--texte-s);
+  }
+  .cartouche__ligne {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: var(--espace-3);
+    padding: var(--espace-2) var(--espace-4);
+  }
+  .cartouche__ligne + .cartouche__ligne {
+    border-top: 1px solid var(--bordure);
+  }
+  dt {
+    color: var(--texte-doux);
+  }
+  dd {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import ContactButton from './ContactButton.astro';
+
+interface Props {
+  name: string;
+  email: string | null;
+}
+
+const { name, email } = Astro.props;
+const links = [
+  { href: '#expertise', label: 'Expertise' },
+  { href: '#methode', label: 'Méthode' },
+  { href: '#parcours', label: 'Parcours' },
+  { href: '#projets', label: 'Projets' },
+];
+---
+
+<header class="entete">
+  <div class="conteneur entete__contenu">
+    <a class="entete__marque" href="/">
+      <span class="entete__tuile" aria-hidden="true"></span>
+      {name}
+    </a>
+    <nav class="entete__nav" aria-label="Sections">
+      <ul class="entete__liens">
+        {links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ContactButton email={email} label="Me contacter" compact />
+  </div>
+</header>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: var(--hauteur-entete);
+    border-bottom: 1px solid var(--bordure);
+    background: var(--fond);
+  }
+  .entete__contenu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-4);
+    height: 100%;
+  }
+  .entete__marque {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-2);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .entete__tuile {
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+  .entete__nav {
+    display: none;
+  }
+  .entete__liens {
+    display: flex;
+    gap: var(--espace-5);
+    font-size: var(--texte-s);
+  }
+  .entete__liens a {
+    color: var(--texte-doux);
+    text-decoration: none;
+    transition: color 150ms var(--courbe);
+  }
+  .entete__liens a:hover {
+    color: var(--texte);
+    text-decoration: underline;
+  }
+
+  @media (min-width: 48rem) {
+    .entete__nav {
+      display: block;
+      margin-inline: auto var(--espace-5);
+    }
+  }
+</style>

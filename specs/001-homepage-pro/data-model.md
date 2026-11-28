@@ -1,5 +1,7 @@
 # Data Model: Page d'accueil professionnelle
 
+Correspondance avec `spec.md` (Key Entities) : Profile = Profil, ExpertiseDomain = Domaine d'expertise, Experience = Expérience, Education = Formation, OpenSourceContribution = Contribution open source, ContactConfig = Configuration de contact.
+
 Les données sont du contenu éditorial statique, validé au build. Aucune base de données, aucun état
 de session, aucune transition d'état.
 

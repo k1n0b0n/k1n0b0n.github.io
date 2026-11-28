@@ -25,18 +25,19 @@
 ### User Story 1 - Comprendre qui je suis et ce que je fais en quelques secondes (Priority: P1)
 
 Un visiteur (recruteur, client potentiel, pair) arrive sur la page, souvent depuis un lien LinkedIn ou
-un CV, sur mobile ou ordinateur. Il identifie immédiatement le nom, le métier (ingénieur logiciel
+un CV, sur mobile ou ordinateur. Il identifie immédiatement le pseudonyme, le métier (ingénieur logiciel
 fullstack), la localisation et la proposition de valeur, sans avoir à défiler.
 
 **Why this priority**: c'est la raison d'être de la page. Sans présentation claire, rien d'autre n'a
 de valeur ; seule, cette histoire constitue déjà un MVP publiable.
 
 **Independent Test**: ouvrir la page sur un écran de téléphone et un écran d'ordinateur ; en moins de
-5 secondes, une personne extérieure sait dire le nom, le métier et la spécialité de la personne.
+5 secondes, une personne extérieure sait dire le pseudonyme, le métier et la spécialité de la
+personne.
 
 **Acceptance Scenarios**:
 
-1. **Given** un visiteur qui ouvre la page, **When** celle-ci s'affiche, **Then** le nom, le titre
+1. **Given** un visiteur qui ouvre la page, **When** celle-ci s'affiche, **Then** le pseudonyme, le titre
    professionnel et une phrase d'accroche sont visibles sans défilement.
 2. **Given** un visiteur sur mobile ou sur grand écran, **When** il consulte la page, **Then** la
    mise en page reste lisible et complète sur les deux formats.
@@ -137,9 +138,8 @@ réduit activés au niveau système.
 - **FR-004**: La page MUST présenter une synthèse de l'expertise, regroupée par domaines, tirée du CV.
 - **FR-005**: La page MUST présenter une sélection d'expériences marquantes (rôle, organisation,
   période, résumé court), la formation et les contributions open source.
-- **FR-006**: La page MUST fournir des liens vers les profils externes pertinents qui ne révèlent
-  pas l'identité réelle (dépôts open source, profil pseudonyme). Aucun profil ni site existant révélant l'identité
-  réelle MUST être lié.
+- **FR-006**: La page MUST fournir des liens vers les profils externes pertinents (dépôts open
+  source, profil pseudonyme) ; aucun lien MUST révéler l'identité réelle (voir FR-017).
 - **FR-007**: La page MUST être rédigée en français.
 - **FR-008**: La page MUST être entièrement lisible et utilisable sur mobile, tablette et ordinateur.
 - **FR-009**: La page MUST respecter le thème (clair/sombre) et la préférence de mouvement réduit du
@@ -164,8 +164,10 @@ réduit activés au niveau système.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Profil**: identité pseudonyme du propriétaire (pseudonyme, titre, localisation, accroche, adresse e-mail, liens
+- **Profil**: identité pseudonyme du propriétaire (pseudonyme, titre, localisation, accroche, liens
   externes).
+- **Configuration de contact**: adresse e-mail et URL du site, fournies par l'environnement et non
+  par le contenu.
 - **Domaine d'expertise**: regroupement de compétences (nom du domaine, liste de compétences).
 - **Expérience**: rôle, organisation, période, résumé court, technologies principales.
 - **Formation**: diplôme, établissement, période.
@@ -195,7 +197,9 @@ réduit activés au niveau système.
 - Le propriétaire s'exprime sous un pseudonyme ; le contenu est issu de son CV (dossier career-ops),
   sélectionné pour rester synthétique. Employeurs, rôles, villes et périodes sont conservés ; seul
   le nom du propriétaire est retiré. Le pseudonyme est « Kinobo ».
-- L'adresse e-mail de contact ne doit contenir aucun élément du nom réel (voir FR-017).
+- L'adresse e-mail de contact ne doit contenir aucun élément du nom réel (voir FR-017). Elle est
+  publique et affichée en clair : il s'agit d'un alias dédié sur le domaine du site (par exemple
+  `contact@kinobo.dev`), redirigé vers la vraie boîte et remplaçable si le spam devient gênant.
 - **L'adresse e-mail n'est pas encore fournie** : elle est traitée comme une donnée de configuration
   du site. La publication est conditionnée à sa fourniture ; d'ici là, la page affiche un état
   clairement marqué comme provisoire en développement uniquement.

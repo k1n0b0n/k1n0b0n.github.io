@@ -166,10 +166,25 @@ fondations posées (Phase 2).
 - [x] T040 [P] Mettre à jour `README.md` : identité publique, contact guidé, SEO et fichiers générés (`llms.txt`, robots), variables et secret d'identité (principe VIII, FR-018) ; ajouter une note dans `specs/001-homepage-pro/` et `specs/002-site-redesign/` indiquant que le pseudonyme a été remplacé par la spec 003
 - [x] T041 [P] Étendre `tests/e2e/accessibility.spec.ts` aux nouvelles sections (axe en deux thèmes, tabulation, intitulés de liens uniques par destination, 320 px et textes longs)
 - [x] T042 Lancer `npm run check` puis `npm run lhci` : Lighthouse ≥ 95, ≤ 150 Ko, ≤ 10 requêtes, 0 tiers (SC-007)
-- [ ] T043 Relire la page avec `/unslop` : aucun signe de « slop » dans les nouvelles sections ; consigner les écarts assumés dans `specs/003-prospect-contact/quickstart.md`
+- [x] T043 Relire la page avec `/unslop` : aucun signe de « slop » dans les nouvelles sections ; consigner les écarts assumés dans `specs/003-prospect-contact/quickstart.md`
 - [ ] T044 Exécuter les scénarios de `specs/003-prospect-contact/quickstart.md` et cocher chaque résultat
 - [ ] T045 Après déploiement : vérifier l'aperçu de partage (LinkedIn, messagerie), `/llms.txt`, `/robots.txt`, l'absence de requête 404, l'EcoIndex ; consigner la décision sur le mot « freelance » dans `specs/003-prospect-contact/research.md` (D6)
 - [ ] T046 Avis (SC-001, SC-003, SC-008) : faute de relecteurs, lancer 5 agents de relecture critique (offre, contact, preuves, SEO, accessibilité) sur la version déployée ; consigner les résultats et les décisions dans `specs/003-prospect-contact/quickstart.md`, en précisant que c'est un substitut aux relecteurs humains (SC-008)
+
+---
+
+## Phase 9: Revue de l'auteur (2026-11-29)
+
+**Purpose**: retours après relecture du site local ; voir « Révision après revue » dans `spec.md`
+
+- [x] T047 Remplacer le titre de page, le `<h1>`, l'accroche, l'ouverture et le bouton (« Contactez-moi »), supprimer le tableau de synthèse de `src/components/Hero.astro`, passer `Profile.tagline` à 400 caractères et supprimer `Profile.remoteNote` (`src/lib/schemas.ts`, `src/content/profile.yaml`, `src/lib/seo.ts`)
+- [x] T048 Renommer les encarts, les sections et les principes ; ajouter le service « Conception responsable » (`src/content/{highlights,principles,services}.yaml`) ; réécrire parcours et projets à la première personne
+- [x] T049 Refaire `Achievement` (`client`, `start`, `end`, `technologies`, `result` optionnel), écrire 12 réalisations nommées et datées depuis le CV, ajouter les vignettes générées (`src/lib/motif.ts`, `src/components/Achievements.astro`)
+- [x] T050 Regrouper projets personnels et open source en une section avec captures WebP (`Project.image`, `public/images/`), garder ajat-mairie et les-profondeurs, retirer balise et maillon
+- [x] T051 Supprimer la section Formation (le diplôme reste dans l'accroche et le JSON-LD)
+- [x] T052 Transformer le contact en appel à l'action (`ContactBrief.headline`, `ContactBrief.pitch`, `src/components/ContactCta.astro`) et ajouter la section « Contacts » (`src/components/Contacts.astro`)
+- [x] T053 Pied de page (`SiteFooter`, `SocialLinks`, `Icon`) : icônes GitHub et LinkedIn, liens Accessibilité et Écoconception ; déclarations dans `/accessibilite/` et `/ecoconception/`
+- [x] T054 Adapter les tests (unitaires et E2E) et ajouter la passe RGAA et RGESN : axe sur les 3 pages en 2 thèmes, focus sur le bandeau d'accent (contour `accent-texte`), repères nommés, images, sitemap ; `npm run check` et `npm run lhci` verts
 
 ---
 

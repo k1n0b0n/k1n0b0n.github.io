@@ -5,37 +5,43 @@ Le site n'expose aucune API. Ce document fixe ce que le code et les tests vérif
 
 ## Structure de la page d'accueil (ordre et ancres)
 
-| Ordre | Zone                       | `id`            | Dans la navigation |
-| ----- | -------------------------- | --------------- | ------------------ |
-| 1     | En-tête fixe               | —               | —                  |
-| 2     | Accueil (offre)            | `accueil`       | non                |
-| 3     | Services                   | `services`      | oui                |
-| 4     | Réalisations               | `realisations`  | oui                |
-| 5     | Expertise                  | `expertise`     | oui                |
-| 6     | Manière de travailler      | `methode`       | non                |
-| 7     | Parcours                   | `parcours`      | oui                |
-| 8     | Projets personnels         | `projets`       | oui                |
-| 9     | Contributions open source  | `contributions` | non                |
-| 10    | Formation                  | `formation`     | non                |
-| 11    | Contact                    | `contact`       | oui (bouton)       |
-| 12    | Pied de page, déclaration  | `declaration`   | non                |
+| Ordre | Zone                                   | `id`           | Dans la navigation |
+| ----- | -------------------------------------- | -------------- | ------------------ |
+| 1     | En-tête fixe                           | —              | —                  |
+| 2     | Accueil (« Je suis Maxime S. »)        | `accueil`      | non                |
+| 3     | Ce que je fais (4 services)            | `services`     | oui                |
+| 4     | Mes réalisations (clients, dates)      | `realisations` | oui                |
+| 5     | Mes compétences                        | `expertise`    | oui                |
+| 6     | Ma méthode de travail                  | `methode`      | non                |
+| 7     | Mon parcours                           | `parcours`     | oui                |
+| 8     | Projets et open source (une section)   | `projets`      | oui                |
+| 9     | Appel à l'action (bandeau d'accent)    | `contact`      | oui                |
+| 10    | Contacts (e-mail, LinkedIn, GitHub)    | `coordonnees`  | non                |
+| 11    | Pied de page                           | —              | —                  |
+
+Pages séparées : `/accessibilite/` (déclaration RGAA) et `/ecoconception/` (déclaration RGESN), liées
+depuis le pied de page, indexables, avec leur propre `<h1>`. La section « Formation » est supprimée
+(le diplôme reste dans l'accroche et dans les données structurées).
 
 Un seul `<h1>` : le nom public. Chaque section est nommée par son titre (`aria-labelledby`).
 
 ## Accueil
 
-- L'offre (`Profile.tagline` et `Offer.headline`) est lisible sans défilement, avec l'ouverture
-  (`Offer.openness`) et les modes d'intervention. Le mot « freelance » n'apparaît pas dans le texte visible.
-- Le bouton principal propose une mission ; le cartouche garde discipline, lieu et ancienneté.
+- `<h1>` : « Je suis Maxime S. ». L'accroche (`Profile.tagline`) raconte le métier, la formation et le
+  parcours ; l'ouverture (`Offer.openness`) propose une mission, un échange ou un poste ; le bouton est
+  « Contactez-moi ». Aucun tableau de synthèse. Le mot « freelance » n'apparaît pas dans le texte visible.
+- Trois messages clés sous l'accroche (`highlights`).
 
 ## Contact
 
-- Tous les liens `mailto:` ont la même adresse ; l'objet et le corps viennent de `ContactBrief`.
-- Le bouton principal de l'accueil et de la clôture : « Proposer une mission » ; celui de l'en-tête :
-  « Me contacter » (même destination, intitulés distincts selon le contexte).
-- La section de contact affiche le délai, le déroulé en 3 temps, l'adresse en clair et le lien LinkedIn
-  (intitulé « Profil LinkedIn ») ; aucun formulaire.
-- Le corps encodé du message ne dépasse pas 600 caractères en clair ; accents et retours à la ligne corrects.
+- Tous les liens `mailto:` ont la même adresse ; l'objet et le corps viennent de `ContactBrief`. Le bouton
+  s'intitule « Contactez-moi » partout (en-tête, accueil, appel à l'action).
+- L'appel à l'action (`#contact`) est un bandeau plein d'accent : titre (`ContactBrief.headline`), phrase
+  (`ContactBrief.pitch`), bouton agrandi, délai de réponse, modes d'intervention et déroulé en 3 temps. Le
+  contour de focus y utilise la couleur de texte sur accent.
+- La section « Contacts » (`#coordonnees`) affiche l'adresse en clair, puis LinkedIn et GitHub avec icône et
+  intitulé ; le pied de page répète ces deux liens en icônes seules (nom accessible conservé, cible ≥ 44 px).
+- Aucun formulaire. Le corps encodé du message ne dépasse pas 600 caractères en clair.
 
 ## Métadonnées (page d'accueil)
 

@@ -42,6 +42,27 @@ déclaration d'accessibilité provisoire, titre et description sans lieu ni tech
   corrige chaque réalisation avant publication, et complète les résultats.
 - Q: Quel délai de réponse annoncer ? → A: « Sous 48 heures ouvrées ».
 
+## Révision après revue de l'auteur (2026-11-29)
+
+Après sa revue du site local, l'auteur a tranché (ces décisions priment sur les exigences ci-dessous quand
+elles divergent) :
+
+- **Accueil** : titre de page « Maxime S. conception de logiciels en ligne » ; `<h1>` « Je suis Maxime S. » ;
+  accroche narrative (métier, formation, parcours) ; ouverture à « une mission », « un échange » ou « un
+  poste » (le CDI n'est plus exclu) ; bouton « Contactez-moi » partout ; tableau de synthèse supprimé.
+- **Sections** : « Ce que je fais » (+ conception responsable : RGPD, RGAA, RGESN), « Mes réalisations »
+  (clients nommés, dates, vignette), « Mes compétences », « Ma méthode de travail » (« Partir de zéro ou
+  reprendre l'existant »), « Mon parcours », « Projets et open source » (ajat-mairie, les-profondeurs,
+  contributions ; balise et maillon retirés), appel à l'action (bandeau), « Contacts » ; la section
+  « Formation » est supprimée.
+- **Déclarations** : dans deux pages séparées (`/accessibilite/`, `/ecoconception/`), liées depuis le pied de
+  page, qui porte aussi les icônes GitHub et LinkedIn.
+- **Ton** : première personne, phrases naturelles, vocabulaire uniforme dans tout le site.
+- **Écarts avec la spec initiale** : FR-001 (pas de mention du CDI) levé ; FR-010 (titre avec lieu et
+  technologies) remplacé pour le titre seul, la description garde Bordeaux et les technologies ; FR-009 et
+  FR-015 : les clients sont nommés à la demande de l'auteur, sauf un client final sous confidentialité ;
+  FR-021 : intitulé « Contactez-moi ».
+
 ## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Comprendre en quelques secondes ce qu'on peut confier (Priority: P1)

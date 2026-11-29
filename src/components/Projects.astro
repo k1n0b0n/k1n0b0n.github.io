@@ -41,11 +41,11 @@ const kinds = { personal: 'Projet personnel', contribution: 'Contribution open s
             <p class="projet__liens">
               {project.demoUrl && (
                 <a href={project.demoUrl} rel="noopener">
-                  Voir la démo de {project.project}
+                  Voir la démo<span class="sr-only"> de {project.project}</span>
                 </a>
               )}
               <a href={project.url} rel="noopener">
-                Voir le code de {project.project}
+                Voir le code<span class="sr-only"> de {project.project}</span>
               </a>
             </p>
           </div>

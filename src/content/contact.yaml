@@ -1,7 +1,7 @@
 contact:
   headline: 'Un projet en tête ? Parlons-en.'
-  pitch: 'Dites-moi ce que vous voulez construire : le message s’ouvre déjà rédigé, il ne reste qu’à le compléter.'
-  responseTime: Sous 48 heures ouvrées
+  pitch: Dites-moi ce que vous voulez construire.
+  responseTime: Moins de 2 jours
   steps:
     - title: Échange
       text: 'On se parle de votre besoin, de vos utilisateurs et de ce qui coince aujourd’hui.'

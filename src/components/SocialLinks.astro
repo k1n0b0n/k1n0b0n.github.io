@@ -1,0 +1,53 @@
+---
+import type { Link } from '../lib/schemas';
+import Icon from './Icon.astro';
+
+interface Props {
+  links: Link[];
+  /** Affiche l'intitulé à côté de l'icône ; sinon il reste lisible par les technologies d'assistance. */
+  labels?: boolean;
+}
+
+const { links, labels = false } = Astro.props;
+const icons = { 'github.com': 'github', 'linkedin.com': 'linkedin' } as const;
+const entries = links.flatMap((link) => {
+  const host = new URL(link.url).hostname.replace(/^www\./, '');
+  const name = icons[host as keyof typeof icons];
+  return name ? [{ link, name }] : [];
+});
+---
+
+<ul class="reseaux">
+  {entries.map(({ link, name }) => (
+    <li>
+      <a class="reseau" href={link.url} rel="noopener me">
+        <Icon name={name} />
+        <span class:list={{ 'sr-only': !labels }}>{link.label}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .reseaux {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-2);
+  }
+  .reseau {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-2);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    justify-content: center;
+    padding-inline: var(--espace-2);
+    border-radius: var(--rayon);
+    color: var(--texte);
+    text-decoration: none;
+    transition: color 150ms var(--courbe);
+  }
+  .reseau:hover {
+    color: var(--accent);
+  }
+</style>

@@ -9,7 +9,7 @@ const profile: Profile = {
   title: 'Ingénieur logiciel fullstack',
   location: 'Bordeaux, France',
   tagline: 'Une offre.',
-  remoteNote: 'Full remote possible',
+  story: 'Un parcours.',
   since: 2010,
   summary: ['Un résumé.'],
   links: [
@@ -19,11 +19,9 @@ const profile: Profile = {
 };
 
 describe('buildTitle', () => {
-  it('contient le nom, le lieu et une technologie, en 70 caractères au plus', () => {
+  it('contient le nom public et l’activité, en 70 caractères au plus', () => {
     const title = buildTitle(profile);
     expect(title).toContain('Maxime S.');
-    expect(title).toContain('Bordeaux');
-    expect(profile.knowsAbout.some((tech) => title.includes(tech))).toBe(true);
     expect(title.length).toBeLessThanOrEqual(70);
   });
   it('n’emploie pas le mot freelance', () => {

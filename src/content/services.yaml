@@ -22,3 +22,11 @@ architecture:
     - Flux entre applications (API, files de messages, webhooks)
     - Intégration et déploiement continus
   order: 3
+conception-responsable:
+  title: Conception responsable
+  need: Des sites et des applications accessibles à tous, respectueux des données personnelles et sobres en ressources.
+  deliverables:
+    - Respect du RGPD
+    - Accessibilité (RGAA)
+    - Écoconception (RGESN)
+  order: 4

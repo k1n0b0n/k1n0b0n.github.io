@@ -6,9 +6,10 @@ interface Props {
   email: string | null;
   label?: string;
   compact?: boolean;
+  inverse?: boolean;
 }
 
-const { email, label = 'Proposer une mission', compact = false } = Astro.props;
+const { email, label = 'Contactez-moi', compact = false, inverse = false } = Astro.props;
 const [brief] = await getCollection('contact');
 if (!brief) {
   throw new Error('Le canevas de contact est introuvable (src/content/contact.yaml).');
@@ -21,7 +22,7 @@ if (!brief) {
   </span>
 ) : (
   <a
-    class:list={['bouton', { 'bouton--compact': compact }]}
+    class:list={['bouton', { 'bouton--compact': compact, 'bouton--inverse': inverse }]}
     href={buildMailto(email, brief.data.subject, buildBody(brief.data.bodyPrompts))}
   >
     {label}
@@ -44,6 +45,13 @@ if (!brief) {
   }
   .bouton:hover {
     background: color-mix(in srgb, var(--accent) 86%, var(--texte));
+  }
+  .bouton--inverse {
+    background: var(--accent-texte);
+    color: var(--accent);
+  }
+  .bouton--inverse:hover {
+    background: color-mix(in srgb, var(--accent-texte) 90%, var(--accent));
   }
   .bouton--compact {
     min-height: 2.5rem;

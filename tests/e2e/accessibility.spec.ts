@@ -4,10 +4,20 @@ import { expect, test } from '@playwright/test';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 test.describe('Accessibilité et préférences (US4)', () => {
-  for (const scheme of ['light', 'dark'] as const) {
-    test(`aucune violation axe en thème ${scheme}`, async ({ page }) => {
+  for (const [scheme, chemin] of [
+    ['light', '/'],
+    ['dark', '/'],
+    ['light', '/accessibilite/'],
+    ['dark', '/accessibilite/'],
+    ['light', '/ecoconception/'],
+    ['dark', '/ecoconception/'],
+  ] as const) {
+    test(`aucune violation axe en thème ${scheme} sur ${chemin}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto('/');
+      await page.goto(chemin);
+      await page
+        .locator('img')
+        .evaluateAll((images) => images.forEach((image) => image.setAttribute('loading', 'eager')));
       const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
       expect(results.violations.map((violation) => violation.id)).toEqual([]);
     });
@@ -130,7 +140,9 @@ test.describe('Accessibilité et préférences (US4)', () => {
   }) => {
     await page.emulateMedia({ forcedColors: 'active' });
     await page.goto('/');
-    await expect(page.locator('[data-motif]')).toBeHidden();
+    for (const motif of await page.locator('[data-motif]').all()) {
+      await expect(motif).toBeHidden();
+    }
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('header a[href^="mailto:"]')).toBeVisible();
   });
@@ -155,10 +167,8 @@ test.describe('Accessibilité et préférences (US4)', () => {
       'methode',
       'parcours',
       'projets',
-      'contributions',
-      'formation',
       'contact',
-      'declaration',
+      'coordonnees',
     ]) {
       const section = page.locator(`#${id}`);
       await expect(section).toBeVisible();
@@ -206,7 +216,8 @@ test.describe('Accessibilité et préférences (US4)', () => {
       for (const selector of [
         '[data-testid="hero-tagline"]',
         '.experience__resume',
-        '.vedette__description',
+        '.projet__valeur',
+        '.realisation__detail dd',
       ]) {
         const node = document.querySelector(selector);
         if (node) node.textContent = long;
@@ -216,5 +227,41 @@ test.describe('Accessibilité et préférences (US4)', () => {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test('le focus reste visible sur le fond d’accent de l’appel à l’action', async ({ page }) => {
+    await page.goto('/');
+    const bouton = page.locator('[data-testid="contact-section"] a[href^="mailto:"]');
+    await bouton.focus();
+    const style = await bouton.evaluate((node) => {
+      const css = getComputedStyle(node);
+      const fond = getComputedStyle(node.closest('section') as Element).backgroundColor;
+      return { contour: css.outlineColor, epaisseur: css.outlineWidth, fond };
+    });
+    expect(style.epaisseur).toBe('3px');
+    expect(style.contour).not.toBe(style.fond);
+  });
+
+  test('les pages de déclaration ont un seul h1 et des repères nommés', async ({ page }) => {
+    for (const chemin of ['/accessibilite/', '/ecoconception/']) {
+      await page.goto(chemin);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('header')).toHaveCount(1);
+      await expect(page.locator('main')).toHaveCount(1);
+      await expect(page.locator('footer')).toHaveCount(1);
+      await expect(page.locator('nav[aria-label]')).toHaveCount(2);
+    }
+  });
+
+  test('les images des projets ont un texte alternatif et celles des réalisations sont décoratives', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    for (const image of await page.locator('img').all()) {
+      expect(((await image.getAttribute('alt')) ?? '').length).toBeGreaterThan(0);
+    }
+    for (const vignette of await page.locator('#realisations svg').all()) {
+      await expect(vignette).toHaveAttribute('aria-hidden', 'true');
+    }
   });
 });

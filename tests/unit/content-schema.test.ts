@@ -29,7 +29,7 @@ const profile = {
   title: 'Ingénieur logiciel fullstack',
   location: 'Bordeaux',
   tagline: 'Des produits web durables.',
-  remoteNote: 'Full remote possible',
+  story: 'Un parcours.',
   since: 2010,
   summary: ['Un paragraphe.'],
   links: [link, linkedin],
@@ -39,15 +39,20 @@ describe('Profile', () => {
   it('accepte un profil valide', () => {
     expect(profileSchema.safeParse(profile).success).toBe(true);
   });
-  it.each(['name', 'identityLine', 'title', 'location', 'tagline'] as const)(
+  it.each(['name', 'identityLine', 'title', 'location', 'tagline', 'story'] as const)(
     'refuse %s vide',
     (champ) => {
       expect(profileSchema.safeParse({ ...profile, [champ]: '' }).success).toBe(false);
     },
   );
-  it('refuse une accroche de plus de 200 caractères', () => {
-    expect(profileSchema.safeParse({ ...profile, tagline: 'x'.repeat(201) }).success).toBe(false);
-    expect(profileSchema.safeParse({ ...profile, tagline: 'x'.repeat(200) }).success).toBe(true);
+  it('refuse une accroche de plus de 240 caractères', () => {
+    expect(profileSchema.safeParse({ ...profile, tagline: 'x'.repeat(241) }).success).toBe(false);
+    expect(profileSchema.safeParse({ ...profile, tagline: 'x'.repeat(240) }).success).toBe(true);
+  });
+  it('limite story à 320 caractères', () => {
+    expect(profileSchema.safeParse({ ...profile, story: 'x'.repeat(321) }).success).toBe(false);
+    expect(profileSchema.safeParse({ ...profile, story: 'x'.repeat(320) }).success).toBe(true);
+    expect(profileSchema.safeParse({ ...profile, story: '' }).success).toBe(false);
   });
   it('exige de 1 à 3 paragraphes de résumé', () => {
     expect(profileSchema.safeParse({ ...profile, summary: [] }).success).toBe(false);
@@ -57,16 +62,6 @@ describe('Profile', () => {
   });
   it('exige au moins un lien', () => {
     expect(profileSchema.safeParse({ ...profile, links: [] }).success).toBe(false);
-  });
-});
-
-describe('Profile.remoteNote', () => {
-  it('est obligatoire, non vide et limité à 60 caractères', () => {
-    const { remoteNote: _note, ...sans } = profile;
-    expect(profileSchema.safeParse(sans).success).toBe(false);
-    expect(profileSchema.safeParse({ ...profile, remoteNote: '' }).success).toBe(false);
-    expect(profileSchema.safeParse({ ...profile, remoteNote: 'x'.repeat(61) }).success).toBe(false);
-    expect(profileSchema.safeParse({ ...profile, remoteNote: 'x'.repeat(60) }).success).toBe(true);
   });
 });
 
@@ -321,7 +316,7 @@ describe('Offer', () => {
   });
   it('limite headline à 120, openness à 80 et modes à 1 à 3', () => {
     expect(offerSchema.safeParse({ ...offer, headline: 'x'.repeat(121) }).success).toBe(false);
-    expect(offerSchema.safeParse({ ...offer, openness: 'x'.repeat(81) }).success).toBe(false);
+    expect(offerSchema.safeParse({ ...offer, openness: 'x'.repeat(121) }).success).toBe(false);
     expect(offerSchema.safeParse({ ...offer, modes: [] }).success).toBe(false);
     expect(offerSchema.safeParse({ ...offer, modes: ['a', 'b', 'c', 'd'] }).success).toBe(false);
   });
@@ -369,6 +364,10 @@ describe('Service', () => {
 
 const achievement = (order: number) => ({
   title: `Réalisation ${order}`,
+  client: 'Un client',
+  location: 'Bordeaux',
+  start: '2024-01',
+  technologies: ['PHP'],
   need: 'Un besoin.',
   action: 'Une action.',
   result: 'Un résultat.',
@@ -397,12 +396,38 @@ describe('Achievement', () => {
       false,
     );
     expect(
-      achievementSchema.safeParse({ ...achievement(1), action: 'x'.repeat(201) }).success,
+      achievementSchema.safeParse({ ...achievement(1), action: 'x'.repeat(221) }).success,
     ).toBe(false);
     expect(
       achievementSchema.safeParse({ ...achievement(1), result: 'x'.repeat(161) }).success,
     ).toBe(false);
     expect(achievementSchema.safeParse({ ...achievement(1), result: '' }).success).toBe(false);
+  });
+  it('rend le résultat optionnel et exige client, début et technologies', () => {
+    const { result: _result, ...sans } = achievement(1);
+    expect(achievementSchema.safeParse(sans).success).toBe(true);
+    for (const champ of ['client', 'location', 'start', 'technologies'] as const) {
+      expect(achievementSchema.safeParse({ ...achievement(1), [champ]: undefined }).success).toBe(
+        false,
+      );
+    }
+    expect(achievementSchema.safeParse({ ...achievement(1), client: 'x'.repeat(61) }).success).toBe(
+      false,
+    );
+    expect(achievementSchema.safeParse({ ...achievement(1), technologies: [] }).success).toBe(
+      false,
+    );
+  });
+  it('exige une période cohérente', () => {
+    expect(achievementSchema.safeParse({ ...achievement(1), start: '2024-13' }).success).toBe(
+      false,
+    );
+    expect(
+      achievementSchema.safeParse({ ...achievement(1), start: '2024-05', end: '2024-04' }).success,
+    ).toBe(false);
+    expect(
+      achievementSchema.safeParse({ ...achievement(1), start: '2024-05', end: '2024-05' }).success,
+    ).toBe(true);
   });
   it('exige au moins 3 entrées à ordre unique', () => {
     expect(achievementListSchema.safeParse([achievement(1), achievement(2)]).success).toBe(false);
@@ -417,6 +442,8 @@ describe('Achievement', () => {
 
 const step = (n: number) => ({ title: `Étape ${n}`, text: 'Un texte.' });
 const brief = {
+  headline: 'Un projet en tête ?',
+  pitch: 'Dites-moi ce que vous voulez construire.',
   responseTime: 'Sous 48 heures ouvrées',
   steps: [step(1), step(2), step(3)],
   subject: 'Proposition de mission',
@@ -443,6 +470,12 @@ describe('ContactBrief', () => {
         steps: [step(1), step(2), { ...step(3), text: 'x'.repeat(121) }],
       }).success,
     ).toBe(false);
+  });
+  it('limite headline à 80 et pitch à 200 caractères', () => {
+    expect(contactBriefSchema.safeParse({ ...brief, headline: 'x'.repeat(81) }).success).toBe(
+      false,
+    );
+    expect(contactBriefSchema.safeParse({ ...brief, pitch: 'x'.repeat(201) }).success).toBe(false);
   });
   it('limite responseTime, subject et bodyPrompts', () => {
     expect(contactBriefSchema.safeParse({ ...brief, responseTime: 'x'.repeat(61) }).success).toBe(
@@ -476,6 +509,20 @@ describe('Project.demoUrl et Declaration.ecoIndexUrl', () => {
     expect(
       openSourceSchema.safeParse({ ...projet, demoUrl: 'http://demo.exemple.fr' }).success,
     ).toBe(false);
+  });
+  it('image est optionnelle, sous /images/, avec alt et dimensions', () => {
+    const image = { src: '/images/x.webp', alt: 'Une capture', width: 640, height: 400 };
+    expect(openSourceSchema.safeParse({ ...projet, image }).success).toBe(true);
+    expect(
+      openSourceSchema.safeParse({ ...projet, image: { ...image, src: 'https://x.fr/a.webp' } })
+        .success,
+    ).toBe(false);
+    expect(openSourceSchema.safeParse({ ...projet, image: { ...image, alt: '' } }).success).toBe(
+      false,
+    );
+    expect(openSourceSchema.safeParse({ ...projet, image: { ...image, width: 0 } }).success).toBe(
+      false,
+    );
   });
   it('ecoIndexUrl est optionnelle et en https', () => {
     const base = {

@@ -29,7 +29,7 @@ export function buildLlmsTxt(options: {
     '',
     ...achievements.map(
       (item) =>
-        `- ${item.title} : ${item.need} ${item.action} ${item.result}${item.proof ? ` (${item.proof.url})` : ''}`,
+        `- ${item.title} (${item.client}, ${item.location}, ${item.start.slice(0, 4)}) : ${item.need} ${item.action}${item.result ? ` ${item.result}` : ''}${item.proof ? ` (${item.proof.url})` : ''}`,
     ),
     '',
     '## Compétences',

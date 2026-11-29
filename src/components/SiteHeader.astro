@@ -4,13 +4,16 @@ import ContactButton from './ContactButton.astro';
 interface Props {
   name: string;
   email: string | null;
+  /** Sur la page d'accueil les ancres sont locales ; ailleurs elles renvoient à l'accueil. */
+  home?: boolean;
 }
 
-const { name, email } = Astro.props;
+const { name, email, home = true } = Astro.props;
+const prefix = home ? '' : '/';
 const links = [
-  { href: '#services', label: 'Services' },
+  { href: '#services', label: 'Ce que je fais' },
   { href: '#realisations', label: 'Réalisations' },
-  { href: '#expertise', label: 'Expertise' },
+  { href: '#expertise', label: 'Compétences' },
   { href: '#parcours', label: 'Parcours' },
   { href: '#projets', label: 'Projets' },
   { href: '#contact', label: 'Contact' },
@@ -27,12 +30,12 @@ const links = [
       <ul class="entete__liens">
         {links.map((link) => (
           <li>
-            <a href={link.href}>{link.label}</a>
+            <a href={`${prefix}${link.href}`}>{link.label}</a>
           </li>
         ))}
       </ul>
     </nav>
-    <ContactButton email={email} label="Me contacter" compact />
+    <ContactButton email={email} compact />
   </div>
 </header>
 

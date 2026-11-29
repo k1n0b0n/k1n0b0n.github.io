@@ -1,7 +1,6 @@
 ---
 import type { Highlight, Offer, Profile } from '../lib/schemas';
 import { isOpennessVisible } from '../lib/offer';
-import Cartouche from './Cartouche.astro';
 import Highlights from './Highlights.astro';
 import HeroMotif from './HeroMotif.astro';
 
@@ -12,25 +11,29 @@ interface Props {
 }
 
 const { profile, offer, highlights } = Astro.props;
-const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
 ---
 
 <section id="accueil" class="hero" data-testid="hero" aria-labelledby="hero-titre">
   <div class="conteneur hero__grille">
+    <h1 id="hero-titre" class="hero__nom">
+      Je suis {profile.name}
+    </h1>
     <div class="hero__texte">
-      <h1 id="hero-titre" class="hero__nom">
-        {profile.name}
-      </h1>
       <p class="hero__accroche" data-testid="hero-tagline">
         {profile.tagline}
       </p>
-      {isOpennessVisible(offer) && (
-        <p class="hero__ouverture" data-testid="hero-openness">
-          {offer.openness}
-        </p>
-      )}
-      <div class="hero__action">
-        <slot />
+      <p class="hero__histoire" data-testid="hero-story">
+        {profile.story}
+      </p>
+      <div class="hero__invitation">
+        {isOpennessVisible(offer) && (
+          <p class="hero__ouverture" data-testid="hero-openness">
+            {offer.openness}
+          </p>
+        )}
+        <div class="hero__action">
+          <slot />
+        </div>
       </div>
     </div>
     <div class="hero__motif">
@@ -38,20 +41,6 @@ const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
     </div>
     <div class="hero__messages">
       <Highlights highlights={highlights} />
-    </div>
-    <p class="hero__identite" data-testid="hero-identity">
-      {profile.identityLine}
-    </p>
-    <div class="hero__cartouche">
-      <Cartouche
-        label="En bref"
-        items={[
-          { label: 'Discipline', value: profile.title, testid: 'hero-title' },
-          { label: 'Lieu', value: place, testid: 'hero-location' },
-          { label: 'Missions', value: offer.modes.join(' ; '), testid: 'hero-modes' },
-          { label: 'Depuis', value: String(profile.since) },
-        ]}
-      />
     </div>
   </div>
 </section>
@@ -63,18 +52,50 @@ const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
   .hero__grille {
     display: grid;
     gap: var(--espace-4);
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
+      'titre'
       'texte'
       'motif'
-      'messages'
-      'cartouche'
-      'identite';
+      'messages';
+  }
+  .hero__nom {
+    grid-area: titre;
+    font-size: var(--titre-1);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
   .hero__texte {
     grid-area: texte;
     display: grid;
-    align-content: center;
+    align-content: start;
     gap: var(--espace-3);
+  }
+  .hero__accroche {
+    max-width: 30ch;
+    font-size: var(--texte-l);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .hero__histoire {
+    max-width: 52ch;
+    color: var(--texte-doux);
+    font-size: var(--texte-m);
+    text-wrap: pretty;
+  }
+  .hero__invitation {
+    display: grid;
+    justify-items: start;
+    gap: var(--espace-3);
+    margin-top: var(--espace-3);
+    padding-top: var(--espace-4);
+    border-top: 1px solid var(--bordure);
+  }
+  .hero__ouverture {
+    max-width: 38ch;
+    font-weight: 500;
+    text-wrap: balance;
   }
   .hero__motif {
     grid-area: motif;
@@ -82,35 +103,8 @@ const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
   .hero__messages {
     grid-area: messages;
   }
-  .hero__cartouche {
-    grid-area: cartouche;
-  }
-  .hero__identite {
-    grid-area: identite;
-    max-width: 60ch;
-    color: var(--texte-doux);
-    font-size: var(--texte-s);
-  }
-  .hero__ouverture {
-    color: var(--texte-doux);
-  }
-  .hero__nom {
-    font-size: var(--titre-1);
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-  .hero__accroche {
-    max-width: 24ch;
-    text-wrap: balance;
-    font-size: var(--texte-l);
-    line-height: 1.3;
-  }
-  .hero__action {
-    margin-top: var(--espace-2);
-  }
 
-  /* Mobile : le pavage se raccourcit pour que l'essentiel tienne dans le premier écran. */
+  /* Mobile : le pavage se raccourcit pour garder l'essentiel près du haut de page. */
   @media (max-width: 47.99rem) {
     .hero__motif :global(.motif) {
       aspect-ratio: auto;
@@ -125,15 +119,11 @@ const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
     .hero__grille {
       grid-template-columns: 1fr 1fr;
       grid-template-areas:
+        'titre titre'
         'texte motif'
-        'texte cartouche'
-        'messages messages'
-        'identite identite';
+        'messages messages';
       column-gap: var(--espace-7);
-      row-gap: var(--espace-3);
-    }
-    .hero__messages {
-      margin-top: var(--espace-5);
+      row-gap: var(--espace-6);
     }
     .hero__accroche {
       font-size: var(--titre-2);

@@ -1,12 +1,12 @@
 experience:
-  title: Plus de quinze ans de métier
-  text: Concevoir, livrer et faire évoluer des applications web en production, du backend au frontend.
+  title: '+15 ans d’expérience'
+  text: J’ai conçu, livré et fait évoluer des applications web en production, du backend au frontend.
   order: 1
 rigueur:
-  title: Un code qui dure
-  text: 'Clean code et clean architecture : revues de code, analyse statique, tests, principes SOLID.'
+  title: Des applications durables
+  text: Un code lisible, testé et relu, pour que l’application reste facile à faire évoluer.
   order: 2
 besoin:
-  title: Pensé pour l’usage
-  text: Le besoin fonctionnel d’abord, pour des logiciels sur-mesure vraiment adaptés aux utilisateurs.
+  title: Conception axée métier
+  text: Je pars du besoin fonctionnel pour concevoir des logiciels sur-mesure vraiment adaptés à ceux qui s’en servent.
   order: 3

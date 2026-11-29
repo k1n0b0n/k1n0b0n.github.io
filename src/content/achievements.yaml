@@ -1,21 +1,127 @@
-api-mobile:
-  title: Une API mobile remplacée sans rien casser
-  need: 'Plusieurs applications mobiles en service dépendaient d’une API vieillissante qu’il fallait remplacer.'
-  action: 'J’ai conçu une API REST sécurisée par OAuth2 et réécrit la couche modèle, en gardant la base de données telle quelle pour ne casser aucune application.'
-  result: Les applications ont continué de fonctionner pendant toute la migration.
+maxicoffee:
+  title: Flux entre les applications du système d’information
+  client: MaxiCoffee
+  location: Mios
+  start: 2025-11
+  end: 2026-10
+  need: Faire dialoguer le e-commerce, l’ERP, le CRM, l’OMS et le WMS de l’entreprise.
+  action: 'J’ai développé des fonctionnalités en Laravel, en architecture hexagonale avec CQRS, autour d’un message broker, d’API et de webhooks, avec analyse statique et lint d’architecture.'
+  technologies: [Laravel, Kafka, GitLab CI]
   order: 1
-prototype-fragile:
-  title: Un prototype fragile devenu exploitable
-  need: 'Un prototype avait accumulé une dette technique qui freinait toute évolution.'
-  action: 'J’ai restructuré l’application sans la réécrire entièrement, en changeant le noyau : un visualiseur PDF avec tracés et prise de mesures.'
-  result: Un visualiseur utilisable sur tablette tactile, sur une base remise d’aplomb.
+mink:
+  title: Suivi en temps réel d’une flotte d’objets connectés
+  client: Agence Mink
+  location: Bordeaux
+  start: 2024-12
+  end: 2025-03
+  need: Suivre en direct une flotte d’objets connectés depuis une application web.
+  action: 'J’ai développé l’application en Laravel, Inertia.js et Vue.js, avec des WebSockets pour le direct et une file d’attente pour les traitements asynchrones.'
+  result: Des échanges client-serveur allégés grâce à CQRS, avec des données exposées maîtrisées.
+  technologies: [Laravel, Inertia.js, Vue.js, WebSockets]
   order: 2
-transports-en-direct:
-  title: Les transports en commun en direct, sur une carte
-  need: Voir où sont les véhicules d’un réseau de transport public, en direct.
-  action: 'J’ai tout conçu et réalisé de bout en bout : lecture de flux temps réel ouverts, traitement, puis carte interactive (Laravel, Livewire, MapLibre).'
-  result: Un projet open source dont le code est consultable.
-  proof:
-    label: Voir le code sur GitHub
-    url: https://github.com/k1n0b0n/balise
+neomind:
+  title: Maintenance d’un parc de projets historiques
+  client: neomind
+  location: Bordeaux
+  start: 2024-09
+  end: 2025-03
+  need: Garder en état de marche des applications anciennes et variées, sans régression.
+  action: 'J’ai pris en charge les tickets correctifs et évolutifs, de l’analyse à la mise en production, et développé de nouvelles fonctionnalités à la demande des clients.'
+  result: Aucune régression sur les applications en service.
+  technologies: [Laravel, Vue.js, PostgreSQL]
   order: 3
+sipa:
+  title: Modules de l’intranet de direction
+  client: Sipa Automobiles
+  location: Bordeaux
+  start: 2023-11
+  end: 2024-05
+  need: Donner à la direction du groupe des outils internes pour la finance, les RH et le parc informatique.
+  action: 'J’ai développé la visualisation des rapports financiers, un outil de gestion RH (recrutement, congés) et un outil de gestion du parc informatique.'
+  technologies: [Vue.js, CodeIgniter, RabbitMQ, SQL Server]
+  order: 4
+ofctp:
+  title: Un visualiseur PDF pour tablette tactile
+  client: OFCTP
+  location: Bordeaux
+  start: 2022-11
+  end: 2023-03
+  need: Un prototype avait accumulé une dette technique qui freinait toute évolution.
+  action: 'J’ai restructuré l’application sans la réécrire entièrement et refait son noyau : un visualiseur PDF avec tracés et prise de mesures.'
+  result: Un visualiseur utilisable sur tablette tactile, sur une base remise d’aplomb.
+  technologies: [Symfony, API Platform, Vue.js]
+  order: 5
+sterne:
+  title: Carte de suivi de coursiers et pratique de l’UX
+  client: Groupe STERNE
+  location: Bordeaux
+  start: 2021-03
+  end: 2022-05
+  need: Suivre les coursiers sur une carte et mieux partir des besoins des utilisateurs.
+  action: 'J’ai développé en TypeScript une carte Mapbox (position de chaque livreur et ancienneté de sa dernière position) et lancé des ateliers avec les utilisateurs et les responsables produit.'
+  result: Le client a adopté la démarche UX et recruté une personne spécialisée.
+  technologies: [TypeScript, Vue.js, Angular, Mapbox]
+  order: 6
+inrae-api:
+  title: Une nouvelle API pour les applications mobiles
+  client: INRAE
+  location: Villenave-d’Ornon
+  start: 2019-12
+  end: 2022-12
+  need: Plusieurs applications mobiles en service dépendaient d’une API vieillissante qu’il fallait remplacer.
+  action: 'J’ai conçu une API REST avec authentification OAuth2, réécrit la couche modèle et créé un système de configuration à distance des applications.'
+  result: Les applications ont continué de fonctionner pendant toute la migration, base de données inchangée.
+  technologies: [CakePHP, REST, OAuth2, PostgreSQL]
+  order: 7
+inrae-parcelles:
+  title: Suivi sanitaire des parcelles
+  client: INRAE
+  location: Villenave-d’Ornon
+  start: 2019-03
+  end: 2019-09
+  need: Relever des pièges sur le terrain depuis un mobile, sur une plateforme d’identification de maladies des plantes déjà en service.
+  action: 'J’ai développé la fonctionnalité, fait évoluer le schéma de base de données et les services d’échange avec les applications mobiles, puis réalisé les interfaces web et mobile.'
+  technologies: [CakePHP, jQuery]
+  order: 8
+bob-livedata:
+  title: Livedata, un référentiel de contacts toujours à jour
+  client: Bob el Web
+  location: Bordeaux
+  start: 2017-04
+  end: 2020-02
+  need: Permettre aux utilisateurs d’enrichir leurs contacts avec des données à jour.
+  action: 'J’ai conçu le référentiel, sa recherche plein texte tolérante aux fautes de frappe (Algolia) et l’affichage des lieux sur une carte Leaflet.'
+  result: Une application web qui synchronise plusieurs milliers de contacts avec la base de chaque utilisateur.
+  technologies: [AngularJS, Lumen, Algolia, Leaflet]
+  order: 9
+bob-saas:
+  title: Un SaaS pour les musiciens indépendants
+  client: Bob el Web
+  location: Bordeaux
+  start: 2015-04
+  end: 2018-03
+  need: Créer un nouveau produit à partir des besoins de ses futurs utilisateurs.
+  action: 'J’ai participé à toute sa création, de l’architecture au développement : API REST avec OAuth2, frontend en AngularJS et ateliers avec les utilisateurs.'
+  technologies: [AngularJS, Lumen, OAuth2, REST]
+  order: 10
+bob-booking:
+  title: Modernisation progressive d’un SaaS historique
+  client: Bob el Web
+  location: Bordeaux
+  start: 2013-06
+  end: 2015-05
+  need: Faire évoluer un CRM et ERP en ligne vieux de dix ans sans régression.
+  action: 'J’ai réécrit progressivement des modules de Zend Framework 1 et ExtJS vers Laravel et Vue.js, et développé des intégrations, un outil de feuilles de route et un éditeur de newsletters.'
+  technologies: [Zend Framework, ExtJS, Laravel, Vue.js]
+  order: 11
+moonda:
+  title: Applications interactives pour écrans tactiles
+  client: MOONDA
+  location: Bordeaux
+  start: 2010-06
+  end: 2013-05
+  need: Animer des événements avec des applications sur de grands écrans tactiles.
+  action: 'J’ai développé des applications Flash pour des festivals et des séminaires, et des modules interactifs pour le web : bannières, mini-jeux.'
+  result: 'Réalisées pour John Deere Europe, REDEX Andantex, CCI Bordeaux, Presto, Banque Populaire et Alcatel.'
+  technologies: [Flash, ActionScript 3]
+  order: 12

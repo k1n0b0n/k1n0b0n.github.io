@@ -22,8 +22,8 @@ export const profileSchema = z.object({
   }),
   title: nonEmpty,
   location: nonEmpty,
-  tagline: nonEmpty.max(200),
-  remoteNote: nonEmpty.max(60),
+  tagline: nonEmpty.max(240),
+  story: nonEmpty.max(320),
   since: year,
   summary: z.array(nonEmpty).min(1).max(3),
   links: z
@@ -106,6 +106,14 @@ export const openSourceSchema = z.object({
   contribution: nonEmpty,
   url: httpsUrl,
   demoUrl: httpsUrl.optional(),
+  image: z
+    .object({
+      src: z.string().startsWith('/images/'),
+      alt: nonEmpty.max(160),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    })
+    .optional(),
   kind: z.enum(['personal', 'contribution']),
   technologies: z
     .array(nonEmpty)
@@ -151,7 +159,7 @@ export const offerSchema = z.object({
   headline: nonEmpty.max(120).refine((text) => !/freelance/i.test(text), {
     message: 'Le mot « freelance » est exclu des textes visibles',
   }),
-  openness: nonEmpty.max(80),
+  openness: nonEmpty.max(120),
   modes: z.array(nonEmpty).min(1).max(3),
   validUntil: z
     .string()
@@ -167,14 +175,24 @@ export const serviceSchema = z.object({
   order: z.number().int(),
 });
 
-export const achievementSchema = z.object({
-  title: nonEmpty.max(60),
-  need: nonEmpty.max(160),
-  action: nonEmpty.max(200),
-  result: nonEmpty.max(160),
-  proof: linkSchema.optional(),
-  order: z.number().int(),
-});
+export const achievementSchema = z
+  .object({
+    title: nonEmpty.max(60),
+    client: nonEmpty.max(60),
+    location: nonEmpty.max(40),
+    start: month,
+    end: month.optional(),
+    need: nonEmpty.max(160),
+    action: nonEmpty.max(220),
+    result: nonEmpty.max(160).optional(),
+    technologies: z.array(nonEmpty).min(1).max(6),
+    proof: linkSchema.optional(),
+    order: z.number().int(),
+  })
+  .refine((item) => item.end === undefined || item.end >= item.start, {
+    message: 'La fin doit être postérieure ou égale au début',
+    path: ['end'],
+  });
 
 export const serviceListSchema = orderedList(serviceSchema, 3, 4);
 export const achievementListSchema = orderedList(achievementSchema, 3, Infinity);
@@ -185,6 +203,8 @@ export const contactStepSchema = z.object({
 });
 
 export const contactBriefSchema = z.object({
+  headline: nonEmpty.max(80),
+  pitch: nonEmpty.max(200),
   responseTime: nonEmpty.max(60),
   steps: z.array(contactStepSchema).length(3, 'Exactement 3 étapes attendues'),
   subject: nonEmpty.max(80),

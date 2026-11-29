@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import DeclarationDoc from '../components/DeclarationDoc.astro';
+import { getContactConfig } from '../lib/site';
+
+const [profile] = await getCollection('profile');
+const [declaration] = await getCollection('declaration');
+if (!profile || !declaration) {
+  throw new Error('Contenu introuvable (src/content/profile.yaml, declaration.yaml).');
+}
+const { email } = getContactConfig();
+---
+
+<BaseLayout
+  title={`Déclaration d’accessibilité | ${profile.data.name}`}
+  description="Déclaration d’accessibilité du site de Maxime S. : état de conformité au RGAA, limites connues et voies de recours."
+>
+  <SiteHeader slot="header" name={profile.data.name} email={email} home={false} />
+  <section class="section">
+    <div class="conteneur page">
+      <h1 class="page__titre">Déclaration d’accessibilité</h1>
+      <DeclarationDoc kind="rgaa" declaration={declaration.data} email={email} />
+    </div>
+  </section>
+  <SiteFooter slot="footer" name={profile.data.name} links={profile.data.links} />
+</BaseLayout>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--espace-5);
+  }
+  .page__titre {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+</style>

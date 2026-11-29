@@ -17,7 +17,7 @@ donnees:
 ia:
   name: IA et développement assisté
   order: 5
-  skills: [Claude Code, Skills et sous-agents, MCP, Revue de code automatisée]
+  skills: [Claude Code, Skills et agents, MCP, Revue de code automatisée]
 qualite:
   name: Qualité et livraison
   order: 6

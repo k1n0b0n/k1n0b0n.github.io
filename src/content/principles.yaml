@@ -4,11 +4,11 @@ besoin:
   order: 1
 code:
   title: Clean code, clean architecture
-  text: Un code lisible et une architecture qui sépare les responsabilités, vérifiés par des revues, de l’analyse statique et des tests.
+  text: J’écris un code lisible, sur une architecture qui sépare les responsabilités, et je le vérifie avec des revues, de l’analyse statique et des tests.
   order: 2
 existant:
-  title: Reprendre l’existant
-  text: Je préfère faire évoluer une base de code en place plutôt que tout réécrire.
+  title: Partir de zéro ou reprendre l’existant
+  text: Je sais concevoir une application de A à Z comme reprendre un projet existant et résorber sa dette technique, étape par étape, sans casser ce qui fonctionne.
   order: 3
 ia:
   title: Une IA cadrée

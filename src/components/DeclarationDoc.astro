@@ -1,0 +1,153 @@
+---
+import type { Declaration } from '../lib/schemas';
+import { buildMailto } from '../lib/contact';
+
+interface Props {
+  kind: 'rgaa' | 'rgesn';
+  declaration: Declaration;
+  email: string | null;
+}
+
+const { kind, declaration, email } = Astro.props;
+const status = {
+  total: 'Totalement conforme',
+  partial: 'Partiellement conforme',
+  none: 'Non conforme',
+} as const;
+const date = new Date(`${declaration.evaluatedOn}T00:00:00Z`).toLocaleDateString('fr-FR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const state = kind === 'rgaa' ? declaration.rgaaStatus : declaration.rgesnStatus;
+const label = kind === 'rgaa' ? 'RGAA' : 'RGESN';
+---
+
+<article class="doc" data-testid="declaration">
+  <dl class="doc__etats">
+    <div>
+      <dt>{label}</dt>
+      <dd data-testid="declaration-state">{status[state]}</dd>
+    </div>
+    {kind === 'rgesn' && declaration.ecoIndex && (
+      <div>
+        <dt>EcoIndex</dt>
+        <dd>
+          Classe {declaration.ecoIndex}
+          {declaration.ecoIndexUrl && (
+            <>
+              {' '}
+              (
+              <a href={declaration.ecoIndexUrl} rel="noopener">
+                voir la mesure EcoIndex
+              </a>
+              )
+            </>
+          )}
+        </dd>
+      </div>
+    )}
+  </dl>
+
+  {kind === 'rgesn' && (
+    <>
+      <h2>Ce que ce site s’impose</h2>
+      <ul class="doc__liste">
+        <li>Page d’accueil de 150 Ko au plus, en 10 requêtes au plus.</li>
+        <li>Aucune ressource tierce, aucun cookie, aucun suivi.</li>
+        <li>Aucun JavaScript pour afficher le contenu.</li>
+        <li>Une seule police de caractères, images au format WebP chargées à la demande.</li>
+      </ul>
+    </>
+  )}
+
+  <h2>Évaluation</h2>
+  <p>
+    Évaluation du <time datetime={declaration.evaluatedOn}>{date}</time>.{' '}
+    <span data-testid="declaration-method">{declaration.method}</span>
+  </p>
+  {declaration.limits && declaration.limits.length > 0 && (
+    <>
+      <h2>Limites connues</h2>
+      <ul class="doc__liste">
+        {declaration.limits.map((limit) => (
+          <li data-testid="declaration-limit">{limit}</li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2>{kind === 'rgaa' ? 'Signaler un défaut d’accessibilité' : 'Signaler un défaut'}</h2>
+  <p>
+    {email !== null ? (
+      <>
+        Écrivez à l’
+        <a
+          href={buildMailto(
+            email,
+            kind === 'rgaa'
+              ? 'Signaler un défaut d’accessibilité'
+              : 'Signaler un défaut d’écoconception',
+          )}
+        >
+          adresse de contact
+        </a>
+        .
+      </>
+    ) : (
+      <>Adresse de contact à renseigner.</>
+    )}
+    {kind === 'rgaa' && (
+      <>
+        {' '}
+        En cas de réponse insatisfaisante, vous pouvez saisir le{' '}
+        <a href="https://formulaire.defenseurdesdroits.fr/" rel="noopener">
+          Défenseur des droits
+        </a>
+        .
+      </>
+    )}
+  </p>
+</article>
+
+<style>
+  .doc {
+    display: grid;
+    gap: var(--espace-4);
+    max-width: var(--lecture);
+  }
+  .doc h2 {
+    margin-top: var(--espace-4);
+    font-size: var(--texte-l);
+    font-weight: 500;
+  }
+  .doc__etats {
+    display: grid;
+    margin: 0;
+    border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon);
+    background: var(--surface);
+  }
+  .doc__etats div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--espace-3);
+    padding: var(--espace-3) var(--espace-4);
+  }
+  .doc__etats div + div {
+    border-top: 1px solid var(--bordure);
+  }
+  .doc__etats dd {
+    margin: 0;
+  }
+  .doc__liste {
+    display: grid;
+    gap: var(--espace-2);
+    padding-left: var(--espace-5);
+    list-style: disc;
+  }
+  a {
+    color: var(--accent);
+  }
+</style>

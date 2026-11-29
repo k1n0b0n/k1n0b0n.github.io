@@ -16,9 +16,9 @@ function formatList(items: string[]): string {
     : `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`;
 }
 
-/** Titre : nom public, métier, lieu et technologies principales (≤ 70 caractères). */
+/** Titre : nom public et activité. */
 export function buildTitle(profile: Profile): string {
-  return `${profile.name}, développeur fullstack à ${city(profile)} : ${mainTechnologies(profile).join(', ')}`;
+  return `${profile.name} conception de logiciels en ligne`;
 }
 
 /** Description : métier, zone, ouverture aux missions et technologies (120 à 160 caractères). */

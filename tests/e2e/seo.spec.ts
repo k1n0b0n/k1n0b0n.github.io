@@ -9,8 +9,9 @@ test.describe('SEO et partage (FR-011, FR-016)', () => {
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect(description?.length ?? 0).toBeGreaterThanOrEqual(120);
     expect(description?.length ?? 0).toBeLessThanOrEqual(160);
-    expect((await page.title()).length).toBeLessThanOrEqual(70);
-    expect(await page.title()).toContain('Bordeaux');
+    const titre = await page.title();
+    expect(titre.length).toBeGreaterThan(0);
+    expect(titre.length).toBeLessThanOrEqual(70);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/`);
   });
 
@@ -101,6 +102,8 @@ test.describe('SEO et partage (FR-011, FR-016)', () => {
     const sitemap = await (await request.get('/sitemap-0.xml')).text();
     expect(sitemap).toContain(`<loc>${SITE}/</loc>`);
     expect(sitemap).not.toContain('/404');
+    expect(sitemap).toContain(`<loc>${SITE}/accessibilite/</loc>`);
+    expect(sitemap).toContain(`<loc>${SITE}/ecoconception/</loc>`);
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
     expect(robots).toMatch(/User-agent: \*/);

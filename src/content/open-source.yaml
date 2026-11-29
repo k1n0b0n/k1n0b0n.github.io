@@ -1,30 +1,27 @@
-balise:
-  project: balise
-  description: Carte en direct des véhicules de transport public, à partir de flux temps réel ouverts (Laravel, Livewire, MapLibre).
-  contribution: 'Pour voir en direct où circulent les véhicules d’un réseau de transport.'
-  url: https://github.com/k1n0b0n/balise
-  kind: personal
-  technologies: [Laravel, Livewire, MapLibre]
-maillon:
-  project: maillon
-  description: 'Itinéraire porte à porte à Bordeaux : marche, vélo, transports en commun, et transports avec son vélo à bord (TypeScript).'
-  contribution: 'Pour savoir comment aller d’une porte à l’autre à Bordeaux, vélo à bord compris.'
-  url: https://github.com/k1n0b0n/maillon
-  kind: personal
-  technologies: [TypeScript]
 ajat-mairie:
   project: ajat-mairie
-  description: 'Site statique d’une mairie : accessible (RGAA), sobre (RGESN), sans cookie et modifiable par les élus sans toucher au code.'
-  contribution: 'Un site de mairie que les élus mettent à jour eux-mêmes, accessible et sobre, bénévolat compris.'
+  description: Site statique d’une mairie, accessible (RGAA), sobre (RGESN) et sans cookie.
+  contribution: 'Les élus le mettent à jour eux-mêmes, sans toucher au code : un projet bénévole.'
   url: https://github.com/k1n0b0n/ajat-mairie
+  demoUrl: https://ajat.kobbo.fr
+  image:
+    src: /images/ajat-mairie.webp
+    alt: 'Page d’accueil du site de la mairie : menu de navigation et photo du village d’Ajat.'
+    width: 640
+    height: 270
   kind: personal
   technologies: [Astro, TypeScript]
 profondeurs:
   project: les-profondeurs
   description: Jeu de donjon en vue subjective, jouable sur mobile (three.js).
-  contribution: 'Pour explorer un donjon depuis son téléphone : un jeu jouable dans le navigateur.'
+  contribution: 'À lancer sans rien installer : seul, à deux sur le même écran ou en ligne.'
   url: https://github.com/k1n0b0n/les-profondeurs
-  demoUrl: https://k1n0b0n.github.io/les-profondeurs
+  demoUrl: https://k1n0b0n.github.io/les-profondeurs/
+  image:
+    src: /images/les-profondeurs.webp
+    alt: 'Partie en cours : un héros éclairé par une torche dans un donjon, avec barre de vie, minicarte et boutons d’action.'
+    width: 640
+    height: 400
   kind: personal
   technologies: [three.js, JavaScript]
 macparakeet:

@@ -9,7 +9,7 @@ const text = buildLlmsTxt({
     title: 'Ingénieur logiciel fullstack',
     location: 'Bordeaux, France',
     tagline: 'Une offre.',
-    remoteNote: 'Full remote possible',
+    story: 'Un parcours.',
     since: 2010,
     summary: ['Un résumé.'],
     links: [
@@ -26,14 +26,20 @@ const text = buildLlmsTxt({
   achievements: [
     {
       title: 'Réalisation A',
+      client: 'Client A',
+      location: 'Bordeaux',
+      start: '2024-01',
       need: 'Besoin.',
       action: 'Action.',
       result: 'Résultat.',
+      technologies: ['PHP'],
       proof: { label: 'Code', url: 'https://github.com/exemple/a' },
       order: 1,
     },
   ],
   brief: {
+    headline: 'h',
+    pitch: 'p',
     responseTime: 'Sous 48 heures ouvrées',
     steps: [
       { title: 'a', text: 'a' },
@@ -56,6 +62,7 @@ describe('buildLlmsTxt', () => {
       expect(text).toContain(part);
     }
     expect(text).toContain('Service A');
+    expect(text).toContain('Client A, Bordeaux, 2024');
     expect(text).toContain('https://github.com/exemple/a');
     expect(text).toContain('https://www.linkedin.com/in/exemple/');
     expect(text).toContain('sous 48 heures ouvrées');

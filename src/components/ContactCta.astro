@@ -1,0 +1,134 @@
+---
+import type { ContactBrief, Offer } from '../lib/schemas';
+import ContactButton from './ContactButton.astro';
+
+interface Props {
+  email: string | null;
+  brief: ContactBrief;
+  offer: Offer;
+}
+
+const { email, brief, offer } = Astro.props;
+---
+
+<section id="contact" class="cta" data-testid="contact-section" aria-labelledby="contact-titre">
+  <div class="conteneur cta__corps">
+    <div class="cta__texte">
+      <h2 id="contact-titre" class="cta__titre">
+        {brief.headline}
+      </h2>
+      <p class="cta__pitch">{brief.pitch}</p>
+    </div>
+    <div class="cta__action">
+      <ContactButton email={email} inverse />
+      <dl class="cta__faits">
+        <div>
+          <dt>Délai de réponse</dt>
+          <dd data-testid="response-time">{brief.responseTime}</dd>
+        </div>
+        <div>
+          <dt>Intervention</dt>
+          <dd class="cta__modes">
+            {offer.modes.map((mode) => (
+              <span>{mode}</span>
+            ))}
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <ol class="cta__etapes" data-testid="contact-steps">
+      {brief.steps.map((step) => (
+        <li class="cta__etape" data-testid="contact-step">
+          <h3 class="cta__etape-titre">{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: var(--espace-7);
+    background: var(--accent);
+    color: var(--accent-texte);
+  }
+  .cta :global(:focus-visible) {
+    outline-color: var(--accent-texte);
+  }
+  .cta__corps {
+    display: grid;
+    gap: var(--espace-6);
+  }
+  .cta__texte {
+    display: grid;
+    gap: var(--espace-3);
+  }
+  .cta__titre {
+    max-width: 16ch;
+    font-size: var(--titre-1);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .cta__pitch {
+    max-width: 40ch;
+    font-size: var(--texte-l);
+    line-height: 1.4;
+  }
+  .cta__action {
+    display: grid;
+    justify-items: start;
+    gap: var(--espace-5);
+  }
+  .cta__action :global(.bouton) {
+    min-height: 3.5rem;
+    padding-inline: var(--espace-6);
+    font-size: var(--texte-l);
+  }
+  .cta__faits {
+    display: grid;
+    gap: var(--espace-2);
+    font-size: var(--texte-s);
+  }
+  .cta__faits div {
+    display: grid;
+    gap: var(--espace-1);
+  }
+  .cta__faits dd {
+    margin: 0;
+    font-weight: 500;
+  }
+  .cta__modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-1) var(--espace-4);
+  }
+  .cta__etapes {
+    display: grid;
+    gap: var(--espace-4);
+    padding-top: var(--espace-5);
+    border-top: 1px solid color-mix(in srgb, var(--accent-texte) 40%, transparent);
+    font-size: var(--texte-s);
+  }
+  .cta__etape-titre {
+    font-size: var(--texte-m);
+    font-weight: 500;
+  }
+  @media (min-width: 48rem) {
+    .cta {
+      padding-block: var(--espace-8);
+    }
+    .cta__corps {
+      grid-template-columns: 1.4fr 1fr;
+      column-gap: var(--espace-7);
+      align-items: end;
+    }
+    .cta__etapes {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: var(--espace-6);
+    }
+  }
+</style>

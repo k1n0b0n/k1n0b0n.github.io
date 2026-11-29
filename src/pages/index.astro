@@ -2,19 +2,17 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
 import Achievements from '../components/Achievements.astro';
 import Expertise from '../components/Expertise.astro';
 import Experiences from '../components/Experiences.astro';
-import Education from '../components/Education.astro';
 import Principles from '../components/Principles.astro';
 import Projects from '../components/Projects.astro';
-import OpenSource from '../components/OpenSource.astro';
 import ContactButton from '../components/ContactButton.astro';
-import ContactSection from '../components/ContactSection.astro';
-import AccessibilityStatement from '../components/AccessibilityStatement.astro';
-import Links from '../components/Links.astro';
+import ContactCta from '../components/ContactCta.astro';
+import Contacts from '../components/Contacts.astro';
 import { getContactConfig } from '../lib/site';
 import { buildDescription, buildJsonLd, buildTitle } from '../lib/seo';
 import {
@@ -26,51 +24,40 @@ import {
 } from '../lib/schemas';
 
 const [entry] = await getCollection('profile');
-if (!entry) {
-  throw new Error('Le contenu du profil est introuvable (src/content/profile.yaml).');
-}
-const profile = entry.data;
-const { email } = getContactConfig();
-
 const [offerEntry] = await getCollection('offer');
 const [briefEntry] = await getCollection('contact');
-if (!offerEntry || !briefEntry) {
-  throw new Error('Le contenu de l’offre ou du contact est introuvable (src/content).');
+if (!entry || !offerEntry || !briefEntry) {
+  throw new Error('Le contenu du profil, de l’offre ou du contact est introuvable (src/content).');
 }
+const profile = entry.data;
 const offer = offerEntry.data;
 const brief = briefEntry.data;
-const linkedin = profile.links.find((link) => new URL(link.url).hostname.endsWith('linkedin.com'));
-if (!linkedin) {
-  throw new Error('Le lien LinkedIn est introuvable (src/content/profile.yaml).');
-}
-const services = serviceListSchema
-  .parse((await getCollection('services')).map((item) => item.data))
-  .sort((a, b) => a.order - b.order);
-const achievements = achievementListSchema
-  .parse((await getCollection('achievements')).map((item) => item.data))
-  .sort((a, b) => a.order - b.order);
-const domains = expertiseListSchema
-  .parse((await getCollection('expertise')).map((item) => item.data))
-  .sort((a, b) => a.order - b.order);
-const highlights = highlightListSchema
-  .parse((await getCollection('highlights')).map((item) => item.data))
-  .sort((a, b) => a.order - b.order);
-const principles = principleListSchema
-  .parse((await getCollection('principles')).map((item) => item.data))
-  .sort((a, b) => a.order - b.order);
+const { email } = getContactConfig();
+
+const byOrder = <T extends { order: number }>(items: T[]) =>
+  [...items].sort((a, b) => a.order - b.order);
+const services = byOrder(
+  serviceListSchema.parse((await getCollection('services')).map((item) => item.data)),
+);
+const achievements = byOrder(
+  achievementListSchema.parse((await getCollection('achievements')).map((item) => item.data)),
+);
+const domains = byOrder(
+  expertiseListSchema.parse((await getCollection('expertise')).map((item) => item.data)),
+);
+const highlights = byOrder(
+  highlightListSchema.parse((await getCollection('highlights')).map((item) => item.data)),
+);
+const principles = byOrder(
+  principleListSchema.parse((await getCollection('principles')).map((item) => item.data)),
+);
 const experiences = (await getCollection('experiences'))
   .map((item) => item.data)
   .sort((a, b) => b.start.localeCompare(a.start));
-const education = (await getCollection('education'))
+const education = (await getCollection('education')).map((item) => item.data);
+const projects = (await getCollection('openSource'))
   .map((item) => item.data)
-  .sort((a, b) => b.endYear - a.endYear);
-const [declarationEntry] = await getCollection('declaration');
-if (!declarationEntry) {
-  throw new Error('La déclaration est introuvable (src/content/declaration.yaml).');
-}
-const allProjects = (await getCollection('openSource')).map((item) => item.data);
-const projects = allProjects.filter((item) => item.kind === 'personal');
-const contributions = allProjects.filter((item) => item.kind === 'contribution');
+  .sort((a, b) => Number(b.kind === 'personal') - Number(a.kind === 'personal'));
 const siteUrl = Astro.site?.href;
 const jsonLd = buildJsonLd({ profile, education, siteUrl });
 ---
@@ -92,31 +79,7 @@ const jsonLd = buildJsonLd({ profile, education, siteUrl });
   <Principles principles={principles} />
   <Experiences experiences={experiences} />
   <Projects projects={projects} />
-  <OpenSource contributions={contributions} />
-  <Education education={education} />
-  <ContactSection email={email} brief={brief} alternative={linkedin} />
-  <footer slot="footer" class="pied">
-    <AccessibilityStatement declaration={declarationEntry.data} email={email} />
-    <div class="conteneur pied__contenu">
-      <p>
-        © {new Date().getFullYear()} {profile.name}
-      </p>
-      <Links links={profile.links} />
-    </div>
-  </footer>
+  <ContactCta email={email} brief={brief} offer={offer} />
+  <Contacts email={email} links={profile.links} />
+  <SiteFooter slot="footer" name={profile.name} links={profile.links} />
 </BaseLayout>
-
-<style>
-  .pied {
-    font-size: var(--texte-s);
-  }
-  .pied__contenu {
-    padding-block: var(--espace-5);
-    border-top: 1px solid var(--bordure);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--espace-3);
-  }
-</style>

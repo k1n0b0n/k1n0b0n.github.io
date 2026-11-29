@@ -1,0 +1,57 @@
+---
+import type { Link } from '../lib/schemas';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props {
+  name: string;
+  links: Link[];
+}
+
+const { name, links } = Astro.props;
+---
+
+<footer class="pied">
+  <div class="conteneur pied__contenu">
+    <p>
+      © {new Date().getFullYear()} {name}
+    </p>
+    <nav aria-label="Informations complémentaires">
+      <ul class="pied__liens">
+        <li>
+          <a href="/accessibilite/">Accessibilité</a>
+        </li>
+        <li>
+          <a href="/ecoconception/">Écoconception</a>
+        </li>
+      </ul>
+    </nav>
+    <SocialLinks links={links} />
+  </div>
+</footer>
+
+<style>
+  .pied {
+    border-top: 1px solid var(--bordure);
+    font-size: var(--texte-s);
+  }
+  .pied__contenu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-3) var(--espace-5);
+    padding-block: var(--espace-4);
+  }
+  .pied__liens {
+    display: flex;
+    gap: var(--espace-5);
+  }
+  .pied__liens a {
+    display: inline-block;
+    padding-block: var(--espace-2);
+    color: var(--texte-doux);
+  }
+  .pied__liens a:hover {
+    color: var(--texte);
+  }
+</style>

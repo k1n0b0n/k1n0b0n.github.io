@@ -1,5 +1,7 @@
 ---
 import type { Achievement } from '../lib/schemas';
+import { formatMonth } from '../lib/format';
+import { renderVignette } from '../lib/motif';
 
 interface Props {
   achievements: Achievement[];
@@ -11,36 +13,64 @@ const { achievements } = Astro.props;
 <section id="realisations" class="section" aria-labelledby="realisations-titre">
   <div class="conteneur section__corps">
     <h2 id="realisations-titre" class="section__titre">
-      Réalisations
+      Mes réalisations
     </h2>
-    <ul class="realisations">
+    <ol class="realisations">
       {achievements.map((item) => (
         <li class="realisation" data-testid="achievement">
-          <h3 class="realisation__titre">{item.title}</h3>
-          <dl class="realisation__detail">
-            <div>
-              <dt>Besoin</dt>
-              <dd data-testid="achievement-need">{item.need}</dd>
-            </div>
-            <div>
-              <dt>Ce que j’ai fait</dt>
-              <dd data-testid="achievement-action">{item.action}</dd>
-            </div>
-            <div>
-              <dt>Résultat</dt>
-              <dd data-testid="achievement-result">{item.result}</dd>
-            </div>
-          </dl>
-          {item.proof && (
-            <p class="realisation__preuve">
-              <a href={item.proof.url} rel="noopener">
-                {item.proof.label}
-              </a>
+          <div class="realisation__repere">
+            <div
+              class="vignette"
+              data-motif
+              aria-hidden="true"
+              set:html={renderVignette(item.title)}
+            />
+            <p class="realisation__client" data-testid="achievement-client">
+              {item.client}
             </p>
-          )}
+            <p class="realisation__lieu" data-testid="achievement-location">
+              {item.location}
+            </p>
+            <p class="realisation__periode">
+              <time datetime={item.start}>{formatMonth(item.start)}</time>
+              {item.end && (
+                <>
+                  <span> – </span>
+                  <time datetime={item.end}>{formatMonth(item.end)}</time>
+                </>
+              )}
+            </p>
+          </div>
+          <div class="realisation__corps">
+            <h3 class="realisation__titre">{item.title}</h3>
+            <dl class="realisation__detail">
+              <div>
+                <dt>Besoin</dt>
+                <dd data-testid="achievement-need">{item.need}</dd>
+              </div>
+              <div>
+                <dt>Solution</dt>
+                <dd data-testid="achievement-action">{item.action}</dd>
+              </div>
+              {item.result && (
+                <div>
+                  <dt>Résultat</dt>
+                  <dd data-testid="achievement-result">{item.result}</dd>
+                </div>
+              )}
+            </dl>
+            <p class="realisation__technologies">{item.technologies.join(', ')}</p>
+            {item.proof && (
+              <p>
+                <a href={item.proof.url} rel="noopener">
+                  {item.proof.label}
+                </a>
+              </p>
+            )}
+          </div>
         </li>
       ))}
-    </ul>
+    </ol>
   </div>
 </section>
 
@@ -52,12 +82,51 @@ const { achievements } = Astro.props;
   .realisation {
     display: grid;
     gap: var(--espace-3);
-    padding-top: var(--espace-3);
+    padding-top: var(--espace-4);
     border-top: 1px solid var(--bordure-forte);
   }
-  .realisation__titre {
-    font-size: var(--texte-m);
+  .realisation__repere {
+    display: grid;
+    align-content: start;
+    gap: var(--espace-1);
+  }
+  .vignette {
+    overflow: hidden;
+    width: 100%;
+    max-width: 12rem;
+    margin-bottom: var(--espace-2);
+    border-radius: var(--rayon);
+    background: var(--motif-2);
+    aspect-ratio: 2 / 1;
+  }
+  .vignette :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .vignette :global(.m2) {
+    fill: var(--motif-2);
+  }
+  .vignette :global(.m1) {
+    fill: var(--motif-1);
+  }
+  .realisation__client {
     font-weight: 500;
+  }
+  .realisation__lieu,
+  .realisation__periode {
+    color: var(--texte-doux);
+    font-size: var(--texte-s);
+  }
+  .realisation__corps {
+    display: grid;
+    align-content: start;
+    gap: var(--espace-3);
+  }
+  .realisation__titre {
+    font-size: var(--texte-l);
+    font-weight: 500;
+    line-height: 1.25;
   }
   .realisation__detail {
     display: grid;
@@ -68,18 +137,24 @@ const { achievements } = Astro.props;
     font-size: var(--texte-s);
   }
   .realisation__detail dd {
-    max-width: 52ch;
+    max-width: 56ch;
   }
-  .realisation__preuve a {
+  .realisation__technologies {
+    color: var(--texte-doux);
+    font-size: var(--texte-s);
+  }
+  .realisation a {
     color: var(--accent);
+  }
+  @media (forced-colors: active) {
+    .vignette {
+      display: none;
+    }
   }
   @media (min-width: 48rem) {
     .realisation {
-      grid-template-columns: 14rem 1fr;
+      grid-template-columns: 12rem 1fr;
       column-gap: var(--espace-6);
-    }
-    .realisation__preuve {
-      grid-column: 2;
     }
   }
 </style>

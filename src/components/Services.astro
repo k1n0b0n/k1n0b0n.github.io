@@ -11,14 +11,18 @@ const { services } = Astro.props;
 <section id="services" class="section" aria-labelledby="services-titre">
   <div class="conteneur section__corps">
     <h2 id="services-titre" class="section__titre">
-      Ce que je peux vous confier
+      Ce que je fais
     </h2>
     <ul class="services">
       {services.map((service) => (
         <li class="service" data-testid="service">
           <h3 class="service__titre">{service.title}</h3>
           <p class="service__besoin">{service.need}</p>
-          <p class="service__livrables">{service.deliverables.join(' · ')}</p>
+          <ul class="service__livrables">
+            {service.deliverables.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
         </li>
       ))}
     </ul>
@@ -43,15 +47,20 @@ const { services } = Astro.props;
   }
   .service__besoin {
     max-width: 42ch;
+    text-wrap: pretty;
   }
   .service__livrables {
+    display: grid;
+    gap: var(--espace-1);
+    margin-top: var(--espace-2);
     color: var(--texte-doux);
     font-size: var(--texte-s);
   }
   @media (min-width: 48rem) {
     .services {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       column-gap: var(--espace-6);
+      row-gap: var(--espace-6);
     }
   }
 </style>

@@ -1,126 +1,112 @@
 ---
 import type { OpenSourceContribution } from '../lib/schemas';
-import Cartouche from './Cartouche.astro';
 
 interface Props {
   projects: OpenSourceContribution[];
 }
 
 const { projects } = Astro.props;
-const [featured, ...others] = projects;
+const kinds = { personal: 'Projet personnel', contribution: 'Contribution open source' } as const;
 ---
 
 <section id="projets" class="section" aria-labelledby="projets-titre">
   <div class="conteneur section__corps">
     <h2 id="projets-titre" class="section__titre">
-      Projets personnels
+      Projets et open source
     </h2>
-    <div>
-      {featured && (
-        <article class="vedette" data-testid="project-card">
-          <div class="vedette__texte">
-            <h3 class="projet__nom">
-              <a href={featured.url} rel="noopener">
-                {featured.project}
-              </a>
-            </h3>
-            <p class="vedette__description">{featured.description}</p>
-            <p class="projet__nature">{featured.contribution}</p>
-            {featured.demoUrl && (
-              <p>
-                <a href={featured.demoUrl} rel="noopener">
-                  Essayer la démo de {featured.project}
-                </a>
-              </p>
+    <ul class="projets">
+      {projects.map((project) => (
+        <li class="projet" data-testid="project">
+          {project.image && (
+            <img
+              class="projet__image"
+              src={project.image.src}
+              alt={project.image.alt}
+              width={project.image.width}
+              height={project.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <div class="projet__texte">
+            <p class="projet__nature">{kinds[project.kind]}</p>
+            <h3 class="projet__nom">{project.project}</h3>
+            <p>{project.description}</p>
+            <p class="projet__valeur" data-testid="project-value">
+              {project.contribution}
+            </p>
+            {project.technologies && (
+              <p class="projet__technologies">{project.technologies.join(', ')}</p>
             )}
-          </div>
-          <Cartouche
-            label={`${featured.project} : fiche`}
-            items={[
-              { label: 'Nature', value: 'Projet personnel' },
-              ...(featured.technologies
-                ? [{ label: 'Technologies', value: featured.technologies.join(', ') }]
-                : []),
-            ]}
-          />
-        </article>
-      )}
-      <ul class="projets">
-        {others.map((project) => (
-          <li class="projet" data-testid="project-card">
-            <h3 class="projet__nom">
-              <a href={project.url} rel="noopener">
-                {project.project}
-              </a>
-            </h3>
-            <div>
-              <p>{project.description}</p>
-              <p class="projet__nature">{project.contribution}</p>
+            <p class="projet__liens">
               {project.demoUrl && (
-                <p>
-                  <a href={project.demoUrl} rel="noopener">
-                    Essayer la démo de {project.project}
-                  </a>
-                </p>
+                <a href={project.demoUrl} rel="noopener">
+                  Voir la démo de {project.project}
+                </a>
               )}
-              {project.technologies && (
-                <p class="projet__technologies">{project.technologies.join(', ')}</p>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+              <a href={project.url} rel="noopener">
+                Voir le code de {project.project}
+              </a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  .vedette {
+  .projets {
+    display: grid;
+    gap: var(--espace-6);
+  }
+  .projet {
     display: grid;
     gap: var(--espace-4);
-    padding-bottom: var(--espace-5);
-    border-top: 1px solid var(--bordure-forte);
     padding-top: var(--espace-4);
+    border-top: 1px solid var(--bordure-forte);
   }
-  .vedette__texte {
+  .projet__image {
+    width: 100%;
+    max-width: 28rem;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+  }
+  .projet__texte {
     display: grid;
     align-content: start;
-    gap: var(--espace-3);
-  }
-  .vedette .projet__nom {
-    font-size: var(--titre-2);
-  }
-  .vedette__description {
-    max-width: 40ch;
-    font-size: var(--texte-l);
-    line-height: 1.35;
+    gap: var(--espace-2);
   }
   .projet__nature,
   .projet__technologies {
     color: var(--texte-doux);
     font-size: var(--texte-s);
   }
-  .projet {
-    display: grid;
-    gap: var(--espace-1);
-    padding-block: var(--espace-4);
-    border-top: 1px solid var(--bordure);
-  }
   .projet__nom {
-    font-size: var(--texte-m);
+    font-size: var(--texte-l);
     font-weight: 500;
+    line-height: 1.25;
   }
-  .projet__nom a {
+  .projet__valeur {
+    max-width: 52ch;
+    font-size: var(--texte-m);
+  }
+  .projet__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-1) var(--espace-5);
+    margin-top: var(--espace-2);
+  }
+  .projet__liens a {
     color: var(--accent);
   }
   @media (min-width: 48rem) {
-    .vedette {
-      grid-template-columns: 1.3fr 1fr;
-      gap: var(--espace-6);
-    }
     .projet {
-      grid-template-columns: 12rem 1fr;
-      gap: var(--espace-5);
+      grid-template-columns: 1fr 1.2fr;
+      column-gap: var(--espace-6);
+    }
+    .projet:not(:has(.projet__image)) {
+      grid-template-columns: 1fr;
     }
   }
 </style>

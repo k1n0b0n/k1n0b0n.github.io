@@ -1,0 +1,45 @@
+---
+import type { Link } from '../lib/schemas';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props {
+  email: string | null;
+  links: Link[];
+}
+
+const { email, links } = Astro.props;
+---
+
+<section
+  id="coordonnees"
+  class="section"
+  data-testid="contacts"
+  aria-labelledby="coordonnees-titre"
+>
+  <div class="conteneur section__corps">
+    <h2 id="coordonnees-titre" class="section__titre">
+      Contacts
+    </h2>
+    <div class="coordonnees">
+      {email !== null && (
+        <p>
+          Par e-mail : <span class="coordonnees__email">{email}</span>
+        </p>
+      )}
+      <SocialLinks links={links} labels />
+    </div>
+  </div>
+</section>
+
+<style>
+  .coordonnees {
+    display: grid;
+    justify-items: start;
+    gap: var(--espace-3);
+  }
+  .coordonnees__email {
+    font-weight: 500;
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+</style>

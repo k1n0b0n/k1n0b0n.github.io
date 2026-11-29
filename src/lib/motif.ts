@@ -103,3 +103,18 @@ export function renderMotif(options: MotifOptions = MOTIF_OPTIONS): string {
     `${pieces}</svg>`
   );
 }
+
+/** Graine stable tirée d'un texte (FNV-1a) : une même réalisation garde la même vignette. */
+export function seedFrom(text: string): number {
+  let hash = 2166136261;
+  for (const char of text) {
+    hash ^= char.codePointAt(0) ?? 0;
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+/** Petit pavage décoratif propre à un titre, pour illustrer une réalisation sans image à publier. */
+export function renderVignette(title: string): string {
+  return renderMotif({ cols: 8, rows: 4, seed: seedFrom(title) });
+}

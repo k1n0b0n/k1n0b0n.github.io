@@ -1,56 +1,56 @@
 maxicoffee:
   role: Développeur backend senior
-  organization: MaxiCoffee, Bordeaux
+  organization: MaxiCoffee, Mios
   start: 2025-11
   end: 2026-10
-  summary: Flux entre les applications du système d’information (e-commerce, ERP, CRM, OMS, WMS) en Laravel, architecture hexagonale et CQRS, avec un message broker. Développement assisté par IA cadré par des contrôles automatiques.
+  summary: 'J’ai développé les flux qui font dialoguer les applications du système d’information (e-commerce, ERP, CRM, OMS, WMS), en Laravel, architecture hexagonale et CQRS, avec du développement assisté par IA cadré par des contrôles automatiques.'
   technologies: [Laravel, Kafka, GitLab CI]
 mink:
   role: Ingénieur logiciel
-  organization: Mink, Bordeaux
+  organization: Agence Mink, Bordeaux
   start: 2024-12
   end: 2025-03
-  summary: Application de gestion d’une flotte d’objets connectés en temps réel, avec suivi en direct par WebSockets et échanges client-serveur allégés grâce à CQRS.
+  summary: 'J’ai développé une application de suivi en temps réel d’une flotte d’objets connectés : WebSockets pour le direct, CQRS pour des échanges client-serveur allégés.'
   technologies: [Laravel, Inertia.js, Vue.js]
 neomind:
   role: Développeur fullstack, tierce maintenance applicative
-  organization: neomind services, Bordeaux
+  organization: neomind, Bordeaux
   start: 2024-09
   end: 2025-03
-  summary: Correctifs et évolutions sur un parc de projets historiques, de l’analyse à la mise en production, sans régression sur les applications en service.
+  summary: 'J’ai traité des correctifs et des évolutions sur un parc de projets historiques, de l’analyse à la mise en production, sans régression sur les applications en service.'
   technologies: [Laravel, Vue.js, PostgreSQL]
 sipa:
   role: Ingénieur logiciel et DevOps
   organization: Sipa Automobiles, Bordeaux
   start: 2023-11
   end: 2024-05
-  summary: 'Modules pour l’intranet de direction d’un groupe : rapports financiers, gestion RH et gestion du parc informatique.'
+  summary: 'J’ai développé des modules pour l’intranet de direction d’un groupe : rapports financiers, gestion RH et gestion du parc informatique.'
   technologies: [Vue.js, CodeIgniter, RabbitMQ]
 ofctp:
   role: Ingénieur logiciel
   organization: OFCTP, Bordeaux
   start: 2022-11
   end: 2023-03
-  summary: Reprise d’un prototype fragile et réécriture de son noyau, un visualiseur PDF avec tracés et mesures utilisable sur tablette tactile.
+  summary: 'J’ai repris un prototype fragile et refait son noyau : un visualiseur PDF avec tracés et mesures, utilisable sur tablette tactile.'
   technologies: [Symfony, API Platform, Vue.js]
 sterne:
   role: Développeur frontend et UX designer
   organization: Groupe STERNE, Bordeaux
   start: 2021-03
   end: 2022-05
-  summary: Missions frontend en TypeScript et mise en place d’une pratique d’UX design avec des ateliers utilisateurs, adoptée ensuite par le client.
+  summary: 'J’ai fait du frontend en TypeScript et lancé une pratique d’UX design, avec des ateliers utilisateurs, que le client a ensuite adoptée.'
   technologies: [Vue.js, Angular, Mapbox]
 inrae:
   role: Ingénieur logiciel senior
-  organization: INRAE, Bordeaux
+  organization: INRAE, Villenave-d’Ornon
   start: 2019-03
   end: 2022-12
-  summary: Refonte de l’API des applications mobiles en REST avec OAuth2, sans modifier le modèle de données ni casser les applications en service.
+  summary: 'J’ai refondu l’API des applications mobiles en REST avec OAuth2, sans modifier le modèle de données ni casser les applications en service.'
   technologies: [CakePHP, REST, OAuth2]
 bobelweb:
   role: Ingénieur logiciel senior
   organization: Bob el Web, Bordeaux
   start: 2013-06
   end: 2020-02
-  summary: Création d’un produit SaaS conçu avec ses futurs utilisateurs, de l’API au frontend, puis encadrement de développeurs juniors et d’alternants.
+  summary: 'J’ai créé un produit SaaS avec ses futurs utilisateurs, de l’API au frontend, puis encadré des développeurs juniors et des alternants.'
   technologies: [AngularJS, Laravel, Algolia]

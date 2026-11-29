@@ -13,9 +13,9 @@ kinobo:
     - Développement assisté par IA
   title: Ingénieur logiciel fullstack
   location: Bordeaux, France
-  remoteNote: Full remote possible
   since: 2010
-  tagline: 'Votre besoin d’abord, le code ensuite : je conçois des logiciels sur-mesure, à Bordeaux ou à distance.'
+  tagline: 'Concepteur d’applications web durables et basées sur le métier, depuis 2010.'
+  story: 'Ingénieur diplômé d’une grande école, j’ai mis mes compétences au service de nombreux projets : en agence de communication d’abord, chez un éditeur de logiciel ensuite, puis comme indépendant.'
   summary:
     - Plus de quinze ans de développement fullstack et une formation d’ingénieur. À l’aise sur le frontend Vue.js et TypeScript comme sur le backend PHP, avec Laravel et Symfony.
     - Je préfère reprendre et faire évoluer l’existant plutôt que tout réécrire, partir des besoins des utilisateurs et construire pour durer, avec des revues de code, de l’analyse statique et des tests.

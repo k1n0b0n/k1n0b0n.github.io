@@ -1,16 +1,17 @@
+/** Mois abrégés à la française (« sept. 2024 »), avec une espace insécable avant l'année. */
 const MONTHS = [
-  'janvier',
-  'février',
+  'janv.',
+  'févr.',
   'mars',
-  'avril',
+  'avr.',
   'mai',
   'juin',
-  'juillet',
+  'juil.',
   'août',
-  'septembre',
-  'octobre',
-  'novembre',
-  'décembre',
+  'sept.',
+  'oct.',
+  'nov.',
+  'déc.',
 ] as const;
 
 export function formatMonth(value: string): string {
@@ -19,7 +20,7 @@ export function formatMonth(value: string): string {
   if (year === undefined || name === undefined) {
     throw new Error(`Mois invalide : « ${value} ».`);
   }
-  return `${name} ${year}`;
+  return `${name}\u00a0${year}`;
 }
 
 export function formatPeriod(start: string, end?: string): string {

@@ -5,3 +5,4 @@ declaration:
   method: Auto-évaluation en cours, avec des contrôles automatiques et une revue manuelle.
   limits:
     - Revue manuelle à effectuer.
+  ecoIndex: A

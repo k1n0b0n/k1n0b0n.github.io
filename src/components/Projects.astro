@@ -26,6 +26,13 @@ const [featured, ...others] = projects;
             </h3>
             <p class="vedette__description">{featured.description}</p>
             <p class="projet__nature">{featured.contribution}</p>
+            {featured.demoUrl && (
+              <p>
+                <a href={featured.demoUrl} rel="noopener">
+                  Essayer la démo de {featured.project}
+                </a>
+              </p>
+            )}
           </div>
           <Cartouche
             label={`${featured.project} : fiche`}
@@ -48,6 +55,14 @@ const [featured, ...others] = projects;
             </h3>
             <div>
               <p>{project.description}</p>
+              <p class="projet__nature">{project.contribution}</p>
+              {project.demoUrl && (
+                <p>
+                  <a href={project.demoUrl} rel="noopener">
+                    Essayer la démo de {project.project}
+                  </a>
+                </p>
+              )}
               {project.technologies && (
                 <p class="projet__technologies">{project.technologies.join(', ')}</p>
               )}

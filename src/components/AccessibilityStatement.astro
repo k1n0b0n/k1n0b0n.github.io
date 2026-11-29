@@ -39,7 +39,19 @@ const date = new Date(`${declaration.evaluatedOn}T00:00:00Z`).toLocaleDateString
         {declaration.ecoIndex && (
           <div>
             <dt>EcoIndex</dt>
-            <dd>Classe {declaration.ecoIndex}</dd>
+            <dd>
+              Classe {declaration.ecoIndex}
+              {declaration.ecoIndexUrl && (
+                <>
+                  {' '}
+                  (
+                  <a href={declaration.ecoIndexUrl} rel="noopener">
+                    voir la mesure EcoIndex
+                  </a>
+                  )
+                </>
+              )}
+            </dd>
           </div>
         )}
       </dl>

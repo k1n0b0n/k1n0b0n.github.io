@@ -31,6 +31,12 @@ test.describe('En-tête fixe (US2)', () => {
     await expect(page.getByRole('link', { name: 'Aller au contenu' })).toBeFocused();
   });
 
+  test('propose un lien Contact dans la navigation de l’en-tête', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('header nav a[href="#contact"]')).toBeVisible();
+  });
+
   test('masque la navigation par ancres sous 48 rem et l’affiche au-dessus', async ({ page }) => {
     const nav = page.getByRole('navigation', { name: 'Sections' });
     await page.setViewportSize({ width: 600, height: 800 });

@@ -1,0 +1,24 @@
+applications-metier:
+  title: Applications métier sur-mesure
+  need: 'Un outil qui épouse votre façon de travailler, imaginé avec ceux qui s’en serviront, et non un logiciel sur étagère qu’il faut contourner.'
+  deliverables:
+    - Ateliers avec les futurs utilisateurs
+    - Application web Laravel, Symfony ou Vue.js
+    - Tests automatisés et documentation
+  order: 1
+reprise-existant:
+  title: Reprise et évolution d’un existant
+  need: 'Votre application est en service mais devient fragile ou pénible à faire évoluer : je la remets d’aplomb par étapes, sans repartir de zéro.'
+  deliverables:
+    - Lecture du code et diagnostic
+    - Évolution par petites étapes, sans interruption
+    - Migration d’un module à la fois
+  order: 2
+architecture:
+  title: Architecture et mise en production
+  need: 'Des fondations qui tiennent : API, échanges entre vos applications, code vérifié à chaque changement, déploiement automatisé.'
+  deliverables:
+    - API REST sécurisée par OAuth2
+    - Flux entre applications (API, files de messages, webhooks)
+    - Intégration et déploiement continus
+  order: 3

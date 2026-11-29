@@ -1,10 +1,21 @@
 kinobo:
-  pseudonym: K1n0b0n
+  name: Maxime S.
+  identityLine: 'Maxime S., ingénieur logiciel fullstack à Bordeaux : plus de quinze ans à livrer et à faire évoluer des applications web en Laravel, Symfony et Vue.js.'
+  knowsAbout:
+    - PHP
+    - Laravel
+    - Symfony
+    - API Platform
+    - Vue.js
+    - TypeScript
+    - Clean architecture
+    - REST et OAuth2
+    - Développement assisté par IA
   title: Ingénieur logiciel fullstack
   location: Bordeaux, France
   remoteNote: Full remote possible
   since: 2010
-  tagline: Des logiciels sur-mesure, centrés sur le besoin, construits pour durer
+  tagline: 'Votre besoin d’abord, le code ensuite : je conçois des logiciels sur-mesure, à Bordeaux ou à distance.'
   summary:
     - Plus de quinze ans de développement fullstack et une formation d’ingénieur. À l’aise sur le frontend Vue.js et TypeScript comme sur le backend PHP, avec Laravel et Symfony.
     - Je préfère reprendre et faire évoluer l’existant plutôt que tout réécrire, partir des besoins des utilisateurs et construire pour durer, avec des revues de code, de l’analyse statique et des tests.
@@ -12,3 +23,5 @@ kinobo:
   links:
     - label: GitHub
       url: https://github.com/k1n0b0n
+    - label: Profil LinkedIn
+      url: https://www.linkedin.com/in/maximesn/

@@ -1,0 +1,85 @@
+---
+import type { Achievement } from '../lib/schemas';
+
+interface Props {
+  achievements: Achievement[];
+}
+
+const { achievements } = Astro.props;
+---
+
+<section id="realisations" class="section" aria-labelledby="realisations-titre">
+  <div class="conteneur section__corps">
+    <h2 id="realisations-titre" class="section__titre">
+      Réalisations
+    </h2>
+    <ul class="realisations">
+      {achievements.map((item) => (
+        <li class="realisation" data-testid="achievement">
+          <h3 class="realisation__titre">{item.title}</h3>
+          <dl class="realisation__detail">
+            <div>
+              <dt>Besoin</dt>
+              <dd data-testid="achievement-need">{item.need}</dd>
+            </div>
+            <div>
+              <dt>Ce que j’ai fait</dt>
+              <dd data-testid="achievement-action">{item.action}</dd>
+            </div>
+            <div>
+              <dt>Résultat</dt>
+              <dd data-testid="achievement-result">{item.result}</dd>
+            </div>
+          </dl>
+          {item.proof && (
+            <p class="realisation__preuve">
+              <a href={item.proof.url} rel="noopener">
+                {item.proof.label}
+              </a>
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .realisations {
+    display: grid;
+    gap: var(--espace-6);
+  }
+  .realisation {
+    display: grid;
+    gap: var(--espace-3);
+    padding-top: var(--espace-3);
+    border-top: 1px solid var(--bordure-forte);
+  }
+  .realisation__titre {
+    font-size: var(--texte-m);
+    font-weight: 500;
+  }
+  .realisation__detail {
+    display: grid;
+    gap: var(--espace-3);
+  }
+  .realisation__detail dt {
+    color: var(--texte-doux);
+    font-size: var(--texte-s);
+  }
+  .realisation__detail dd {
+    max-width: 52ch;
+  }
+  .realisation__preuve a {
+    color: var(--accent);
+  }
+  @media (min-width: 48rem) {
+    .realisation {
+      grid-template-columns: 14rem 1fr;
+      column-gap: var(--espace-6);
+    }
+    .realisation__preuve {
+      grid-column: 2;
+    }
+  }
+</style>

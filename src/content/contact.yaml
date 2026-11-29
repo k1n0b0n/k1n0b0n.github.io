@@ -1,0 +1,17 @@
+contact:
+  responseTime: Sous 48 heures ouvrées
+  steps:
+    - title: Échange
+      text: 'On se parle de votre besoin, de vos utilisateurs et de ce qui coince aujourd’hui.'
+    - title: Cadrage
+      text: 'On fixe le périmètre, les contraintes et l’échéance, avant d’écrire une ligne de code.'
+    - title: Proposition
+      text: Vous recevez une proposition claire, que nous ajustons ensemble.
+  subject: Proposition de mission
+  bodyPrompts:
+    - 'Bonjour,'
+    - 'Voici mon projet :'
+    - 'Ce que j’en attends :'
+    - 'Pour quand :'
+    - 'Budget, même approximatif :'
+    - 'Pour me joindre :'

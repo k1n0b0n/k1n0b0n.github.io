@@ -1,5 +1,6 @@
 ---
-import { buildMailto } from '../lib/contact';
+import { getCollection } from 'astro:content';
+import { buildBody, buildMailto } from '../lib/contact';
 
 interface Props {
   email: string | null;
@@ -7,7 +8,11 @@ interface Props {
   compact?: boolean;
 }
 
-const { email, label = 'Me contacter par e-mail', compact = false } = Astro.props;
+const { email, label = 'Proposer une mission', compact = false } = Astro.props;
+const [brief] = await getCollection('contact');
+if (!brief) {
+  throw new Error('Le canevas de contact est introuvable (src/content/contact.yaml).');
+}
 ---
 
 {email === null ? (
@@ -15,7 +20,10 @@ const { email, label = 'Me contacter par e-mail', compact = false } = Astro.prop
     Adresse de contact à renseigner (aperçu de développement)
   </span>
 ) : (
-  <a class:list={['bouton', { 'bouton--compact': compact }]} href={buildMailto(email)}>
+  <a
+    class:list={['bouton', { 'bouton--compact': compact }]}
+    href={buildMailto(email, brief.data.subject, buildBody(brief.data.bodyPrompts))}
+  >
     {label}
   </a>
 )}

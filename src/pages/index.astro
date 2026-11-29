@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Achievements from '../components/Achievements.astro';
 import Expertise from '../components/Expertise.astro';
 import Experiences from '../components/Experiences.astro';
 import Education from '../components/Education.astro';
@@ -14,7 +16,14 @@ import ContactSection from '../components/ContactSection.astro';
 import AccessibilityStatement from '../components/AccessibilityStatement.astro';
 import Links from '../components/Links.astro';
 import { getContactConfig } from '../lib/site';
-import { expertiseListSchema, highlightListSchema, principleListSchema } from '../lib/schemas';
+import { buildDescription, buildJsonLd, buildTitle } from '../lib/seo';
+import {
+  achievementListSchema,
+  expertiseListSchema,
+  highlightListSchema,
+  principleListSchema,
+  serviceListSchema,
+} from '../lib/schemas';
 
 const [entry] = await getCollection('profile');
 if (!entry) {
@@ -23,6 +32,23 @@ if (!entry) {
 const profile = entry.data;
 const { email } = getContactConfig();
 
+const [offerEntry] = await getCollection('offer');
+const [briefEntry] = await getCollection('contact');
+if (!offerEntry || !briefEntry) {
+  throw new Error('Le contenu de l’offre ou du contact est introuvable (src/content).');
+}
+const offer = offerEntry.data;
+const brief = briefEntry.data;
+const linkedin = profile.links.find((link) => new URL(link.url).hostname.endsWith('linkedin.com'));
+if (!linkedin) {
+  throw new Error('Le lien LinkedIn est introuvable (src/content/profile.yaml).');
+}
+const services = serviceListSchema
+  .parse((await getCollection('services')).map((item) => item.data))
+  .sort((a, b) => a.order - b.order);
+const achievements = achievementListSchema
+  .parse((await getCollection('achievements')).map((item) => item.data))
+  .sort((a, b) => a.order - b.order);
 const domains = expertiseListSchema
   .parse((await getCollection('expertise')).map((item) => item.data))
   .sort((a, b) => a.order - b.order);
@@ -46,48 +72,34 @@ const allProjects = (await getCollection('openSource')).map((item) => item.data)
 const projects = allProjects.filter((item) => item.kind === 'personal');
 const contributions = allProjects.filter((item) => item.kind === 'contribution');
 const siteUrl = Astro.site?.href;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      name: profile.pseudonym,
-      jobTitle: profile.title,
-      description: profile.tagline,
-      ...(siteUrl && { url: siteUrl }),
-      sameAs: profile.links.map((link) => link.url),
-    },
-    {
-      '@type': 'WebSite',
-      name: profile.pseudonym,
-      inLanguage: 'fr',
-      ...(siteUrl && { url: siteUrl }),
-    },
-  ],
-};
+const jsonLd = buildJsonLd({ profile, education, siteUrl });
 ---
 
 <BaseLayout
-  title={`${profile.pseudonym} — ${profile.title}`}
-  description={profile.tagline}
+  title={buildTitle(profile)}
+  description={buildDescription(profile)}
+  siteName={profile.name}
+  imageAlt={`${profile.name} : ${profile.title}, ${profile.location}`}
   jsonLd={jsonLd}
 >
-  <SiteHeader slot="header" name={profile.pseudonym} email={email} />
-  <Hero profile={profile} highlights={highlights}>
+  <SiteHeader slot="header" name={profile.name} email={email} />
+  <Hero profile={profile} offer={offer} highlights={highlights}>
     <ContactButton email={email} />
   </Hero>
+  <Services services={services} />
+  <Achievements achievements={achievements} />
   <Expertise domains={domains} />
   <Principles principles={principles} />
   <Experiences experiences={experiences} />
   <Projects projects={projects} />
   <OpenSource contributions={contributions} />
   <Education education={education} />
-  <ContactSection email={email} />
+  <ContactSection email={email} brief={brief} alternative={linkedin} />
   <footer slot="footer" class="pied">
     <AccessibilityStatement declaration={declarationEntry.data} email={email} />
     <div class="conteneur pied__contenu">
       <p>
-        © {new Date().getFullYear()} {profile.pseudonym}
+        © {new Date().getFullYear()} {profile.name}
       </p>
       <Links links={profile.links} />
     </div>

@@ -12,15 +12,32 @@ export const linkSchema = z.object({
   url: httpsUrl,
 });
 
+const noDuplicates = (items: string[]) => new Set(items).size === items.length;
+
 export const profileSchema = z.object({
-  pseudonym: nonEmpty,
+  name: nonEmpty.max(40),
+  identityLine: nonEmpty.max(200),
+  knowsAbout: z.array(nonEmpty).min(3).max(10).refine(noDuplicates, {
+    message: 'Les compétences ne doivent pas contenir de doublon',
+  }),
   title: nonEmpty,
   location: nonEmpty,
   tagline: nonEmpty.max(200),
   remoteNote: nonEmpty.max(60),
   since: year,
   summary: z.array(nonEmpty).min(1).max(3),
-  links: z.array(linkSchema).min(1),
+  links: z
+    .array(linkSchema)
+    .min(1)
+    .refine((links) => links.some((link) => new URL(link.url).hostname === 'github.com'), {
+      message: 'Le lien GitHub est obligatoire',
+    })
+    .refine(
+      (links) => links.some((link) => /(^|\.)linkedin\.com$/.test(new URL(link.url).hostname)),
+      {
+        message: 'Le lien LinkedIn est obligatoire',
+      },
+    ),
 });
 
 export const expertiseDomainSchema = z.object({
@@ -88,6 +105,7 @@ export const openSourceSchema = z.object({
   description: nonEmpty,
   contribution: nonEmpty,
   url: httpsUrl,
+  demoUrl: httpsUrl.optional(),
   kind: z.enum(['personal', 'contribution']),
   technologies: z
     .array(nonEmpty)
@@ -110,11 +128,17 @@ export const principleSchema = z.object({
   order: z.number().int(),
 });
 
-/** Liste d'entrées ordonnées : nombre exact et ordres uniques. */
-function orderedList<T extends { order: number }>(item: z.ZodType<T>, count: number) {
+/** Liste d'entrées ordonnées : nombre dans [min, max] et ordres uniques. */
+function orderedList<T extends { order: number }>(
+  item: z.ZodType<T>,
+  min: number,
+  max: number = min,
+) {
+  const range = min === max ? `Exactement ${min}` : `De ${min} à ${max === Infinity ? '…' : max}`;
   return z
     .array(item)
-    .length(count, `Exactement ${count} entrées attendues`)
+    .min(min, `${range} entrées attendues`)
+    .max(max, `${range} entrées attendues`)
     .refine((items) => new Set(items.map((entry) => entry.order)).size === items.length, {
       message: 'Les ordres doivent être uniques',
     });
@@ -122,6 +146,50 @@ function orderedList<T extends { order: number }>(item: z.ZodType<T>, count: num
 
 export const highlightListSchema = orderedList(highlightSchema, 3);
 export const principleListSchema = orderedList(principleSchema, 4);
+
+export const offerSchema = z.object({
+  headline: nonEmpty.max(120).refine((text) => !/freelance/i.test(text), {
+    message: 'Le mot « freelance » est exclu des textes visibles',
+  }),
+  openness: nonEmpty.max(80),
+  modes: z.array(nonEmpty).min(1).max(3),
+  validUntil: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Date attendue au format AAAA-MM-JJ')
+    .refine(isRealDate, { message: 'Date invalide' })
+    .optional(),
+});
+
+export const serviceSchema = z.object({
+  title: nonEmpty.max(50),
+  need: nonEmpty.max(160),
+  deliverables: z.array(nonEmpty.max(60)).min(1).max(4),
+  order: z.number().int(),
+});
+
+export const achievementSchema = z.object({
+  title: nonEmpty.max(60),
+  need: nonEmpty.max(160),
+  action: nonEmpty.max(200),
+  result: nonEmpty.max(160),
+  proof: linkSchema.optional(),
+  order: z.number().int(),
+});
+
+export const serviceListSchema = orderedList(serviceSchema, 3, 4);
+export const achievementListSchema = orderedList(achievementSchema, 3, Infinity);
+
+export const contactStepSchema = z.object({
+  title: nonEmpty.max(40),
+  text: nonEmpty.max(120),
+});
+
+export const contactBriefSchema = z.object({
+  responseTime: nonEmpty.max(60),
+  steps: z.array(contactStepSchema).length(3, 'Exactement 3 étapes attendues'),
+  subject: nonEmpty.max(80),
+  bodyPrompts: z.array(nonEmpty.max(80)).min(3).max(6),
+});
 
 const conformity = z.enum(['total', 'partial', 'none']);
 
@@ -143,6 +211,7 @@ export const declarationSchema = z.object({
   method: nonEmpty,
   limits: z.array(nonEmpty).optional(),
   ecoIndex: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G']).optional(),
+  ecoIndexUrl: httpsUrl.optional(),
 });
 
 export type Profile = z.infer<typeof profileSchema>;
@@ -151,5 +220,10 @@ export type Experience = z.infer<typeof experienceSchema>;
 export type Education = z.infer<typeof educationSchema>;
 export type Highlight = z.infer<typeof highlightSchema>;
 export type Principle = z.infer<typeof principleSchema>;
+export type Link = z.infer<typeof linkSchema>;
+export type Offer = z.infer<typeof offerSchema>;
+export type Service = z.infer<typeof serviceSchema>;
+export type Achievement = z.infer<typeof achievementSchema>;
+export type ContactBrief = z.infer<typeof contactBriefSchema>;
 export type Declaration = z.infer<typeof declarationSchema>;
 export type OpenSourceContribution = z.infer<typeof openSourceSchema>;

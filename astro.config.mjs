@@ -8,5 +8,5 @@ export default defineConfig({
   site: process.env.SITE_URL ?? fileEnv.SITE_URL,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ lastmod: new Date() })],
 });

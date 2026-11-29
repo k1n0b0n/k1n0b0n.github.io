@@ -6,7 +6,7 @@ test.describe('Identité (US1)', () => {
   }) => {
     await page.goto('/');
     const hero = page.locator('[data-testid="hero"]');
-    await expect(hero.getByRole('heading', { level: 1, name: 'K1n0b0n' })).toBeVisible();
+    await expect(hero.getByRole('heading', { level: 1, name: 'Maxime S.' })).toBeVisible();
 
     const tagline = hero.locator('[data-testid="hero-tagline"]');
     await expect(tagline).toBeInViewport({ ratio: 1 });
@@ -19,8 +19,37 @@ test.describe('Identité (US1)', () => {
     for (const highlight of await highlights.all()) {
       await expect(highlight).toBeInViewport({ ratio: 1 });
     }
-    const contact = hero.getByRole('link', { name: 'Me contacter par e-mail' });
+    const contact = hero.getByRole('link', { name: 'Proposer une mission' });
     await expect(contact).toBeInViewport({ ratio: 1 });
+  });
+
+  test('énonce l’offre, l’ouverture, les modes et l’identité sans défilement', async ({ page }) => {
+    await page.goto('/');
+    const hero = page.locator('[data-testid="hero"]');
+    await expect(hero.locator('[data-testid="hero-tagline"]')).toContainText('sur-mesure');
+    await expect(hero.locator('[data-testid="hero-tagline"]')).toContainText('Bordeaux');
+    await expect(hero.locator('[data-testid="hero-openness"]')).toBeInViewport({ ratio: 1 });
+    await expect(hero.locator('[data-testid="hero-modes"]')).toContainText('À distance');
+    await expect(hero.locator('[data-testid="hero-identity"]')).toContainText('Maxime S.');
+  });
+
+  test('n’emploie ni « freelance » ni « CDI » dans le texte visible', async ({ page }) => {
+    await page.goto('/');
+    const text = await page.locator('body').innerText();
+    expect(text).not.toMatch(/freelance/i);
+    expect(text).not.toMatch(/\bCDI\b/);
+  });
+
+  test('présente de 3 à 4 services avec besoin et livrables', async ({ page }) => {
+    await page.goto('/');
+    const services = page.locator('#services [data-testid="service"]');
+    const count = await services.count();
+    expect(count).toBeGreaterThanOrEqual(3);
+    expect(count).toBeLessThanOrEqual(4);
+    for (const service of await services.all()) {
+      await expect(service.locator('h3')).not.toBeEmpty();
+      await expect(service.locator('p')).toHaveCount(2);
+    }
   });
 
   test('affiche la localisation avec la mention full remote, discrètement', async ({ page }) => {

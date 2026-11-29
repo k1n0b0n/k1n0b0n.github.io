@@ -1,11 +1,14 @@
 ---
+import type { ContactBrief, Link } from '../lib/schemas';
 import ContactButton from './ContactButton.astro';
 
 interface Props {
   email: string | null;
+  brief: ContactBrief;
+  alternative: Link;
 }
 
-const { email } = Astro.props;
+const { email, brief, alternative } = Astro.props;
 ---
 
 <section
@@ -19,15 +22,29 @@ const { email } = Astro.props;
       Parlons de votre projet
     </h2>
     <div class="contact__contenu">
-      <p class="contact__texte">
-        Une mission, une question, une idée ? Un e-mail suffit, je réponds rapidement.
+      <p class="contact__texte" data-testid="response-time">
+        {brief.responseTime}. Le message s’ouvre déjà rédigé : il ne reste qu’à le compléter.
       </p>
-      <ContactButton email={email} label="Écrire un e-mail" />
+      <ol class="etapes" data-testid="contact-steps">
+        {brief.steps.map((step) => (
+          <li class="etape" data-testid="contact-step">
+            <h3 class="etape__titre">{step.title}</h3>
+            <p class="etape__texte">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      <ContactButton email={email} />
       {email !== null && (
         <p class="contact__adresse">
           Ou directement à <span class="contact__email">{email}</span>
         </p>
       )}
+      <p class="contact__adresse">
+        Vous préférez LinkedIn ?{' '}
+        <a href={alternative.url} rel="noopener me">
+          {alternative.label}
+        </a>
+      </p>
     </div>
   </div>
 </section>
@@ -45,6 +62,26 @@ const { email } = Astro.props;
     max-width: var(--lecture);
     font-size: var(--texte-l);
   }
+  .etapes {
+    display: grid;
+    gap: var(--espace-4);
+    width: 100%;
+    list-style: none;
+    padding: 0;
+  }
+  .etape {
+    padding-top: var(--espace-3);
+    border-top: 1px solid var(--bordure-forte);
+  }
+  .etape__titre {
+    font-size: var(--texte-m);
+    font-weight: 500;
+  }
+  .etape__texte {
+    max-width: 42ch;
+    margin-top: var(--espace-1);
+    color: var(--texte-doux);
+  }
   .contact__adresse {
     color: var(--texte-doux);
   }
@@ -53,5 +90,11 @@ const { email } = Astro.props;
     font-weight: 500;
     user-select: all;
     overflow-wrap: anywhere;
+  }
+  @media (min-width: 48rem) {
+    .etapes {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: var(--espace-6);
+    }
   }
 </style>

@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 test.describe('Expertise et parcours (US3)', () => {
@@ -61,6 +62,8 @@ test.describe('Expertise et parcours (US3)', () => {
       .evaluateAll((nodes) => nodes.map((node) => node.id));
     expect(ids).toEqual([
       'accueil',
+      'services',
+      'realisations',
       'expertise',
       'methode',
       'parcours',
@@ -71,7 +74,9 @@ test.describe('Expertise et parcours (US3)', () => {
     ]);
   });
 
-  test('tous les liens externes sont en https et ne révèlent pas l’identité', async ({ page }) => {
+  test('tous les liens externes sont en https et le profil LinkedIn est présent', async ({
+    page,
+  }) => {
     await page.goto('/');
     const hrefs = await page
       .locator('a[href^="http"]')
@@ -79,7 +84,44 @@ test.describe('Expertise et parcours (US3)', () => {
     expect(hrefs.length).toBeGreaterThan(0);
     for (const href of hrefs) {
       expect(href.startsWith('https://')).toBe(true);
-      expect(href.toLowerCase()).not.toContain('linkedin.com');
     }
+    expect(hrefs).toContain('https://www.linkedin.com/in/maximesn/');
+  });
+
+  test('présente au moins trois réalisations en besoin, action et résultat', async ({ page }) => {
+    await page.goto('/');
+    const items = page.locator('#realisations [data-testid="achievement"]');
+    expect(await items.count()).toBeGreaterThanOrEqual(3);
+    for (const item of await items.all()) {
+      for (const part of ['need', 'action', 'result']) {
+        await expect(item.locator(`[data-testid="achievement-${part}"]`)).not.toBeEmpty();
+      }
+    }
+  });
+
+  test('ne nomme aucun client sous confidentialité (liste locale facultative)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const text = (await page.locator('#realisations').innerText()).toLowerCase();
+    const file = '.client-denylist';
+    const names = existsSync(file)
+      ? readFileSync(file, 'utf8')
+          .split('\n')
+          .map((line) => line.trim().toLowerCase())
+          .filter(Boolean)
+      : [];
+    for (const name of names) {
+      expect(text).not.toContain(name);
+    }
+  });
+
+  test('donne à chaque projet et contribution sa propre phrase de valeur', async ({ page }) => {
+    await page.goto('/');
+    const phrases = await page
+      .locator('#projets .projet__nature, #contributions .contribution__detail')
+      .allInnerTexts();
+    expect(phrases.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(phrases).size).toBe(phrases.length);
   });
 });

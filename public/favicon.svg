@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .f{fill:#f5f7fa}.t{fill:#1f5fae}
+    @media (prefers-color-scheme:dark){.f{fill:#0b0d14}.t{fill:#8cc0ff}}
+  </style>
+  <rect class="f" width="32" height="32" rx="6"/>
+  <path class="t" d="M6 6h20L6 26z"/>
+</svg>

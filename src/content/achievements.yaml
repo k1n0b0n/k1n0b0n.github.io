@@ -1,0 +1,21 @@
+api-mobile:
+  title: Une API mobile remplacée sans rien casser
+  need: 'Plusieurs applications mobiles en service dépendaient d’une API vieillissante qu’il fallait remplacer.'
+  action: 'J’ai conçu une API REST sécurisée par OAuth2 et réécrit la couche modèle, en gardant la base de données telle quelle pour ne casser aucune application.'
+  result: Les applications ont continué de fonctionner pendant toute la migration.
+  order: 1
+prototype-fragile:
+  title: Un prototype fragile devenu exploitable
+  need: 'Un prototype avait accumulé une dette technique qui freinait toute évolution.'
+  action: 'J’ai restructuré l’application sans la réécrire entièrement, en changeant le noyau : un visualiseur PDF avec tracés et prise de mesures.'
+  result: Un visualiseur utilisable sur tablette tactile, sur une base remise d’aplomb.
+  order: 2
+transports-en-direct:
+  title: Les transports en commun en direct, sur une carte
+  need: Voir où sont les véhicules d’un réseau de transport public, en direct.
+  action: 'J’ai tout conçu et réalisé de bout en bout : lecture de flux temps réel ouverts, traitement, puis carte interactive (Laravel, Livewire, MapLibre).'
+  result: Un projet open source dont le code est consultable.
+  proof:
+    label: Voir le code sur GitHub
+    url: https://github.com/k1n0b0n/balise
+  order: 3

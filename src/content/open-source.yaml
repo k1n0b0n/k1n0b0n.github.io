@@ -1,42 +1,43 @@
 balise:
   project: balise
   description: Carte en direct des véhicules de transport public, à partir de flux temps réel ouverts (Laravel, Livewire, MapLibre).
-  contribution: Projet personnel open source, conçu et développé de bout en bout.
+  contribution: 'Pour voir en direct où circulent les véhicules d’un réseau de transport.'
   url: https://github.com/k1n0b0n/balise
   kind: personal
   technologies: [Laravel, Livewire, MapLibre]
 maillon:
   project: maillon
   description: 'Itinéraire porte à porte à Bordeaux : marche, vélo, transports en commun, et transports avec son vélo à bord (TypeScript).'
-  contribution: Projet personnel open source, conçu et développé de bout en bout.
+  contribution: 'Pour savoir comment aller d’une porte à l’autre à Bordeaux, vélo à bord compris.'
   url: https://github.com/k1n0b0n/maillon
   kind: personal
   technologies: [TypeScript]
 ajat-mairie:
   project: ajat-mairie
   description: 'Site statique d’une mairie : accessible (RGAA), sobre (RGESN), sans cookie et modifiable par les élus sans toucher au code.'
-  contribution: Projet bénévole open source, conçu et développé de bout en bout.
+  contribution: 'Un site de mairie que les élus mettent à jour eux-mêmes, accessible et sobre, bénévolat compris.'
   url: https://github.com/k1n0b0n/ajat-mairie
   kind: personal
   technologies: [Astro, TypeScript]
 profondeurs:
   project: les-profondeurs
   description: Jeu de donjon en vue subjective, jouable sur mobile (three.js).
-  contribution: Projet personnel open source, conçu et développé de bout en bout.
+  contribution: 'Pour explorer un donjon depuis son téléphone : un jeu jouable dans le navigateur.'
   url: https://github.com/k1n0b0n/les-profondeurs
+  demoUrl: https://k1n0b0n.github.io/les-profondeurs
   kind: personal
   technologies: [three.js, JavaScript]
 macparakeet:
   project: macparakeet
   description: Application macOS de transcription locale, écrite en Swift.
-  contribution: 'Contributions fusionnées sur la diarisation (identification des locuteurs) : embeddings de locuteurs, empreintes vocales, scoring des locuteurs et attribution des mots.'
+  contribution: 'J’ai appris à l’application à reconnaître qui parle dans un enregistrement.'
   url: https://github.com/moona3k/macparakeet
   kind: contribution
   technologies: [Swift]
 fluidaudio:
   project: FluidAudio
   description: SDK Swift de modèles audio CoreML.
-  contribution: Deux correctifs fusionnés sur le diariseur hors ligne.
+  contribution: 'Deux correctifs fusionnés qui évitent de fausses détections dans le traitement audio hors ligne.'
   url: https://github.com/FluidInference/FluidAudio
   kind: contribution
   technologies: [Swift, CoreML]

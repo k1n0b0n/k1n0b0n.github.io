@@ -1,15 +1,17 @@
 ---
-import type { Highlight, Profile } from '../lib/schemas';
+import type { Highlight, Offer, Profile } from '../lib/schemas';
+import { isOpennessVisible } from '../lib/offer';
 import Cartouche from './Cartouche.astro';
 import Highlights from './Highlights.astro';
 import HeroMotif from './HeroMotif.astro';
 
 interface Props {
   profile: Profile;
+  offer: Offer;
   highlights: Highlight[];
 }
 
-const { profile, highlights } = Astro.props;
+const { profile, offer, highlights } = Astro.props;
 const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
 ---
 
@@ -17,11 +19,16 @@ const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
   <div class="conteneur hero__grille">
     <div class="hero__texte">
       <h1 id="hero-titre" class="hero__nom">
-        {profile.pseudonym}
+        {profile.name}
       </h1>
       <p class="hero__accroche" data-testid="hero-tagline">
         {profile.tagline}
       </p>
+      {isOpennessVisible(offer) && (
+        <p class="hero__ouverture" data-testid="hero-openness">
+          {offer.openness}
+        </p>
+      )}
       <div class="hero__action">
         <slot />
       </div>
@@ -32,12 +39,16 @@ const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
     <div class="hero__messages">
       <Highlights highlights={highlights} />
     </div>
+    <p class="hero__identite" data-testid="hero-identity">
+      {profile.identityLine}
+    </p>
     <div class="hero__cartouche">
       <Cartouche
         label="En bref"
         items={[
           { label: 'Discipline', value: profile.title, testid: 'hero-title' },
           { label: 'Lieu', value: place, testid: 'hero-location' },
+          { label: 'Missions', value: offer.modes.join(' ; '), testid: 'hero-modes' },
           { label: 'Depuis', value: String(profile.since) },
         ]}
       />
@@ -56,7 +67,8 @@ const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
       'texte'
       'motif'
       'messages'
-      'cartouche';
+      'cartouche'
+      'identite';
   }
   .hero__texte {
     grid-area: texte;
@@ -72,6 +84,15 @@ const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
   }
   .hero__cartouche {
     grid-area: cartouche;
+  }
+  .hero__identite {
+    grid-area: identite;
+    max-width: 60ch;
+    color: var(--texte-doux);
+    font-size: var(--texte-s);
+  }
+  .hero__ouverture {
+    color: var(--texte-doux);
   }
   .hero__nom {
     font-size: var(--titre-1);
@@ -106,7 +127,8 @@ const place = `${profile.location}, ${profile.remoteNote.toLowerCase()}`;
       grid-template-areas:
         'texte motif'
         'texte cartouche'
-        'messages messages';
+        'messages messages'
+        'identite identite';
       column-gap: var(--espace-7);
       row-gap: var(--espace-3);
     }

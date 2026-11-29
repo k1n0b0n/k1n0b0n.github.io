@@ -149,6 +149,8 @@ test.describe('Accessibilité et préférences (US4)', () => {
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:4323/');
     for (const id of [
+      'services',
+      'realisations',
       'expertise',
       'methode',
       'parcours',

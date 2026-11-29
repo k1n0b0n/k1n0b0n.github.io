@@ -1,4 +1,4 @@
-// Vérifie que ni le nom réel ni un numéro de téléphone n'apparaissent dans les fichiers publiés (dist/).
+// Vérifie que ni le nom de famille complet, ni un terme sensible, ni un numéro de téléphone n'apparaissent dans les fichiers publiés (dist/).
 // Les termes interdits ne sont jamais versionnés : fichier local .identity-denylist (ignoré par git)
 // ou secret IDENTITY_DENYLIST en CI, un terme par ligne.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';

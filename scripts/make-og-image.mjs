@@ -17,7 +17,7 @@ display:flex;flex-direction:column;justify-content:center;padding:0 96px;box-siz
 p{margin:0}.t{color:#8cc0ff;font-size:32px;font-weight:500}
 h1{margin:16px 0;font-size:168px;font-weight:500;letter-spacing:-.03em;line-height:1}
 .a{font-size:36px;line-height:1.35;color:#a3a9b8;max-width:900px}
-</style><p class="t">${profile.title}</p><h1>${profile.pseudonym}</h1><p class="a">${profile.tagline}</p>`;
+</style><p class="t">${profile.title}</p><h1>${profile.name}</h1><p class="a">${profile.tagline}</p>`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

@@ -1,5 +1,7 @@
 # Feature Specification: Refonte visuelle moderne et sobre
 
+> **Note (spec 003)** : le pseudonyme « K1n0b0n » a été remplacé par le nom public « Maxime S. » ; voir `specs/003-prospect-contact/`.
+
 **Feature Branch**: `002-site-redesign`
 
 **Created**: 2026-11-28

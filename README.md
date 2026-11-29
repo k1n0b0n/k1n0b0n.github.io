@@ -1,7 +1,7 @@
-# K1n0b0n
+# Maxime S.
 
 Site professionnel d'ingénieur logiciel : une page d'accueil statique en français, publiée sous le
-pseudonyme « K1n0b0n » sur GitHub Pages : `https://k1n0b0n.github.io`.
+nom public « Maxime S. » sur GitHub Pages : `https://k1n0b0n.github.io`.
 
 Les règles du projet sont dans [`.specify/memory/constitution.md`](.specify/memory/constitution.md).
 La spécification, le plan et les tâches sont dans [`specs/001-homepage-pro/`](specs/001-homepage-pro/).
@@ -63,22 +63,36 @@ séparément pour les thèmes clair et sombre (`prefers-color-scheme`, sans basc
 - Le motif de l'accueil est généré au build par `src/lib/motif.ts` (graine fixe) ; la variante
   aléatoire à chaque chargement est prévue dans une spec séparée.
 
-## Pseudonymat
+## Identité
 
-Le nom réel ne doit apparaître nulle part : ni dans le code, ni dans les fichiers publiés, ni dans
-l'adresse e-mail, ni dans le domaine, ni dans les liens, ni dans l'historique git.
+Le nom public est « Maxime S. » (celui du profil LinkedIn, lui aussi publié). Ne doivent apparaître
+nulle part : le nom de famille complet, un numéro de téléphone, une adresse postale, une photo.
 
 - La liste des termes interdits n'est **jamais versionnée** : fichier local `.identity-denylist`
   (ignoré par git, un terme par ligne) et secret GitHub Actions `IDENTITY_DENYLIST`.
 - `scripts/check-identity.mjs` les cherche dans `dist/` (contenu, noms de fichiers, métadonnées
   d'images) et détecte aussi les numéros de téléphone. En CI, une liste absente ou vide fait échouer.
-- Les commits utilisent l'identité GitHub pseudonyme (`…@users.noreply.github.com`).
+- L'identifiant GitHub `k1n0b0n` et les adresses de dépôts ne changent pas ; les commits utilisent
+  l'adresse `…@users.noreply.github.com`.
 
 ## Contact
 
 Pas de formulaire : un lien `mailto:` et l'adresse en clair. Utiliser un **alias dédié** sur le
 domaine à toi (par exemple `contact@kobbo.fr`), redirigé vers la vraie boîte et remplaçable si
 le spam devient gênant.
+
+Le bouton « Proposer une mission » ouvre un message déjà rédigé (objet et canevas de
+`src/content/contact.yaml`). Offre, services, réalisations et canevas se modifient dans
+`src/content/{offer,services,achievements,contact}.yaml` : aucun fait, chiffre ni client ne doit
+y figurer sans avoir été vérifié (les clients sous confidentialité ne sont jamais nommés).
+
+## Référencement
+
+Titre, description et données structurées (`Person`, `WebSite`, `ProfilePage`) sont construits
+depuis le contenu par `src/lib/seo.ts`. `/llms.txt` (synthèse pour assistants IA, `src/lib/llms.ts`),
+`/robots.txt` (robots d'assistants autorisés), `public/favicon.svg` et le plan du site avec
+`lastmod` sont générés au build. Le mot « freelance » n'est pas utilisé ; sa décision est consignée
+dans `specs/003-prospect-contact/research.md` (D6).
 
 ## Hébergement : GitHub Pages (site utilisateur)
 

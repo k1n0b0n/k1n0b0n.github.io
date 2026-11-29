@@ -28,10 +28,10 @@ fondations posées (Phase 2).
 
 **Purpose**: préparer l'identité et obtenir l'accord sur les textes avant d'écrire du code
 
-- [ ] T001 Retirer le terme du prénom de `.identity-denylist` (fichier local, ignoré par git), en gardant le nom de famille complet et les autres termes sensibles ; vérifier qu'aucun autre terme n'est une sous-chaîne de « Maxime S. » (FR-020)
-- [ ] T002 **Action de l'utilisateur** : mettre à jour le secret de l'intégration continue avec `gh secret set IDENTITY_DENYLIST --repo k1n0b0n/k1n0b0n.github.io < .identity-denylist` ; sans cela, la CI échoue sur « Maxime S. » (à faire avant le déploiement)
-- [ ] T003 Rédiger `specs/003-prospect-contact/content-draft.md` à partir de `~/Documents/career-ops/cv.md`, des dépôts publics et de `research.md` (D6, D7) : offre, ouverture, modes d'intervention, 3 services, au moins 3 réalisations (besoin, action, résultat ou élément vérifiable, preuve éventuelle, sans client sous confidentialité), phrase de valeur de chaque projet, canevas de message, déroulé en 3 temps, phrase d'identité, compétences du JSON-LD ; ne mettre aucun fait absent du CV ni des dépôts
-- [ ] T004 **Point de validation utilisateur** : faire valider ou corriger chaque texte de `content-draft.md`, et compléter les résultats ; aucun contenu n'est publié avant l'accord (clarification du 2026-11-29)
+- [x] T001 Retirer le terme du prénom de `.identity-denylist` (fichier local, ignoré par git), en gardant le nom de famille complet et les autres termes sensibles ; vérifier qu'aucun autre terme n'est une sous-chaîne de « Maxime S. » (FR-020)
+- [x] T002 **Action de l'utilisateur** : mettre à jour le secret de l'intégration continue avec `gh secret set IDENTITY_DENYLIST --repo k1n0b0n/k1n0b0n.github.io < .identity-denylist` ; sans cela, la CI échoue sur « Maxime S. » (à faire avant le déploiement)
+- [x] T003 Rédiger `specs/003-prospect-contact/content-draft.md` à partir de `~/Documents/career-ops/cv.md`, des dépôts publics et de `research.md` (D6, D7) : offre, ouverture, modes d'intervention, 3 services, au moins 3 réalisations (besoin, action, résultat ou élément vérifiable, preuve éventuelle, sans client sous confidentialité), phrase de valeur de chaque projet, canevas de message, déroulé en 3 temps, phrase d'identité, compétences du JSON-LD ; ne mettre aucun fait absent du CV ni des dépôts
+- [x] T004 **Point de validation utilisateur** : faire valider ou corriger chaque texte de `content-draft.md`, et compléter les résultats ; aucun contenu n'est publié avant l'accord (clarification du 2026-11-29)
 
 ---
 
@@ -41,13 +41,13 @@ fondations posées (Phase 2).
 
 **⚠️ CRITICAL**: aucune user story ne commence avant la fin de cette phase
 
-- [ ] T005 [P] Étendre en échec `tests/unit/content-schema.test.ts` pour les champs de `specs/003-prospect-contact/data-model.md` : `Profile.name`, `Profile.identityLine`, `Profile.knowsAbout`, `Profile.links`, `Offer.headline`, `Offer.openness`, `Offer.modes`, `Offer.validUntil`, `Service.title`, `Service.need`, `Service.deliverables`, `Service.order` (3 à 4 entrées), `Achievement.title`, `Achievement.need`, `Achievement.action`, `Achievement.result`, `Achievement.proof`, `Achievement.order` (au moins 3 entrées), `ContactBrief.responseTime`, `ContactBrief.steps`, `ContactBrief.subject`, `ContactBrief.bodyPrompts`, `Project.demoUrl`, `Declaration.ecoIndexUrl` ; l'ouverture est masquée quand `Offer.validUntil` est passée (FR-003)
-- [ ] T006 Étendre `src/lib/schemas.ts` et `src/content.config.ts` : schémas et collections `offer`, `services`, `achievements`, `contact`, champ `Profile.name` (remplace `pseudonym`), `Profile.identityLine`, `Profile.knowsAbout`, `Profile.links`, `Project.demoUrl`, `Declaration.ecoIndexUrl`, en appliquant les contraintes de `specs/003-prospect-contact/data-model.md` (`Offer.headline`, `Offer.openness`, `Offer.modes`, `Offer.validUntil`, `Service.title`, `Service.need`, `Service.deliverables`, `Service.order`, `Achievement.title`, `Achievement.need`, `Achievement.action`, `Achievement.result`, `Achievement.proof`, `Achievement.order`, `ContactBrief.responseTime`, `ContactBrief.steps`, `ContactBrief.subject`, `ContactBrief.bodyPrompts`) ; faire passer T005 ; créer des entrées YAML valides provisoires pour que le build reste vert (remplacées en T012, T013, T019, T024)
-- [ ] T007 (après T004 et T006) Renommer `Profile.pseudonym` en `Profile.name` dans `src/content/profile.yaml` (valeur « Maxime S. », `Profile.identityLine` et `Profile.knowsAbout` validés en T004, LinkedIn dans `Profile.links` avec l'adresse fournie par l'utilisateur et l'intitulé « Profil LinkedIn ») et dans `src/components/Hero.astro`, `src/pages/index.astro`, `src/pages/404.astro`, `scripts/make-og-image.mjs`, `tests/unit/content-schema.test.ts`, `tests/e2e/identity.spec.ts`, `tests/e2e/not-found.spec.ts`, `tests/e2e/seo.spec.ts` ; aucune occurrence de « K1n0b0n » ne reste dans le texte affiché (le dépôt GitHub `k1n0b0n` reste) (FR-019)
-- [ ] T008 [P] Adapter en échec `tests/unit/identity.test.ts` : « Maxime S. » ne déclenche aucun terme ; un terme sensible fictif (nom complet synthétique) déclenche toujours ; les téléphones sont toujours détectés (FR-020, SC-009)
-- [ ] T009 Adapter `scripts/check-identity.mjs` et `README.md` (section Pseudonymat renommée en Identité) aux règles de FR-020 ; faire passer T008
-- [ ] T010 [P] Adapter `tests/e2e/career.spec.ts` : le lien LinkedIn est présent et en `https`, les autres liens externes aussi ; supprimer l'interdiction de `linkedin.com`
-- [ ] T011 Lancer `npm run check` pour confirmer que l'existant passe avec le nom public et les nouveaux schémas
+- [x] T005 [P] Étendre en échec `tests/unit/content-schema.test.ts` pour les champs de `specs/003-prospect-contact/data-model.md` : `Profile.name`, `Profile.identityLine`, `Profile.knowsAbout`, `Profile.links`, `Offer.headline`, `Offer.openness`, `Offer.modes`, `Offer.validUntil`, `Service.title`, `Service.need`, `Service.deliverables`, `Service.order` (3 à 4 entrées), `Achievement.title`, `Achievement.need`, `Achievement.action`, `Achievement.result`, `Achievement.proof`, `Achievement.order` (au moins 3 entrées), `ContactBrief.responseTime`, `ContactBrief.steps`, `ContactBrief.subject`, `ContactBrief.bodyPrompts`, `Project.demoUrl`, `Declaration.ecoIndexUrl` ; l'ouverture est masquée quand `Offer.validUntil` est passée (FR-003)
+- [x] T006 Étendre `src/lib/schemas.ts` et `src/content.config.ts` : schémas et collections `offer`, `services`, `achievements`, `contact`, champ `Profile.name` (remplace `pseudonym`), `Profile.identityLine`, `Profile.knowsAbout`, `Profile.links`, `Project.demoUrl`, `Declaration.ecoIndexUrl`, en appliquant les contraintes de `specs/003-prospect-contact/data-model.md` (`Offer.headline`, `Offer.openness`, `Offer.modes`, `Offer.validUntil`, `Service.title`, `Service.need`, `Service.deliverables`, `Service.order`, `Achievement.title`, `Achievement.need`, `Achievement.action`, `Achievement.result`, `Achievement.proof`, `Achievement.order`, `ContactBrief.responseTime`, `ContactBrief.steps`, `ContactBrief.subject`, `ContactBrief.bodyPrompts`) ; faire passer T005 ; créer des entrées YAML valides provisoires pour que le build reste vert (remplacées en T012, T013, T019, T024)
+- [x] T007 (après T004 et T006) Renommer `Profile.pseudonym` en `Profile.name` dans `src/content/profile.yaml` (valeur « Maxime S. », `Profile.identityLine` et `Profile.knowsAbout` validés en T004, LinkedIn dans `Profile.links` avec l'adresse fournie par l'utilisateur et l'intitulé « Profil LinkedIn ») et dans `src/components/Hero.astro`, `src/pages/index.astro`, `src/pages/404.astro`, `scripts/make-og-image.mjs`, `tests/unit/content-schema.test.ts`, `tests/e2e/identity.spec.ts`, `tests/e2e/not-found.spec.ts`, `tests/e2e/seo.spec.ts` ; aucune occurrence de « K1n0b0n » ne reste dans le texte affiché (le dépôt GitHub `k1n0b0n` reste) (FR-019)
+- [x] T008 [P] Adapter en échec `tests/unit/identity.test.ts` : « Maxime S. » ne déclenche aucun terme ; un terme sensible fictif (nom complet synthétique) déclenche toujours ; les téléphones sont toujours détectés (FR-020, SC-009)
+- [x] T009 Adapter `scripts/check-identity.mjs` et `README.md` (section Pseudonymat renommée en Identité) aux règles de FR-020 ; faire passer T008
+- [x] T010 [P] Adapter `tests/e2e/career.spec.ts` : le lien LinkedIn est présent et en `https`, les autres liens externes aussi ; supprimer l'interdiction de `linkedin.com`
+- [x] T011 Lancer `npm run check` pour confirmer que l'existant passe avec le nom public et les nouveaux schémas
 
 **Checkpoint**: fondations prêtes, les stories peuvent démarrer
 
@@ -61,15 +61,15 @@ fondations posées (Phase 2).
 
 ### Tests for User Story 1
 
-- [ ] T012 [P] [US1] Adapter en échec `tests/e2e/identity.spec.ts` : l'offre (`Profile.tagline`), l'ouverture et les modes d'intervention sont visibles sans défilement à 375 px et 1440 px ; la phrase d'identité est dans l'accueil ; le texte visible de la page ne contient pas « freelance » ni « CDI » ; une section `#services` présente de 3 à 4 `[data-testid="service"]` avec titre, besoin et livrables ; un lien `#contact` est présent dans la navigation de l'en-tête à 1440 px (FR-013)
+- [x] T012 [P] [US1] Adapter en échec `tests/e2e/identity.spec.ts` : l'offre (`Profile.tagline`), l'ouverture et les modes d'intervention sont visibles sans défilement à 375 px et 1440 px ; la phrase d'identité est dans l'accueil ; le texte visible de la page ne contient pas « freelance » ni « CDI » ; une section `#services` présente de 3 à 4 `[data-testid="service"]` avec titre, besoin et livrables ; un lien `#contact` est présent dans la navigation de l'en-tête à 1440 px (FR-013)
 
 ### Implementation for User Story 1
 
-- [ ] T013 [P] [US1] Créer `src/content/offer.yaml` conforme à `Offer.headline`, `Offer.openness`, `Offer.modes`, `Offer.validUntil` de `specs/003-prospect-contact/data-model.md`, avec les textes validés en T004 ; ajuster `Profile.tagline` pour l'offre
-- [ ] T014 [P] [US1] Créer `src/content/services.yaml` (3 à 4 types de projets) conforme à `Service.title`, `Service.need`, `Service.deliverables`, `Service.order` de `specs/003-prospect-contact/data-model.md`, avec les textes validés en T004
-- [ ] T015 [P] [US1] Créer `src/components/Services.astro` (section `id="services"`, `data-testid="service"`, besoin résolu en tête, livrables en texte courant, sans cartes ni pilules)
-- [ ] T016 [US1] Modifier `src/components/Hero.astro` : offre et ouverture (`Offer.openness` masquée si `Offer.validUntil` est passée au build), modes d'intervention dans le cartouche, phrase d'identité (`Profile.identityLine`) en petit sous le titre, sans dépasser le premier écran à 375 px (`tests/e2e/identity.spec.ts`)
-- [ ] T017 [US1] Modifier `src/components/SiteHeader.astro` (navigation Services, Réalisations, Expertise, Parcours, Projets, lien Contact, bouton « Me contacter ») et `src/pages/index.astro` (ordre et `id` de `contracts/ui-contract.md`, collections `offer` et `services`) ; faire passer T012
+- [x] T013 [P] [US1] Créer `src/content/offer.yaml` conforme à `Offer.headline`, `Offer.openness`, `Offer.modes`, `Offer.validUntil` de `specs/003-prospect-contact/data-model.md`, avec les textes validés en T004 ; ajuster `Profile.tagline` pour l'offre
+- [x] T014 [P] [US1] Créer `src/content/services.yaml` (3 à 4 types de projets) conforme à `Service.title`, `Service.need`, `Service.deliverables`, `Service.order` de `specs/003-prospect-contact/data-model.md`, avec les textes validés en T004
+- [x] T015 [P] [US1] Créer `src/components/Services.astro` (section `id="services"`, `data-testid="service"`, besoin résolu en tête, livrables en texte courant, sans cartes ni pilules)
+- [x] T016 [US1] Modifier `src/components/Hero.astro` : offre et ouverture (`Offer.openness` masquée si `Offer.validUntil` est passée au build), modes d'intervention dans le cartouche, phrase d'identité (`Profile.identityLine`) en petit sous le titre, sans dépasser le premier écran à 375 px (`tests/e2e/identity.spec.ts`)
+- [x] T017 [US1] Modifier `src/components/SiteHeader.astro` (navigation Services, Réalisations, Expertise, Parcours, Projets, lien Contact, bouton « Me contacter ») et `src/pages/index.astro` (ordre et `id` de `contracts/ui-contract.md`, collections `offer` et `services`) ; faire passer T012
 
 **Checkpoint**: US1 livrable seule (MVP)
 
@@ -83,14 +83,14 @@ fondations posées (Phase 2).
 
 ### Tests for User Story 2
 
-- [ ] T018 [P] [US2] Étendre en échec `tests/unit/contact.test.ts` : `buildMailto` avec objet et corps encodés (accents, retours à la ligne), corps construit depuis `ContactBrief.bodyPrompts` et `ContactBrief.subject` d'au plus 600 caractères, même adresse pour tous les boutons, adresse non renseignée → message d'indisponibilité et aucun lien cassé
-- [ ] T019 [P] [US2] Adapter `tests/e2e/contact.spec.ts` en échec : bouton principal « Proposer une mission » dans l'accueil et la clôture, « Me contacter » dans l'en-tête, tous vers la même adresse avec objet et corps ; la section `#contact` affiche le délai, trois étapes, l'adresse en clair et le lien « Profil LinkedIn » ; fonctionnement sans JavaScript
+- [x] T018 [P] [US2] Étendre en échec `tests/unit/contact.test.ts` : `buildMailto` avec objet et corps encodés (accents, retours à la ligne), corps construit depuis `ContactBrief.bodyPrompts` et `ContactBrief.subject` d'au plus 600 caractères, même adresse pour tous les boutons, adresse non renseignée → message d'indisponibilité et aucun lien cassé
+- [x] T019 [P] [US2] Adapter `tests/e2e/contact.spec.ts` en échec : bouton principal « Proposer une mission » dans l'accueil et la clôture, « Me contacter » dans l'en-tête, tous vers la même adresse avec objet et corps ; la section `#contact` affiche le délai, trois étapes, l'adresse en clair et le lien « Profil LinkedIn » ; fonctionnement sans JavaScript
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Créer `src/content/contact.yaml` conforme à `ContactBrief.responseTime`, `ContactBrief.steps` (`Step.title`, `Step.text`), `ContactBrief.subject`, `ContactBrief.bodyPrompts` de `specs/003-prospect-contact/data-model.md`, avec les textes validés en T004 (délai « Sous 48 heures ouvrées »)
-- [ ] T021 [US2] Étendre `src/lib/contact.ts` : `buildMailto(email, subject, body)` et construction du corps depuis `ContactBrief.bodyPrompts` ; faire passer T018
-- [ ] T022 [US2] Modifier `src/components/ContactButton.astro`, `src/components/ContactSection.astro` et `src/components/Links.astro` : intitulés d'action de FR-021, délai, déroulé en 3 temps, adresse en clair, LinkedIn dans le contact et le pied de page (lien en `https`, intitulé explicite) ; faire passer T019
+- [x] T020 [P] [US2] Créer `src/content/contact.yaml` conforme à `ContactBrief.responseTime`, `ContactBrief.steps` (`Step.title`, `Step.text`), `ContactBrief.subject`, `ContactBrief.bodyPrompts` de `specs/003-prospect-contact/data-model.md`, avec les textes validés en T004 (délai « Sous 48 heures ouvrées »)
+- [x] T021 [US2] Étendre `src/lib/contact.ts` : `buildMailto(email, subject, body)` et construction du corps depuis `ContactBrief.bodyPrompts` ; faire passer T018
+- [x] T022 [US2] Modifier `src/components/ContactButton.astro`, `src/components/ContactSection.astro` et `src/components/Links.astro` : intitulés d'action de FR-021, délai, déroulé en 3 temps, adresse en clair, LinkedIn dans le contact et le pied de page (lien en `https`, intitulé explicite) ; faire passer T019
 
 **Checkpoint**: US1 et US2 couvrent l'objectif principal
 
@@ -104,14 +104,14 @@ fondations posées (Phase 2).
 
 ### Tests for User Story 3
 
-- [ ] T023 [P] [US3] Adapter `tests/e2e/career.spec.ts` en échec : au moins 3 `[data-testid="achievement"]` dans `#realisations`, chacun avec besoin, action et résultat non vides ; aucune réalisation ne contient un nom de la liste des clients sous confidentialité (liste locale, non versionnée) ; les phrases de valeur des projets et des contributions sont toutes différentes
+- [x] T023 [P] [US3] Adapter `tests/e2e/career.spec.ts` en échec : au moins 3 `[data-testid="achievement"]` dans `#realisations`, chacun avec besoin, action et résultat non vides ; aucune réalisation ne contient un nom de la liste des clients sous confidentialité (liste locale, non versionnée) ; les phrases de valeur des projets et des contributions sont toutes différentes
 
 ### Implementation for User Story 3
 
-- [ ] T024 [P] [US3] Créer `src/content/achievements.yaml` (au moins 3 réalisations) conforme à `Achievement.title`, `Achievement.need`, `Achievement.action`, `Achievement.result`, `Achievement.proof`, `Achievement.order` de `specs/003-prospect-contact/data-model.md`, avec les textes validés en T004
-- [ ] T025 [P] [US3] Créer `src/components/Achievements.astro` (section `id="realisations"`, `data-testid="achievement"`, lien de preuve explicite quand il existe)
-- [ ] T026 [P] [US3] Mettre à jour `src/content/open-source.yaml` : phrase de valeur propre à chaque entrée (`Project.contribution`), `Project.demoUrl` quand il existe, textes validés en T004
-- [ ] T027 [US3] Modifier `src/components/Projects.astro` et `src/components/OpenSource.astro` (lien de démonstration quand `Project.demoUrl` existe, intitulés de liens distincts) et brancher `Achievements` dans `src/pages/index.astro` ; faire passer T023
+- [x] T024 [P] [US3] Créer `src/content/achievements.yaml` (au moins 3 réalisations) conforme à `Achievement.title`, `Achievement.need`, `Achievement.action`, `Achievement.result`, `Achievement.proof`, `Achievement.order` de `specs/003-prospect-contact/data-model.md`, avec les textes validés en T004
+- [x] T025 [P] [US3] Créer `src/components/Achievements.astro` (section `id="realisations"`, `data-testid="achievement"`, lien de preuve explicite quand il existe)
+- [x] T026 [P] [US3] Mettre à jour `src/content/open-source.yaml` : phrase de valeur propre à chaque entrée (`Project.contribution`), `Project.demoUrl` quand il existe, textes validés en T004
+- [x] T027 [US3] Modifier `src/components/Projects.astro` et `src/components/OpenSource.astro` (lien de démonstration quand `Project.demoUrl` existe, intitulés de liens distincts) et brancher `Achievements` dans `src/pages/index.astro` ; faire passer T023
 
 **Checkpoint**: US1 à US3 fonctionnelles
 
@@ -125,18 +125,18 @@ fondations posées (Phase 2).
 
 ### Tests for User Story 4
 
-- [ ] T028 [P] [US4] Écrire en échec `tests/unit/seo.test.ts` et `tests/unit/llms.test.ts` : titre ≤ 70 caractères, description de 120 à 160, JSON-LD (`Person` avec `@id`, `knowsAbout`, `homeLocation`, `alumniOf`, `sameAs` ; `ProfilePage` ; `WebSite`), `llms.txt` construit depuis le contenu, aucune occurrence du nom de famille complet ni de « freelance » (`research.md` D5, D6) ; le titre contient « Bordeaux » et au moins une technologie de `Profile.knowsAbout`
-- [ ] T029 [P] [US4] Adapter `tests/e2e/seo.spec.ts` en échec : `title` et `description` conformes, JSON-LD valide et cohérent avec le texte visible, `<link rel="icon">` servi (aucune requête 404), `theme-color` clair et sombre, `color-scheme`, `og:site_name`, `og:image:alt`, `twitter:image:alt`, page 404 sans `canonical`, `/llms.txt` et `/robots.txt` répondent (robots d'assistants en `Allow`), plan du site avec `lastmod`
+- [x] T028 [P] [US4] Écrire en échec `tests/unit/seo.test.ts` et `tests/unit/llms.test.ts` : titre ≤ 70 caractères, description de 120 à 160, JSON-LD (`Person` avec `@id`, `knowsAbout`, `homeLocation`, `alumniOf`, `sameAs` ; `ProfilePage` ; `WebSite`), `llms.txt` construit depuis le contenu, aucune occurrence du nom de famille complet ni de « freelance » (`research.md` D5, D6) ; le titre contient « Bordeaux » et au moins une technologie de `Profile.knowsAbout`
+- [x] T029 [P] [US4] Adapter `tests/e2e/seo.spec.ts` en échec : `title` et `description` conformes, JSON-LD valide et cohérent avec le texte visible, `<link rel="icon">` servi (aucune requête 404), `theme-color` clair et sombre, `color-scheme`, `og:site_name`, `og:image:alt`, `twitter:image:alt`, page 404 sans `canonical`, `/llms.txt` et `/robots.txt` répondent (robots d'assistants en `Allow`), plan du site avec `lastmod`
 
 ### Implementation for User Story 4
 
-- [ ] T030 [P] [US4] Créer `src/lib/seo.ts` (titre, description, JSON-LD depuis `Profile.name`, `Profile.title`, `Profile.location`, `Profile.knowsAbout`, `Profile.links`, `Offer.headline`) ; faire passer `tests/unit/seo.test.ts`
-- [ ] T031 [P] [US4] Créer `src/lib/llms.ts` et `src/pages/llms.txt.ts` (nom public, phrase d'identité, offre, services, réalisations, liens, contact) ; faire passer `tests/unit/llms.test.ts`
-- [ ] T032 [P] [US4] Mettre à jour `src/pages/robots.txt.ts` : blocs explicites GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended en `Allow`, `User-agent: *` conservé, lien du plan du site
-- [ ] T033 [P] [US4] Créer `public/favicon.svg` (tuile de `src/lib/motif.ts`, graine 20261128, deux tons, lisible en thèmes clair et sombre, sans couleur écrite en dur hors des deux valeurs du SVG documentées)
-- [ ] T034 [US4] Modifier `src/layouts/BaseLayout.astro` : `<link rel="icon">`, `theme-color` clair et sombre, `color-scheme`, `og:site_name`, `og:image:alt`, `twitter:image:alt`, pas de `canonical` quand `noindex` ; brancher `seo.ts` dans `src/pages/index.astro`
-- [ ] T035 [P] [US4] Configurer `lastmod` du plan du site dans `astro.config.mjs` (date de build) ; régénérer `public/og-image.png` avec `scripts/make-og-image.mjs` (nom public et offre)
-- [ ] T036 [US4] Lancer `tests/e2e/seo.spec.ts`, `npm run check` et `npm run lhci` ; corriger les écarts ; vérifier que `check-budget` compte 5 requêtes au plus
+- [x] T030 [P] [US4] Créer `src/lib/seo.ts` (titre, description, JSON-LD depuis `Profile.name`, `Profile.title`, `Profile.location`, `Profile.knowsAbout`, `Profile.links`, `Offer.headline`) ; faire passer `tests/unit/seo.test.ts`
+- [x] T031 [P] [US4] Créer `src/lib/llms.ts` et `src/pages/llms.txt.ts` (nom public, phrase d'identité, offre, services, réalisations, liens, contact) ; faire passer `tests/unit/llms.test.ts`
+- [x] T032 [P] [US4] Mettre à jour `src/pages/robots.txt.ts` : blocs explicites GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended en `Allow`, `User-agent: *` conservé, lien du plan du site
+- [x] T033 [P] [US4] Créer `public/favicon.svg` (tuile de `src/lib/motif.ts`, graine 20261128, deux tons, lisible en thèmes clair et sombre, sans couleur écrite en dur hors des deux valeurs du SVG documentées)
+- [x] T034 [US4] Modifier `src/layouts/BaseLayout.astro` : `<link rel="icon">`, `theme-color` clair et sombre, `color-scheme`, `og:site_name`, `og:image:alt`, `twitter:image:alt`, pas de `canonical` quand `noindex` ; brancher `seo.ts` dans `src/pages/index.astro`
+- [x] T035 [P] [US4] Configurer `lastmod` du plan du site dans `astro.config.mjs` (date de build) ; régénérer `public/og-image.png` avec `scripts/make-og-image.mjs` (nom public et offre)
+- [x] T036 [US4] Lancer `tests/e2e/seo.spec.ts`, `npm run check` et `npm run lhci` ; corriger les écarts ; vérifier que `check-budget` compte 5 requêtes au plus
 
 **Checkpoint**: US1 à US4 fonctionnelles
 
@@ -150,11 +150,11 @@ fondations posées (Phase 2).
 
 ### Tests for User Story 5
 
-- [ ] T037 [P] [US5] Adapter `tests/e2e/declaration.spec.ts` en échec : aucune formule provisoire (« en cours », « à effectuer »), lien `https` vers la mesure EcoIndex quand `Declaration.ecoIndexUrl` existe
+- [x] T037 [P] [US5] Adapter `tests/e2e/declaration.spec.ts` en échec : aucune formule provisoire (« en cours », « à effectuer »), lien `https` vers la mesure EcoIndex quand `Declaration.ecoIndexUrl` existe
 
 ### Implementation for User Story 5
 
-- [ ] T038 [P] [US5] Afficher le lien de `Declaration.ecoIndexUrl` dans `src/components/AccessibilityStatement.astro`, intitulé explicite
+- [x] T038 [P] [US5] Afficher le lien de `Declaration.ecoIndexUrl` dans `src/components/AccessibilityStatement.astro`, intitulé explicite
 - [ ] T039 [US5] **Dépend de la revue manuelle de l'utilisateur (spec 002, T044)** : remplacer les valeurs provisoires de `src/content/declaration.yaml` (états réels, date, méthode, limites, `Declaration.ecoIndexUrl` = l'adresse de la mesure fournie par l'utilisateur) conformes à `Declaration.rgaaStatus`, `Declaration.rgesnStatus`, `Declaration.evaluatedOn`, `Declaration.method`, `Declaration.limits`, `Declaration.ecoIndex`, `Declaration.ecoIndexUrl` ; faire passer T037
 
 **Checkpoint**: les 5 stories sont fonctionnelles
@@ -163,9 +163,9 @@ fondations posées (Phase 2).
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T040 [P] Mettre à jour `README.md` : identité publique, contact guidé, SEO et fichiers générés (`llms.txt`, robots), variables et secret d'identité (principe VIII, FR-018) ; ajouter une note dans `specs/001-homepage-pro/` et `specs/002-site-redesign/` indiquant que le pseudonyme a été remplacé par la spec 003
-- [ ] T041 [P] Étendre `tests/e2e/accessibility.spec.ts` aux nouvelles sections (axe en deux thèmes, tabulation, intitulés de liens uniques par destination, 320 px et textes longs)
-- [ ] T042 Lancer `npm run check` puis `npm run lhci` : Lighthouse ≥ 95, ≤ 150 Ko, ≤ 10 requêtes, 0 tiers (SC-007)
+- [x] T040 [P] Mettre à jour `README.md` : identité publique, contact guidé, SEO et fichiers générés (`llms.txt`, robots), variables et secret d'identité (principe VIII, FR-018) ; ajouter une note dans `specs/001-homepage-pro/` et `specs/002-site-redesign/` indiquant que le pseudonyme a été remplacé par la spec 003
+- [x] T041 [P] Étendre `tests/e2e/accessibility.spec.ts` aux nouvelles sections (axe en deux thèmes, tabulation, intitulés de liens uniques par destination, 320 px et textes longs)
+- [x] T042 Lancer `npm run check` puis `npm run lhci` : Lighthouse ≥ 95, ≤ 150 Ko, ≤ 10 requêtes, 0 tiers (SC-007)
 - [ ] T043 Relire la page avec `/unslop` : aucun signe de « slop » dans les nouvelles sections ; consigner les écarts assumés dans `specs/003-prospect-contact/quickstart.md`
 - [ ] T044 Exécuter les scénarios de `specs/003-prospect-contact/quickstart.md` et cocher chaque résultat
 - [ ] T045 Après déploiement : vérifier l'aperçu de partage (LinkedIn, messagerie), `/llms.txt`, `/robots.txt`, l'absence de requête 404, l'EcoIndex ; consigner la décision sur le mot « freelance » dans `specs/003-prospect-contact/research.md` (D6)

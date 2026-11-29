@@ -1,5 +1,7 @@
 # Feature Specification: Page d'accueil professionnelle
 
+> **Note (spec 003)** : le pseudonyme « K1n0b0n » a été remplacé par le nom public « Maxime S. » ; voir `specs/003-prospect-contact/`.
+
 **Feature Branch**: `001-homepage-pro`
 
 **Created**: 2026-11-28

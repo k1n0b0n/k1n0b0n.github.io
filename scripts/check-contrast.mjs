@@ -44,6 +44,13 @@ const pairs = [
   ['focus', 'surface', 3],
   ['bordure-forte', 'fond', 3],
   ['bordure-forte', 'surface', 3],
+  // Bandeaux teintés (points forts) et fonds d'accent (appel à l'action).
+  ['texte', 'teinte', 4.5],
+  ['texte-doux', 'teinte', 4.5],
+  ['accent', 'teinte', 4.5],
+  ['focus', 'teinte', 3],
+  ['bordure-forte', 'teinte', 3],
+  ['focus-sur-accent', 'accent', 3],
 ];
 
 let failures = 0;

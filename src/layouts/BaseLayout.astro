@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/geist/wght.css';
-import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import '@fontsource-variable/instrument-sans/wght.css';
+import policeLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -24,12 +24,12 @@ const image = Astro.site ? new URL('/og-image.png', Astro.site).href : undefined
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1512" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={policeLatin} as="font" type="font/woff2" crossorigin />
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={title} />

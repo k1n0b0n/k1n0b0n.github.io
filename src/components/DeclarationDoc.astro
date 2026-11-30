@@ -57,6 +57,19 @@ const label = kind === 'rgaa' ? 'RGAA' : 'RGESN';
         <li>Page d’accueil de 150 Ko au plus, en 10 requêtes au plus.</li>
         <li>Aucune ressource tierce, aucun cookie, aucun suivi.</li>
         <li>Aucun JavaScript pour afficher le contenu.</li>
+        <li>
+          Un seul petit script (1 Ko au plus), réservé au pavage décoratif de l’accueil : il
+          n’affiche aucun contenu et la navigation n’en dépend pas.
+        </li>
+        <li>
+          Du mouvement seulement à l’arrivée (moins de 5 secondes), puis quand le visiteur agit ;
+          aucune animation avec « réduire les animations ».
+        </li>
+        <li>
+          Mesuré : 97 Ko et 8 requêtes au plus, forme la plus lourde du pavage comprise ; aucune
+          tâche longue après l’arrivée du pavage, clic traité en moins de 100 ms (processeur ralenti
+          quatre fois).
+        </li>
         <li>Une seule police de caractères, images au format WebP chargées à la demande.</li>
       </ul>
     </>
@@ -120,7 +133,7 @@ const label = kind === 'rgaa' ? 'RGAA' : 'RGESN';
   .doc h2 {
     margin-top: var(--espace-4);
     font-size: var(--texte-l);
-    font-weight: 500;
+    font-weight: 600;
   }
   .doc__etats {
     display: grid;

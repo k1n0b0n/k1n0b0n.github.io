@@ -10,7 +10,7 @@ interface Props {
 const { achievements } = Astro.props;
 ---
 
-<section id="realisations" class="section" aria-labelledby="realisations-titre">
+<section id="realisations" class="section section--alt" aria-labelledby="realisations-titre">
   <div class="conteneur section__corps">
     <h2 id="realisations-titre" class="section__titre">
       Mes réalisations
@@ -20,7 +20,7 @@ const { achievements } = Astro.props;
         <li class="realisation" data-testid="achievement">
           <div class="realisation__repere">
             <div
-              class="vignette"
+              class="vignette deco"
               data-motif
               aria-hidden="true"
               set:html={renderVignette(item.title)}
@@ -99,17 +99,6 @@ const { achievements } = Astro.props;
     background: var(--motif-2);
     aspect-ratio: 2 / 1;
   }
-  .vignette :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .vignette :global(.m2) {
-    fill: var(--motif-2);
-  }
-  .vignette :global(.m1) {
-    fill: var(--motif-1);
-  }
   .realisation__client {
     font-weight: 500;
   }
@@ -125,8 +114,9 @@ const { achievements } = Astro.props;
   }
   .realisation__titre {
     font-size: var(--texte-l);
-    font-weight: 500;
-    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
   }
   .realisation__detail {
     display: grid;
@@ -145,11 +135,6 @@ const { achievements } = Astro.props;
   }
   .realisation a {
     color: var(--accent);
-  }
-  @media (forced-colors: active) {
-    .vignette {
-      display: none;
-    }
   }
   @media (min-width: 48rem) {
     .realisation {

@@ -1,6 +1,7 @@
 ---
 import type { ContactBrief, Offer } from '../lib/schemas';
 import ContactButton from './ContactButton.astro';
+import { renderFrise } from '../lib/motif';
 
 interface Props {
   email: string | null;
@@ -12,6 +13,12 @@ const { email, brief, offer } = Astro.props;
 ---
 
 <section id="contact" class="cta" data-testid="contact-section" aria-labelledby="contact-titre">
+  <div
+    class="cta__frise deco"
+    data-motif
+    aria-hidden="true"
+    set:html={renderFrise(brief.headline)}
+  />
   <div class="conteneur cta__corps">
     <div class="cta__texte">
       <h2 id="contact-titre" class="cta__titre">
@@ -54,7 +61,24 @@ const { email, brief, offer } = Astro.props;
     color: var(--accent-texte);
   }
   .cta :global(:focus-visible) {
-    outline-color: var(--accent-texte);
+    outline-color: var(--focus-sur-accent);
+  }
+  /* Frise en arcs clairs sur le fond d'accent, pleine largeur. */
+  .cta__frise {
+    height: 4rem;
+    margin-top: calc(var(--espace-7) * -1);
+    margin-bottom: var(--espace-6);
+    overflow: hidden;
+  }
+  .cta__frise :global(.m2) {
+    fill: transparent;
+  }
+  .cta__frise :global(.sp) {
+    stroke: var(--accent-texte);
+    opacity: 0.35;
+  }
+  .cta__frise :global(.spm) {
+    fill: var(--accent);
   }
   .cta__corps {
     display: grid;
@@ -67,7 +91,7 @@ const { email, brief, offer } = Astro.props;
   .cta__titre {
     max-width: 16ch;
     font-size: var(--titre-1);
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1;
     text-wrap: balance;
@@ -116,9 +140,19 @@ const { email, brief, offer } = Astro.props;
     font-size: var(--texte-m);
     font-weight: 500;
   }
+  /* Impression : pas de fond coloré, le texte reste lisible. */
+  @media print {
+    .cta {
+      background: none;
+      color: inherit;
+    }
+  }
   @media (min-width: 48rem) {
     .cta {
       padding-block: var(--espace-8);
+    }
+    .cta__frise {
+      margin-top: calc(var(--espace-8) * -1);
     }
     .cta__corps {
       grid-template-columns: 1.4fr 1fr;

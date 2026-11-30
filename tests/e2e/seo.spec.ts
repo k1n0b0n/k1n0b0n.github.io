@@ -82,7 +82,13 @@ test.describe('SEO et partage (FR-011, FR-016)', () => {
       'Google-Extended',
     ]) {
       expect(robots).toContain(`User-agent: ${bot}\nAllow: /`);
+      expect(robots).toContain(`User-agent: ${bot}\nAllow: /\nDisallow: /motif/`);
     }
+    expect(robots).toContain('User-agent: *\nAllow: /\nDisallow: /motif/');
+  });
+
+  test('les variantes du pavage ne figurent pas dans le plan du site', async ({ request }) => {
+    expect(await (await request.get('/sitemap-0.xml')).text()).not.toContain('/motif/');
   });
 
   test('le plan du site indique une date de dernière modification', async ({ request }) => {

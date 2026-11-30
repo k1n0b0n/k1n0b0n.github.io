@@ -1,22 +1,25 @@
+/* Direction « calque viridian » : papier calque teinté de vert, encre vert très sombre, accent vert profond. */
 :root {
   color-scheme: light;
 
-  /* Papier calque : fond froid, encre bleue */
-  --fond: #f5f7fa;
+  --fond: #f2f5f1;
   --surface: #ffffff;
-  --surface-haute: #eceff4;
-  --texte: #111827;
-  --texte-doux: #4b5565;
-  --accent: #1f5fae;
+  --surface-haute: #e6ede8;
+  --texte: #10201c;
+  --texte-doux: #4a5a54;
+  --accent: #0b6e5d;
   --accent-texte: #ffffff;
-  --bordure: #dde2ea;
-  --bordure-forte: #6b7585;
-  --focus: #1f5fae;
-  --motif-1: #1f5fae;
-  --motif-2: #d3dff0;
+  --teinte: #dcebe4;
+  --bordure: #d9e2dc;
+  --bordure-forte: #6a7b74;
+  --focus: #0b6e5d;
+  --focus-sur-accent: #ffffff;
+  --motif-1: #0b6e5d;
+  --motif-2: #d6e6de;
 
   --police:
-    'Geist Variable', 'Geist Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    'Instrument Sans Variable', 'Instrument Sans Fallback', system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
 
   --espace-1: 0.25rem;
   --espace-2: 0.5rem;
@@ -30,7 +33,7 @@
   --texte-s: 0.875rem;
   --texte-m: 1.0625rem;
   --texte-l: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --titre-2: clamp(1.75rem, 1.5rem + 0.9vw, 2rem);
+  --titre-2: clamp(1.9rem, 1.5rem + 1.2vw, 2.25rem);
   --titre-1: clamp(2.25rem, 1.6rem + 3vw, 4.5rem);
 
   --rayon: 0.5rem;
@@ -50,18 +53,19 @@
   :root {
     color-scheme: dark;
 
-    /* Cyanotype : bleu nuit, traits clairs */
-    --fond: #0b0d14;
-    --surface: #11141c;
-    --surface-haute: #1a1e28;
-    --texte: #eef0f5;
-    --texte-doux: #a3a9b8;
-    --accent: #8cc0ff;
-    --accent-texte: #0b0d14;
-    --bordure: #232836;
-    --bordure-forte: #7b8499;
-    --focus: #8cc0ff;
-    --motif-1: #4a82c4;
-    --motif-2: #16233a;
+    --fond: #0a1512;
+    --surface: #101d19;
+    --surface-haute: #17261f;
+    --texte: #e8f0ec;
+    --texte-doux: #9fb2aa;
+    --accent: #4fd1b0;
+    --accent-texte: #0a1512;
+    --teinte: #10281f;
+    --bordure: #1d2e28;
+    --bordure-forte: #6f8a80;
+    --focus: #4fd1b0;
+    --focus-sur-accent: #0a1512;
+    --motif-1: #4fd1b0;
+    --motif-2: #13261f;
   }
 }

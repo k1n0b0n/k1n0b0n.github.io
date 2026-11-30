@@ -151,9 +151,11 @@ test.describe('Accessibilité et préférences (US4)', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const names = await page
-      .locator('[data-motif] .m1')
+      .locator('[data-motif] .t, [data-motif] .t svg, [data-motif] .t path')
       .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).animationName));
+    expect(names.length).toBeGreaterThan(0);
     expect(names.every((name) => name === 'none')).toBe(true);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   });
 
   test('sans JavaScript, toutes les sections restent visibles et opaques', async ({ browser }) => {

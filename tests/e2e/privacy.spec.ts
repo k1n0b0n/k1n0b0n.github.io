@@ -25,7 +25,26 @@ test.describe('Vie privée et JavaScript (FR-012, SC-007)', () => {
     });
     await page.goto('/', { waitUntil: 'networkidle' });
     expect(scripts).toEqual([]);
-    expect(await page.locator('script:not([type="application/ld+json"])').count()).toBe(0);
+    // Constitution v1.4.0, principe I : un seul script exécutable, en ligne, celui du motif (1 Ko au plus).
+    const executables = page.locator('script:not([type="application/ld+json"])');
+    expect(await executables.count()).toBe(1);
+    await expect(executables.first()).not.toHaveAttribute('src', /.*/);
+    await expect(page.locator('.motif + script')).toHaveCount(1);
+    const code = (await executables.first().textContent()) ?? '';
+    expect(Buffer.byteLength(code)).toBeLessThanOrEqual(1024);
+    expect(code).toContain('prefers-reduced-motion');
+  });
+
+  test('le script du motif ne charge qu’au plus un fichier du site : la variante tirée', async ({
+    page,
+  }) => {
+    const appels: string[] = [];
+    page.on('request', (request) => {
+      if (['fetch', 'xhr'].includes(request.resourceType())) appels.push(request.url());
+    });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect(appels.length).toBeLessThanOrEqual(1);
+    for (const url of appels) expect(new URL(url).pathname).toMatch(/^\/motif\/[a-z][0-9]\.html$/);
   });
 
   test('n’affiche aucun bandeau de consentement', async ({ page }) => {
@@ -42,6 +61,6 @@ test.describe('Vie privée et JavaScript (FR-012, SC-007)', () => {
     expect(await page.locator('html').getAttribute('data-theme')).toBeNull();
     expect(await page.evaluate(() => localStorage.length)).toBe(0);
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(background).toBe('rgb(11, 13, 20)');
+    expect(background).toBe('rgb(10, 21, 18)');
   });
 });

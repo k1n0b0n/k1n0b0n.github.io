@@ -11,9 +11,11 @@ const ASSISTANT_BOTS = [
 ];
 
 export const GET: APIRoute = ({ site }) => {
-  const lines = ['User-agent: *', 'Allow: /'];
+  // Les variantes du pavage (/motif/) sont des fragments servis au script, pas des pages.
+  const regles = ['Allow: /', 'Disallow: /motif/'];
+  const lines = ['User-agent: *', ...regles];
   for (const bot of ASSISTANT_BOTS) {
-    lines.push('', `User-agent: ${bot}`, 'Allow: /');
+    lines.push('', `User-agent: ${bot}`, ...regles);
   }
   if (site) {
     lines.push('', `Sitemap: ${new URL('sitemap-index.xml', site).href}`);

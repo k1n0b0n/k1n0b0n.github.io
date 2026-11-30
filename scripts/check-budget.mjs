@@ -1,6 +1,7 @@
 // Budget de chargement de la page d'accueil (constitution IX, RGESN) :
 // ≤ 150 Ko transférés, ≤ 10 requêtes, aucune requête vers un tiers, ≤ 2 polices et ≤ 90 Ko de polices.
 // Le poids est celui d'un transfert compressé : gzip pour le texte, taille brute pour les formats déjà compressés.
+import { Buffer } from 'node:buffer';
 import { existsSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +30,42 @@ export function findResources(html) {
     }
   }
   return urls;
+}
+
+/** Taille maximale du script du motif, avant compression (constitution, principe I, v1.4.0). */
+export const MAX_SCRIPT_BYTES = 1024;
+
+/** Scripts exécutables écrits dans la page (hors données JSON-LD) : contenu des `<script>` sans `src`. */
+export function findInlineScripts(html) {
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(
+      ([, attributes]) =>
+        !/\bsrc\s*=/.test(attributes) && !/application\/ld\+json/i.test(attributes),
+    )
+    .map(([, , body]) => body);
+}
+
+/** Motif tiré au hasard : fichiers de variantes que le script peut charger (`data-source`, `data-formes`). */
+export function findMotifVariants(html) {
+  const tag = html.match(/<div\b[^>]*\bdata-formes\s*=[^>]*>/i)?.[0];
+  if (!tag) return null;
+  const source = attr(tag, 'data-source');
+  const formes = (attr(tag, 'data-formes') ?? '').split(/\s+/).filter(Boolean);
+  return source && formes.length > 0 ? { source, formes } : null;
+}
+
+/** Problèmes du script du motif : au plus un script exécutable, 1 Ko, aucun appel hors du site. */
+export function evaluateScripts(scripts) {
+  const problems = [];
+  if (scripts.length > 1) problems.push(`${scripts.length} scripts exécutables > 1 (principe I).`);
+  for (const script of scripts) {
+    const bytes = Buffer.byteLength(script);
+    if (bytes > MAX_SCRIPT_BYTES) problems.push(`Script ${bytes} o > ${MAX_SCRIPT_BYTES} o.`);
+    if (/https?:\/\/|\/\/[a-z]/i.test(script)) problems.push('Script : adresse absolue.');
+    if ((script.match(/\bfetch\s*\(/g) ?? []).length > 1)
+      problems.push('Script : plus d’un appel fetch.');
+  }
+  return problems;
 }
 
 const isExternal = (url) => /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(url) && !url.startsWith('data:');
@@ -86,18 +123,37 @@ function main() {
   const inlineCss = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
     .map((m) => m[1])
     .join('\n');
+  // Pire cas du motif tiré au hasard : la variante compressée la plus lourde, plus une requête.
+  const variantProblems = [];
+  let requests = 1 + resources.length;
+  let variantBytes = 0;
+  const motif = findMotifVariants(html);
+  if (motif) {
+    for (const forme of motif.formes) {
+      const file = join(dist, decodeURIComponent(motif.source), `${forme}.html`);
+      if (!existsSync(file)) {
+        variantProblems.push(`Variante introuvable dans dist : ${motif.source}${forme}.html`);
+        continue;
+      }
+      variantBytes = Math.max(variantBytes, transferred(file, readFileSync(file)));
+    }
+    bytes += variantBytes;
+    requests += 1;
+  }
   const problems = [
     ...missing.map((url) => `Ressource introuvable dans dist : ${url}`),
+    ...variantProblems,
+    ...evaluateScripts(findInlineScripts(html)),
     ...evaluateBudget({
       bytes,
-      requests: 1 + resources.length,
+      requests,
       external: externalReferences(html, css + inlineCss),
       fonts,
     }),
   ];
   for (const problem of problems) console.log(problem);
   console.log(
-    `check-budget : ${bytes} o, ${1 + resources.length} requête(s), ${fonts.length} police(s), ${problems.length} problème(s).`,
+    `check-budget : ${bytes} o (dont ${variantBytes} o pour la variante tirée la plus lourde), ${requests} requête(s), ${fonts.length} police(s), ${problems.length} problème(s).`,
   );
   process.exit(problems.length > 0 ? 1 : 0);
 }

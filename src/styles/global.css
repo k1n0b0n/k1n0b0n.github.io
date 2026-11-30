@@ -1,9 +1,10 @@
-/* Police de repli au gabarit proche de Geist : un échec de chargement ne décale pas la page. */
+/* Police de repli au gabarit d'Instrument Sans (métriques mesurées : ascendante 0,97, descendante 0,25,
+   largeur moyenne 1,01 fois celle d'Arial) : un échec de chargement ne décale pas la page. */
 @font-face {
-  font-family: 'Geist Fallback';
+  font-family: 'Instrument Sans Fallback';
   src: local('Arial');
-  size-adjust: 103%;
-  ascent-override: 93%;
+  size-adjust: 101%;
+  ascent-override: 96%;
   descent-override: 25%;
   line-gap-override: 0%;
 }
@@ -93,9 +94,87 @@ a {
 
 .section__titre {
   font-size: var(--titre-2);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Signature : la tuile du pavage devant chaque titre de section (triangle, puis quart de disque). */
+.section__titre::before {
+  content: '';
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-bottom: var(--espace-3);
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.section:nth-of-type(even) .section__titre::before {
+  clip-path: circle(100% at 0 0);
+}
+
+/* Rythme : une section sur deux repose sur un fond de surface. */
+.section--alt {
+  background: var(--surface);
+}
+
+/* Décorations en arcs concentriques (frises, vignettes, bandeau d'appel à l'action). */
+.deco svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.deco .m2 {
+  fill: var(--motif-2);
+}
+.deco .sp {
+  fill: none;
+  stroke: var(--motif-1);
+  stroke-width: 0.045;
+  stroke-linecap: round;
+}
+.deco .spm {
+  fill: var(--motif-2);
+  stroke: none;
+}
+
+/* Plaque : cadre arrondi sans ombre, filet d'accent en tête, en-tête graphique. Au survol, la bordure seule change. */
+.plaque {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  border: 1px solid var(--bordure-forte);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+.plaque:hover {
+  border-color: var(--accent);
+}
+.section--alt .plaque {
+  background: var(--fond);
+}
+.plaque__frise {
+  aspect-ratio: 8 / 1;
+  background: var(--motif-2);
+  border-bottom: 1px solid var(--bordure);
+}
+.plaque__corps {
+  display: grid;
+  align-content: start;
+  gap: var(--espace-2);
+  padding: var(--espace-5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plaque {
+    transition: border-color 150ms var(--courbe);
+  }
+}
+
+/* Bandeau pleine largeur teinté (les trois points forts). */
+.bandeau {
+  background: var(--teinte);
+  border-block: 1px solid var(--bordure-forte);
 }
 
 @media (min-width: 64rem) {
@@ -103,7 +182,7 @@ a {
     padding-block: var(--espace-8);
   }
   .section__corps {
-    grid-template-columns: 14rem 1fr;
+    grid-template-columns: 16rem 1fr;
     gap: var(--espace-6);
   }
 }
@@ -139,9 +218,21 @@ a {
   transform: translateY(0);
 }
 
-@media (forced-colors: active) {
-  [data-motif] {
+/* Contraste forcé et impression : toute décoration disparaît, le texte reste lisible. */
+@media (forced-colors: active), print {
+  [data-motif],
+  .section__titre::before {
     display: none;
+  }
+}
+
+@media print {
+  .section,
+  .section--alt,
+  .bandeau,
+  .cta {
+    background: none;
+    color: inherit;
   }
 }
 

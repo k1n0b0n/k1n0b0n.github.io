@@ -1,5 +1,6 @@
 ---
 import type { OpenSourceContribution } from '../lib/schemas';
+import { renderFrise } from '../lib/motif';
 
 interface Props {
   projects: OpenSourceContribution[];
@@ -9,45 +10,53 @@ const { projects } = Astro.props;
 const kinds = { personal: 'Projet personnel', contribution: 'Contribution open source' } as const;
 ---
 
-<section id="projets" class="section" aria-labelledby="projets-titre">
+<section id="projets" class="section section--alt" aria-labelledby="projets-titre">
   <div class="conteneur section__corps">
     <h2 id="projets-titre" class="section__titre">
       Projets et open source
     </h2>
     <ul class="projets">
       {projects.map((project) => (
-        <li class="projet" data-testid="project">
-          {project.image && (
-            <img
-              class="projet__image"
-              src={project.image.src}
-              alt={project.image.alt}
-              width={project.image.width}
-              height={project.image.height}
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-          <div class="projet__texte">
-            <p class="projet__nature">{kinds[project.kind]}</p>
-            <h3 class="projet__nom">{project.project}</h3>
-            <p>{project.description}</p>
-            <p class="projet__valeur" data-testid="project-value">
-              {project.contribution}
-            </p>
-            {project.technologies && (
-              <p class="projet__technologies">{project.technologies.join(', ')}</p>
+        <li class="projet plaque" data-testid="project">
+          <div
+            class="plaque__frise deco"
+            data-motif
+            aria-hidden="true"
+            set:html={renderFrise(project.project)}
+          />
+          <div class="projet__contenu">
+            {project.image && (
+              <img
+                class="projet__image"
+                src={project.image.src}
+                alt={project.image.alt}
+                width={project.image.width}
+                height={project.image.height}
+                loading="lazy"
+                decoding="async"
+              />
             )}
-            <p class="projet__liens">
-              {project.demoUrl && (
-                <a href={project.demoUrl} rel="noopener">
-                  Voir la démo<span class="sr-only"> de {project.project}</span>
-                </a>
+            <div class="projet__texte">
+              <p class="projet__nature">{kinds[project.kind]}</p>
+              <h3 class="projet__nom">{project.project}</h3>
+              <p>{project.description}</p>
+              <p class="projet__valeur" data-testid="project-value">
+                {project.contribution}
+              </p>
+              {project.technologies && (
+                <p class="projet__technologies">{project.technologies.join(', ')}</p>
               )}
-              <a href={project.url} rel="noopener">
-                Voir le code<span class="sr-only"> de {project.project}</span>
-              </a>
-            </p>
+              <p class="projet__liens">
+                {project.demoUrl && (
+                  <a href={project.demoUrl} rel="noopener">
+                    Voir la démo<span class="sr-only"> de {project.project}</span>
+                  </a>
+                )}
+                <a href={project.url} rel="noopener">
+                  Voir le code<span class="sr-only"> de {project.project}</span>
+                </a>
+              </p>
+            </div>
           </div>
         </li>
       ))}
@@ -60,11 +69,10 @@ const kinds = { personal: 'Projet personnel', contribution: 'Contribution open s
     display: grid;
     gap: var(--espace-6);
   }
-  .projet {
+  .projet__contenu {
     display: grid;
     gap: var(--espace-4);
-    padding-top: var(--espace-4);
-    border-top: 1px solid var(--bordure-forte);
+    padding: var(--espace-5);
   }
   .projet__image {
     width: 100%;
@@ -84,8 +92,9 @@ const kinds = { personal: 'Projet personnel', contribution: 'Contribution open s
   }
   .projet__nom {
     font-size: var(--texte-l);
-    font-weight: 500;
-    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
   }
   .projet__valeur {
     max-width: 52ch;
@@ -101,11 +110,11 @@ const kinds = { personal: 'Projet personnel', contribution: 'Contribution open s
     color: var(--accent);
   }
   @media (min-width: 48rem) {
-    .projet {
+    .projet__contenu {
       grid-template-columns: 1fr 1.2fr;
       column-gap: var(--espace-6);
     }
-    .projet:not(:has(.projet__image)) {
+    .projet__contenu:not(:has(.projet__image)) {
       grid-template-columns: 1fr;
     }
   }

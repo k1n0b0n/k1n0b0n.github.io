@@ -1,5 +1,6 @@
 ---
 import type { Service } from '../lib/schemas';
+import { renderFrise } from '../lib/motif';
 
 interface Props {
   services: Service[];
@@ -15,14 +16,22 @@ const { services } = Astro.props;
     </h2>
     <ul class="services">
       {services.map((service) => (
-        <li class="service" data-testid="service">
-          <h3 class="service__titre">{service.title}</h3>
-          <p class="service__besoin">{service.need}</p>
-          <ul class="service__livrables">
-            {service.deliverables.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
+        <li class="service plaque" data-testid="service">
+          <div
+            class="plaque__frise deco"
+            data-motif
+            aria-hidden="true"
+            set:html={renderFrise(service.title)}
+          />
+          <div class="plaque__corps">
+            <h3 class="service__titre">{service.title}</h3>
+            <p class="service__besoin">{service.need}</p>
+            <ul class="service__livrables">
+              {service.deliverables.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
         </li>
       ))}
     </ul>
@@ -34,16 +43,11 @@ const { services } = Astro.props;
     display: grid;
     gap: var(--espace-5);
   }
-  .service {
-    display: grid;
-    align-content: start;
-    gap: var(--espace-2);
-    padding-top: var(--espace-3);
-    border-top: 1px solid var(--bordure-forte);
-  }
   .service__titre {
-    font-size: var(--texte-m);
-    font-weight: 500;
+    font-size: var(--texte-l);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
   }
   .service__besoin {
     max-width: 42ch;

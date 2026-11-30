@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>
-    .f{fill:#f5f7fa}.t{fill:#1f5fae}
-    @media (prefers-color-scheme:dark){.f{fill:#0b0d14}.t{fill:#8cc0ff}}
+    .f{fill:#f2f5f1}.t{stroke:#0b6e5d}
+    @media (prefers-color-scheme:dark){.f{fill:#0a1512}.t{stroke:#4fd1b0}}
   </style>
   <rect class="f" width="32" height="32" rx="6"/>
-  <path class="t" d="M6 6h20L6 26z"/>
+  <path class="t" d="M16 0A16 16 0 0 1 0 16M32 16A16 16 0 0 1 16 32" fill="none" stroke-width="7"/>
 </svg>

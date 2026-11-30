@@ -1,43 +1,186 @@
 ---
-import { renderMotif } from '../lib/motif';
+import { FORME_PAR_DEFAUT, formesTirables, varianteParDefaut } from '../lib/motif';
+import { buildMotifScript } from '../lib/motif-script';
 
-const svg = renderMotif();
+const defaut = varianteParDefaut();
+const script = await buildMotifScript();
+const source = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}motif/`;
 ---
 
-<div class="motif" data-motif aria-hidden="true" set:html={svg} />
+<div
+  class="motif"
+  data-motif
+  aria-hidden="true"
+  data-formes={formesTirables()}
+  data-defaut={FORME_PAR_DEFAUT}
+  data-source={source}
+  set:html={defaut.html}
+/>
+<script is:inline set:html={script}></script>
 
+<!--
+  Styles globaux : les pièces d'une variante tirée sont insérées après le chargement, sans l'attribut
+  de portée d'Astro ; un style de composant ne s'y appliquerait pas.
+-->
 <style is:global>
   .motif {
+    position: relative;
     overflow: hidden;
     border-radius: var(--rayon);
     background: var(--motif-2);
     aspect-ratio: 3 / 2;
   }
-  .motif svg {
+  .motif .fig {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  .motif .t {
+    position: absolute;
+    width: var(--bw);
+    height: var(--bh);
+  }
+  .motif .t svg {
     display: block;
     width: 100%;
     height: 100%;
+    overflow: visible;
+    transform: rotate(var(--r, 0deg));
   }
-  .motif .m2 {
-    fill: var(--motif-2);
+  .motif .t g {
+    transform: rotate(calc(var(--n, 0) * var(--a)));
   }
-  .motif .m1 {
+  .motif .t path {
     fill: var(--motif-1);
-    transform-box: fill-box;
-    transform-origin: center;
+    stroke: var(--motif-1);
+    stroke-width: 1.2px;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
   }
 
-  /* Un seul moment de mouvement : les pièces se posent en diagonale, une fois. */
+  /* Découpe de chaque pièce : limite aussi le survol et le clic à la pièce visée. */
+  .motif .k-carre {
+    clip-path: polygon(-1.5% -1.5%, 101.5% -1.5%, 101.5% 101.5%, -1.5% 101.5%);
+  }
+  .motif .k-hexa {
+    clip-path: polygon(50% -1.5%, 94.6% 24.25%, 94.6% 75.75%, 50% 101.5%, 5.4% 75.75%, 5.4% 24.25%);
+  }
+  .motif .k-up {
+    clip-path: polygon(50% -1.5%, 94.6% 75.75%, 5.4% 75.75%);
+  }
+  .motif .k-down {
+    clip-path: polygon(50% 101.5%, 5.4% 24.25%, 94.6% 24.25%);
+  }
+
+  /* Pendant l'attente d'une autre forme, les pièces sont masquées : le fond reste en place. */
+  .motif[data-etat='attente'] .fig {
+    visibility: hidden;
+  }
+
+  /*
+    Écran étroit : une bande qui recadre le centre du cadre 3:2, sans jamais déformer les pièces.
+    Le cadre est agrandi (pièces plus grosses, moins de bruit) et recadré aussi en largeur.
+  */
+  @media (max-width: 47.99rem) {
+    .motif {
+      aspect-ratio: auto;
+      height: 11rem;
+    }
+    .motif .fig {
+      inset: auto;
+      top: 50%;
+      left: 50%;
+      width: 165%;
+      aspect-ratio: 3 / 2;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  /*
+    Tout le mouvement est sous « no-preference » : avec « réduire les animations », rien ne bouge
+    (ni arrivée, ni indice, ni cran, ni défilement) et le script est inerte.
+  */
   @media (prefers-reduced-motion: no-preference) {
-    .motif .m1 {
-      animation: motif-pose 480ms var(--courbe) backwards;
+    /* Cran : le clic incrémente --n ; la rotation va toujours à son terme (transition, 0,9 s). */
+    .motif .t g {
+      transition: transform 0.9s var(--courbe);
+    }
+    /* Indice de survol (souris) : changement de ton, rien ne bouge ; joué jusqu'au bout par le script. */
+    .motif .t.i path {
+      animation: motif-ton 0.5s ease-in-out;
+    }
+    /* Arrivée : les pièces se posent en cascade, puis vingt pièces pivotent à tour de rôle (3,9 s au plus). */
+    .motif:not([data-etat='attente']) .t {
+      animation: motif-pose 0.48s var(--courbe) backwards;
       animation-delay: calc(var(--d) * 28ms);
+    }
+    .motif:not([data-etat='attente']) .v svg {
+      animation: motif-pivote 0.9s var(--courbe) backwards;
+      animation-delay: var(--w);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .motif .t {
+      cursor: pointer;
+    }
+  }
+  @keyframes motif-ton {
+    35% {
+      opacity: 0.5;
     }
   }
   @keyframes motif-pose {
     from {
       opacity: 0;
-      transform: scale(0.4);
+      transform: scale(0.5);
+    }
+  }
+  @keyframes motif-pivote {
+    from {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes motif-defile {
+    to {
+      transform: rotate(calc(var(--r, 0deg) + var(--sens) * var(--a)));
+    }
+  }
+
+  /*
+    Tactile : le défilement de la page fait pivoter de nombreuses pièces, chacune sur sa plage de
+    défilement décalée (amélioration progressive : sans prise en charge, le pavage reste fixe).
+  */
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      /*
+        Propriétés détaillées exprès : le minifieur de CSS fusionne « animation » et « animation-timeline »
+        en un raccourci que Chromium ne comprend pas encore, et la règle serait alors ignorée.
+      */
+      .motif .t svg {
+        animation-name: motif-defile;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+        animation-timeline: scroll(root);
+        animation-range: calc(var(--s) * 1px) calc(var(--s) * 1px + var(--len) * 1px);
+      }
+      .motif:not([data-etat='attente']) .v svg {
+        animation:
+          motif-pivote 0.9s var(--courbe) backwards,
+          motif-defile linear forwards;
+        animation-delay: var(--w), 0s;
+        animation-timeline: auto, scroll(root);
+        animation-range:
+          normal,
+          calc(var(--s) * 1px) calc(var(--s) * 1px + var(--len) * 1px);
+      }
+    }
+  }
+
+  /* Contraste forcé et impression : la décoration disparaît, tout le contenu reste lisible. */
+  @media (forced-colors: active), print {
+    .motif {
+      display: none;
     }
   }
 </style>

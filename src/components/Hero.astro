@@ -39,11 +39,13 @@ const { profile, offer, highlights } = Astro.props;
     <div class="hero__motif">
       <HeroMotif />
     </div>
-    <div class="hero__messages">
-      <Highlights highlights={highlights} />
-    </div>
   </div>
 </section>
+<div class="bandeau">
+  <div class="conteneur">
+    <Highlights highlights={highlights} />
+  </div>
+</div>
 
 <style>
   .hero {
@@ -56,14 +58,13 @@ const { profile, offer, highlights } = Astro.props;
     grid-template-areas:
       'titre'
       'texte'
-      'motif'
-      'messages';
+      'motif';
   }
   .hero__nom {
     grid-area: titre;
     font-size: var(--titre-1);
-    font-weight: 500;
-    letter-spacing: -0.03em;
+    font-weight: 600;
+    letter-spacing: -0.035em;
     line-height: 1;
   }
   .hero__texte {
@@ -90,7 +91,14 @@ const { profile, offer, highlights } = Astro.props;
     gap: var(--espace-3);
     margin-top: var(--espace-3);
     padding-top: var(--espace-4);
-    border-top: 1px solid var(--bordure);
+  }
+  /* Court filet d'accent : sépare l'histoire de l'invitation et porte l'œil vers le bouton. */
+  .hero__invitation::before {
+    content: '';
+    width: 4rem;
+    height: 0.25rem;
+    border-radius: 0.125rem;
+    background: var(--accent);
   }
   .hero__ouverture {
     max-width: 38ch;
@@ -99,17 +107,6 @@ const { profile, offer, highlights } = Astro.props;
   }
   .hero__motif {
     grid-area: motif;
-  }
-  .hero__messages {
-    grid-area: messages;
-  }
-
-  /* Mobile : le pavage se raccourcit pour garder l'essentiel près du haut de page. */
-  @media (max-width: 47.99rem) {
-    .hero__motif :global(.motif) {
-      aspect-ratio: auto;
-      height: 3.5rem;
-    }
   }
 
   @media (min-width: 48rem) {
@@ -120,8 +117,7 @@ const { profile, offer, highlights } = Astro.props;
       grid-template-columns: 1fr 1fr;
       grid-template-areas:
         'titre titre'
-        'texte motif'
-        'messages messages';
+        'texte motif';
       column-gap: var(--espace-7);
       row-gap: var(--espace-6);
     }

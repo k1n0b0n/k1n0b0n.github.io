@@ -9,7 +9,7 @@ Un seul script classique, en ligne, placé juste après `.motif`. Source lisible
 | Condition (principe I) | Vérification |
 |---|---|
 | Propre au site, sans dépendance ni tiers | test : aucune `import`, aucune URL absolue |
-| ≤ 1 Ko avant compression | test : taille de la chaîne livrée ≤ 1 024 octets (mesure actuelle du brouillon : 650) |
+| ≤ 1 Ko avant compression | test : taille de la chaîne livrée ≤ 1 024 octets (script livré : 855 octets minifiés) |
 | Contenu et navigation identiques sans lui | E2E : JavaScript désactivé, la page est complète et la forme par défaut s'affiche |
 | Inerte avec `prefers-reduced-motion` | E2E : `reducedMotion: 'reduce'`, aucun écouteur effectif, aucune requête de variante |
 | Au plus un fichier supplémentaire | test : exactement un appel `fetch`, vers `data-source` + identifiant |

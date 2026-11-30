@@ -17,7 +17,7 @@ Ce contrat fixe ce que le build produit et ce que le CSS et le script attendent.
 - `aria-hidden="true"` et `data-motif` : obligatoires (décoration ; constitution et FR-014).
 - `data-formes` : les dix identifiants, séparés par des espaces ; `data-defaut` : la forme déjà présente dans la page ; `data-source` : préfixe du chemin des variantes (même origine).
 - `data-etat="attente"` : posé par le script uniquement, retiré à l'arrivée de la variante, en cas d'échec ou après 1 s.
-- Le conteneur a un `aspect-ratio` fixe tiré de la variante (aucun décalage, CLS = 0) ; en dessous de 48 rem, le conteneur devient une bande de hauteur réduite (3,5 rem) qui recadre au centre la figure restée à rapport 3:2 et pleine largeur (`overflow: hidden`) : les pièces ne sont jamais déformées.
+- Le conteneur a un `aspect-ratio` fixe tiré de la variante (aucun décalage, CLS = 0) ; en dessous de 48 rem, le conteneur devient une bande de 11 rem qui recadre au centre la figure restée à rapport 3:2 et agrandie à 165 % de la largeur (`overflow: hidden`) : les pièces ne sont jamais déformées.
 
 ## Pièce
 

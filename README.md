@@ -28,18 +28,21 @@ production échoue si l'une manque ou est invalide : rien ne peut être publié 
 
 ### Commandes
 
-| Commande           | Effet                                                                                                   |
-| ------------------ | ------------------------------------------------------------------------------------------------------- |
-| `npm run dev`      | Serveur de développement                                                                                |
-| `npm run build`    | Build de production dans `dist/`                                                                        |
-| `npm run check`    | Toutes les vérifications : lint, format, types, tests, build, contrastes, budget, images, identité, E2E |
-| `npm test`         | Tests unitaires (Vitest)                                                                                |
-| `npm run test:e2e` | Tests E2E (Playwright) sur `dist/` déjà construit                                                       |
-| `npm run lhci`     | Lighthouse CI mobile et bureau (seuil 0,95, LCP, CLS, TBT, poids)                                       |
+| Commande                                       | Effet                                                                                                                              |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                                  | Serveur de développement                                                                                                           |
+| `npm run build`                                | Build de production dans `dist/`                                                                                                   |
+| `npm run check`                                | Toutes les vérifications : lint, format, types, tests, build, contrastes, budget, images, identité, E2E                            |
+| `npm test`                                     | Tests unitaires (Vitest)                                                                                                           |
+| `npm run test:e2e`                             | Tests E2E (Playwright) sur `dist/` déjà construit                                                                                  |
+| `npm run lhci`                                 | Lighthouse CI mobile et bureau (seuil 0,95, LCP, CLS, TBT, poids)                                                                  |
+| `npm run test:e2e:firefox` / `test:e2e:webkit` | Tests du pavage et de son mouvement dans Firefox ou WebKit (exécutés aussi en CI)                                                  |
+| `npm run measure:motif`                        | Coût du pavage forme par forme (Chromium, processeur ralenti) ; `-- --ecrire` met à jour `specs/004-visual-identity/revue/cout.md` |
 
 `npm run check` construit avec des valeurs **fictives** (`test@example.invalid`,
 `https://example.invalid`) : les tests ne dépendent jamais des vraies valeurs. Il faut les
-navigateurs Playwright : `npx playwright install chromium` (Firefox en option avec `E2E_FIREFOX=1`).
+navigateurs Playwright : `npx playwright install chromium` ; Firefox et WebKit (`npx playwright install
+firefox webkit`) servent aux commandes `test:e2e:firefox` et `test:e2e:webkit`, lancées aussi par la CI.
 L'INP n'est pas mesurable en laboratoire : le TBT sert d'approximation, l'INP réel se mesure après
 déploiement.
 
@@ -52,16 +55,28 @@ séparément pour les thèmes clair et sombre (`prefers-color-scheme`, sans basc
 
 ### Design, accessibilité et sobriété
 
-- La direction visuelle (plan d'architecte, pavage géométrique, cartouche, Geist seule) est décrite dans
-  `specs/002-site-redesign/design-direction.md`. Elle est issue des skills `/unslop` (plugin
-  `unslop@heydamir`) et `frontend-design`.
+- La direction visuelle actuelle est « calque viridian » (spec 004) : papier teinté de vert, encre vert très sombre,
+  accent vert profond, police Instrument Sans seule, pavage de Truchet animé à l'accueil, tuile reprise comme
+  signature (glyphe de titre, plaques, bandeau teinté, frises en arcs concentriques). Elle est décrite dans
+  `specs/004-visual-identity/` ; la direction précédente (plan d'architecte, Geist) reste consignée, avec une
+  note datée, dans `specs/002-site-redesign/design-direction.md`.
 - `scripts/check-budget.mjs` vérifie le budget de la page d'accueil : 150 Ko, 10 requêtes, aucun
   tiers, une police.
 - Le site vise le RGAA niveau AA et le RGESN. La déclaration d'accessibilité et de sobriété est dans
   `src/content/declaration.yaml` et s'affiche dans les pages `/accessibilite/` et `/ecoconception/`, liées depuis le pied de page : ses états ne passent à `total`
   qu'après la revue manuelle (clavier, lecteur d'écran, 200 %, contraste forcé).
-- Le motif de l'accueil est généré au build par `src/lib/motif.ts` (graine fixe) ; la variante
-  aléatoire à chaque chargement est prévue dans une spec séparée.
+- Le pavage de l'accueil est généré au build par `src/lib/truchet/` (graines fixes, dix formes : carré,
+  hexagone, triangle). La page n'embarque que l'hexagone à 2 sections ; les neuf autres sont des fichiers
+  statiques `dist/motif/<forme>.html`, dont **un seul** est chargé, tiré au hasard à chaque affichage.
+  Les sources du banc d'essai qui a servi à les concevoir sont dans `specs/004-visual-identity/banc/`.
+- Un seul script, en ligne et de 1 Ko au plus (`src/scripts/motif.js`, minifié au build par
+  `src/lib/motif-script.ts`), gère le tirage de la forme, le cran au clic et l'indice au survol. C'est
+  l'exception encadrée du principe I de la constitution (v1.4.0) : le contenu et la navigation n'en dépendent
+  pas, il est inerte avec « réduire les animations » et `scripts/check-budget.mjs` le contrôle (taille, un
+  seul fichier chargé, budget du pire cas). Sans lui, la forme par défaut s'affiche, complète.
+- Mouvement : arrivée de moins de 5 secondes, puis mouvement seulement quand le visiteur agit (survol, clic,
+  appui, défilement sur tactile). Tout est coupé avec « réduire les animations », arrivée comprise. Les
+  tests du mouvement imposent la forme en remplaçant `Math.random` (`tests/e2e/motif.spec.ts`).
 
 ## Identité
 

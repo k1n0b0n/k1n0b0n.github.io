@@ -174,3 +174,24 @@ Relecture de la page construite (1440 px et 375 px, thèmes clair et sombre), av
   la mise en avant de projet est `ajat-mairie` (premier de la collection, ordre alphabétique de l'identifiant).
 - Aucun texte, image ni élément des deux sites de référence n'est repris.
 - Mesures : 39,7 Ko, 4 requêtes, 1 police (Geist), Lighthouse ≥ 95 sur les 4 catégories.
+
+
+## 8. Note du 2026-11-30 : nouvelle identité visuelle (spec 004)
+
+Cette note complète le document sans en modifier l'historique : les sections 1 à 7 décrivent la direction
+livrée par la spec 002 (« plan d'architecte », cobalt, Geist).
+
+- **Règle « sans cartes ni pilules » levée.** Le site était jugé « trop sobre : il manque de design ». Les
+  services et les projets passent sur des **plaques** (cadre arrondi au rayon des boutons, sans ombre, filet
+  d'accent en tête, en-tête graphique) ; les trois points forts occupent un **bandeau pleine largeur teinté** ;
+  les sections alternent deux fonds. Les pilules et les ombres restent écartées.
+- **Palette et police.** Direction « calque viridian » : fond `#f2f5f1`, encre `#10201c`, accent `#0b6e5d`
+  (thème sombre : fond `#0a1512`, accent `#4fd1b0`), police Instrument Sans seule. Les valeurs sont des jetons
+  contrôlés par `scripts/check-contrast.mjs` (nouvelles paires pour le bandeau et le focus sur fond d'accent).
+- **Pavage.** Il devient un pavage de Truchet généralisé (dix formes, une tirée à chaque affichage) animé à
+  l'arrivée puis seulement sur geste ; la tuile sert de signature (glyphe de titre, frises et vignettes en arcs
+  concentriques). La mention « motif dynamique (reporté à la spec 003) » de la section 3 est remplacée par cette
+  mise en œuvre.
+- **JavaScript.** Un script de 1 Ko au plus est admis pour ce seul usage (constitution v1.4.0, principe I).
+- **Références.** `specs/004-visual-identity/spec.md` (décisions), `plan.md`, `research.md`, et
+  `revue/depart.md` pour la note de départ du site avant cette refonte.

@@ -41,7 +41,7 @@ Approche technique, détaillée dans [research.md](./research.md) :
 
 | Principe | Statut | Justification |
 |---|---|---|
-| I. Simplicité d'abord | **PASS (exception encadrée)** | Le seul JavaScript de présentation est le script du motif : propre au site, en ligne, ≤ 1 Ko (650 octets mesurés), contenu complet sans lui, inerte en mouvement réduit, un seul fichier chargé (la variante), budget respecté, coût consigné. Chaque condition a une vérification ([contracts/script-motif.md](./contracts/script-motif.md)). Tout le reste (animation, indice, défilement, glyphes, plaques) est du CSS. |
+| I. Simplicité d'abord | **PASS (exception encadrée)** | Le seul JavaScript de présentation est le script du motif : propre au site, en ligne, ≤ 1 Ko (855 octets mesurés), contenu complet sans lui, inerte en mouvement réduit, un seul fichier chargé (la variante), budget respecté, coût consigné. Chaque condition a une vérification ([contracts/script-motif.md](./contracts/script-motif.md)). Tout le reste (animation, indice, défilement, glyphes, plaques) est du CSS. |
 | II. Performance et Core Web Vitals | **PASS sous mesure** | Conteneur à rapport fixe (CLS = 0) ; substitution avant la première image avec délai de 1 s ; variante isolée ≤ 8 Ko compressés ; mesure de coût par variante, `c2` d'abord (D18) ; Lighthouse CI inchangé. |
 | III. Accessibilité (RGAA AA) | **PASS** | Pavage, frises, vignettes et glyphes décoratifs : `aria-hidden`, `data-motif`, masqués en contraste forcé ; focus visible sur tous les fonds, avec `focus-sur-accent` ; nouvelles paires dans `check-contrast.mjs` sans assouplir un seuil ; mouvement : l'arrivée dure moins de 5 s (2.2.2) et le reste n'a lieu que sur geste du visiteur. À consigner dans la déclaration : les pièces cliquables sont décoratives et n'ont pas d'équivalent clavier (WCAG 2.1.1, RGAA critères 7.1 et 7.3 : aucune fonction n'en dépend). |
 | IV. Typage fort | **PASS** | Générateur en TypeScript strict, sans `any` ; aucune donnée externe à valider (tout est calculé au build). |
@@ -105,7 +105,7 @@ src/
 ├── layouts/BaseLayout.astro       # police, theme-color
 └── styles/
     ├── tokens.css                 # nouveau jeu de jetons (deux thèmes)
-    └── global.css                 # police, rythme des sections, glyphe de titre (masque CSS), repli de police
+    └── global.css                 # police, rythme des sections, glyphe de titre (`clip-path`), repli de police
 
 public/favicon.svg                 # tuile du pavage, deux thèmes
 scripts/

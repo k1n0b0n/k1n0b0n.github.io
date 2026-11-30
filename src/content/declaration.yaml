@@ -1,9 +1,14 @@
 declaration:
   rgaaStatus: partial
   rgesnStatus: partial
-  evaluatedOn: '2026-11-28'
-  method: Auto-évaluation en cours, avec des contrôles automatiques et une revue manuelle.
+  evaluatedOn: '2026-11-30'
+  method: 'Auto-évaluation avec des contrôles automatiques (axe, contrastes, Lighthouse, budget de chargement, tests de bout en bout dans Chromium, Firefox et WebKit, coût du pavage mesuré forme par forme) et une revue manuelle en cours.'
   limits:
-    - Revue manuelle à effectuer.
+    - 'Revue manuelle à effectuer.'
+    - 'Le pavage décoratif de l’accueil réagit au clic et à l’appui, mais il est ignoré des technologies d’assistance et aucune fonction du site n’en dépend : il n’a donc pas d’équivalent au clavier (WCAG 2.1.1, RGAA 7.1 et 7.3 : sans objet).'
+    - 'Avec « réduire les animations », l’accueil n’affiche aucune animation et le pavage ne réagit ni au survol ni au clic.'
+    - 'Les frises et les vignettes en arcs concentriques sont une version simplifiée : la continuité des lignes d’une tuile à l’autre n’est pas garantie.'
+    - 'Avec un espacement du texte agrandi, l’en-tête déborde d’une centaine de pixels à 768 px de large : la navigation par sections apparaît dès 48 rem.'
+    - 'L’EcoIndex affiché date d’avant la refonte visuelle du 30 novembre 2026 ; il sera relevé à nouveau après sa mise en ligne.'
   ecoIndex: A
   ecoIndexUrl: https://www.ecoindex.fr/resultat/?id=d2f707ca-34c6-447f-b4e6-21a299ee6a8d

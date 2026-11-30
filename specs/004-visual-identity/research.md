@@ -40,7 +40,7 @@ Aucune clarification n'est restée ouverte en entrée du plan. Cette recherche c
 ## D5 — Script : source lisible, livraison minifiée, 1 Ko au plus
 
 - **Décision** : source lisible dans `src/scripts/motif.js` ; `src/lib/motif-script.ts` la minifie au build avec `rolldown` (déjà installé via Vite 8, version 1.3.4, à déclarer en devDependency épinglée) ; le composant l'injecte dans `<script is:inline>`. Un test échoue au-delà de 1 024 octets et vérifie qu'il y a exactement un appel `fetch`.
-- **Mesure** : un brouillon de 653 octets (clic, indice, tirage) ; 650 octets minifié par rolldown.
+- **Mesure** : un brouillon de 653 octets (clic, indice, tirage), 650 minifié par rolldown ; version livrée (avec la garde de mouvement réduit relue au moment du geste) : 855 octets minifiés.
 - **Raison** : respecter la limite du principe I (1 Ko avant compression) sans écrire du code illisible. Prettier réécrirait un script en ligne écrit à la main au-delà de la limite.
 - **Écarté** : script écrit compact à la main (illisible) ; ajouter `esbuild` (absent du graphe, Vite 8 utilise rolldown).
 
@@ -89,11 +89,11 @@ Aucune clarification n'est restée ouverte en entrée du plan. Cette recherche c
 - **Décision** : porter `spaghetti()` du banc (arcs concentriques, tuiles de 1×1 à 3×3, éventails, demi-cercles, cercles) dans `src/lib/truchet/spaghetti.ts`, sans animation de fond (FR-019). La continuité des lignes d'une tuile à l'autre reste une limite connue de cette version (clarification du 2026-11-29), consignée dans la déclaration de sobriété et le README.
 - **Remplace** : `renderVignette` de `src/lib/motif.ts` (vignettes des réalisations).
 
-## D14 — Glyphe de titre en masque CSS, sans balisage
+## D14 — Glyphe de titre en `clip-path`, sans balisage
 
-- **Décision** : un `::before` avec `mask-image` (SVG en URI de données, couleur par nom, sans hexadécimal) et `background-color: var(--accent)` devant chaque titre de section ; masqué en contraste forcé (`forced-colors: active`).
+- **Décision** : un `::before` avec `clip-path` (triangle, puis quart de disque, comme la maquette validée) et `background-color: var(--accent)` devant chaque titre de section ; masqué en contraste forcé et à l'impression. (Révisé à l'implémentation : le masque en URI de données prévu au départ est inutile, le `clip-path` suffit et n'écrit aucune couleur.)
 - **Raison** : zéro nœud DOM, aucune ressource, la couleur suit les jetons dans les deux thèmes ; l'élément est purement décoratif (aucun contenu, aucune accessibilité à gérer).
-- **Écarté** : un `<svg>` en ligne par titre (une dizaine de nœuds de plus, `aria-hidden` et `data-motif` à répéter) ; un sprite `<use>`.
+- **Écarté** : un `<svg>` en ligne par titre (une dizaine de nœuds de plus, `aria-hidden` et `data-motif` à répéter) ; un sprite `<use>` ; un masque CSS en URI de données.
 
 ## D15 — Plaques, bandeau et rythme : CSS dans les composants existants
 
@@ -128,9 +128,9 @@ Aucune clarification n'est restée ouverte en entrée du plan. Cette recherche c
 
 ## D22 — Bande mobile : recadrer, jamais déformer
 
-- **Décision** : sous 48 rem, `.motif` est une bande de 3,5 rem de haut (`overflow: hidden`) qui contient la figure à rapport 3:2 et pleine largeur, centrée verticalement. Les pièces, positionnées en pourcentage du cadre, gardent leurs proportions.
-- **Raison** : forcer une hauteur de 3,5 rem sur le cadre lui-même écraserait les pièces. La bande garde l'essentiel du texte près du haut de page, comme aujourd'hui.
-- **Coût** : des pièces hors de la bande restent animées ; le coût est mesuré à 375 px (D18).
+- **Décision** : sous 48 rem, `.motif` est une bande de 11 rem de haut (`overflow: hidden`) qui contient la figure à rapport 3:2, agrandie à 165 % de la largeur et centrée (recadrée en hauteur et en largeur). Les pièces, positionnées en pourcentage du cadre, gardent leurs proportions et sont plus grosses.
+- **Raison** : forcer une hauteur sur le cadre lui-même écraserait les pièces. Une bande de 3,5 rem, puis de 7 rem, a été jugée « trop fine, sans effet » et « bruitée » par les cinq relecteurs du départ et de la fin ; 11 rem à 165 % garde l'essentiel du texte près du haut de page tout en donnant de la présence au pavage.
+- **Coût** : des pièces hors de la bande restent animées ; le coût est mesuré à 390 px (D18, `revue/cout.md`).
 
 ## D23 — Impression
 

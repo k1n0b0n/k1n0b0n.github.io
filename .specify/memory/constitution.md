@@ -6,12 +6,29 @@ Portfolio et site professionnel d'ingénieur web.
 
 ### I. Simplicité d'abord (YAGNI)
 Le rendu statique (SSG) ou hybride léger MUST être le choix par défaut. Aucun JavaScript côté
-client MUST être introduit pour du contenu purement éditorial ou de présentation. Les composants
-serveur/statiques MUST être la norme ; l'interactivité client MUST être réservée aux composants qui
-l'exigent réellement (filtres dynamiques, changement de thème).
+client MUST être introduit pour du contenu purement éditorial ou de présentation, hors l'exception
+encadrée ci-dessous. Les composants serveur/statiques MUST être la norme ; l'interactivité client
+MUST être réservée aux composants qui l'exigent réellement (filtres dynamiques, changement de
+thème).
+
+Exception encadrée (motif décoratif interactif) : un script client peut ajouter des réactions du
+visiteur (clic, indice au survol) à un motif purement décoratif et choisir à chaque affichage une
+variante de ce motif, aux conditions cumulatives suivantes.
+
+- Le script MUST être propre au site (en ligne ou servi par lui), sans dépendance ni ressource
+  tierce, et peser au plus 1 Ko avant compression.
+- Le contenu éditorial et la navigation MUST rester complets et identiques sans lui (amélioration
+  progressive) ; le motif MUST avoir un état par défaut complet sans script.
+- Le script MUST être inerte lorsque `prefers-reduced-motion` est actif.
+- Le script MUST NOT charger plus d'un fichier supplémentaire du site (la variante du motif).
+- Le budget du principe IX (150 Ko, 10 requêtes) et les seuils du principe II MUST rester respectés.
+- Le coût du script (poids, CPU, requêtes) MUST être mesuré et consigné dans la déclaration de
+  sobriété.
+- Tout autre usage de JavaScript pour la présentation MUST NOT être introduit.
 
 Justification : un portfolio d'ingénieur démontre la maîtrise technique par la sobriété et la
-rapidité, pas par la sur-ingénierie.
+rapidité, pas par la sur-ingénierie ; l'exception, bornée et mesurée, donne au motif de l'accueil
+un caractère vivant (spec 004) sans rien retirer au contenu ni au budget.
 
 ### II. Performance et Core Web Vitals (budget strict)
 Chaque page MUST atteindre un score Lighthouse ≥ 95 en Performance, Accessibilité, Bonnes
@@ -156,4 +173,4 @@ Cette constitution prévaut sur toute autre pratique du projet.
   (principe III) et le RGESN (principe IX) ; toute
   complexité ajoutée MUST être justifiée au regard du principe I.
 
-**Version**: 1.3.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 1.4.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-30

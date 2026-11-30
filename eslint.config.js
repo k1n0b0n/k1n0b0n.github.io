@@ -27,9 +27,31 @@ export default [
     },
   },
   {
+    // Script du navigateur du motif (livré minifié dans la page) : globales du navigateur écrites à la main.
+    files: ['src/scripts/**/*.js'],
+    languageOptions: {
+      sourceType: 'script',
+      globals: {
+        document: 'readonly',
+        matchMedia: 'readonly',
+        fetch: 'readonly',
+        AbortSignal: 'readonly',
+      },
+    },
+  },
+  {
     files: ['scripts/**/*.mjs', '*.mjs'],
     languageOptions: {
-      globals: { process: 'readonly', console: 'readonly', document: 'readonly' },
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+        document: 'readonly',
+        // Fonctions exécutées dans le navigateur par Playwright (scripts de mesure).
+        window: 'readonly',
+        performance: 'readonly',
+        PerformanceObserver: 'readonly',
+        requestAnimationFrame: 'readonly',
+      },
     },
     rules: { 'no-console': 'off' },
   },

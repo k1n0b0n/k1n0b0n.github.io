@@ -30,6 +30,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # lint, format, types, tests unitaires, build de contrôle (valeurs fictives), contrastes, images, identité, E2E
       - run: npm run check
+      # Le pavage de l'accueil et son mouvement sont aussi vérifiés dans Firefox et WebKit (spec 004).
+      - run: npx playwright install --with-deps firefox webkit
+      - run: npm run test:e2e:firefox
+      - run: npm run test:e2e:webkit
       - run: npm run lhci
 
   deploy:

@@ -23,12 +23,21 @@ export default defineConfig({
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
-    // Firefox est optionnel : E2E_FIREFOX=1 (nécessite `npx playwright install firefox`).
+    // Firefox et WebKit sont facultatifs : E2E_FIREFOX=1 ou E2E_WEBKIT=1
+    // (nécessitent `npx playwright install firefox webkit`).
     ...(process.env['E2E_FIREFOX']
       ? [
           {
             name: 'firefox',
             use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } },
+          },
+        ]
+      : []),
+    ...(process.env['E2E_WEBKIT']
+      ? [
+          {
+            name: 'webkit',
+            use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } },
           },
         ]
       : []),

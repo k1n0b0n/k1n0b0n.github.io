@@ -10,3 +10,6 @@ test-results/
 playwright-report/
 .lighthouseci/
 .client-denylist
+
+.DS_Store
+.playwright-mcp/

@@ -272,18 +272,40 @@ test.describe('Mouvement maîtrisé (US2)', () => {
     );
     const piece = await pieceCentrale(page);
     await page.mouse.move(5, 5);
+    // Garde déterministe, indépendante de la cadence d'images : l'animation du ton va à son terme
+    // (animationend) et n'est jamais coupée en route (animationcancel).
+    await page.evaluate(() => {
+      const compte = { fin: 0, annule: 0 };
+      (window as unknown as { __ton: typeof compte }).__ton = compte;
+      document.addEventListener(
+        'animationend',
+        (e) => {
+          if (e.animationName === 'motif-ton') compte.fin++;
+        },
+        true,
+      );
+      document.addEventListener(
+        'animationcancel',
+        (e) => {
+          if (e.animationName === 'motif-ton') compte.annule++;
+        },
+        true,
+      );
+    });
     const suivi = page.evaluate(
       (i) =>
-        new Promise<number[]>((resolve) => {
+        new Promise<[number, number][]>((resolve) => {
           const trace = document.querySelectorAll('.motif .t')[i]?.querySelector('path') as Element;
-          const valeurs: number[] = [];
-          const debut = performance.now();
-          const boucle = () => {
-            valeurs.push(Number(getComputedStyle(trace).opacity));
-            if (performance.now() - debut < 900) requestAnimationFrame(boucle);
+          const valeurs: [number, number][] = [];
+          let debut = -1;
+          // L'instant de l'image (et non performance.now) : c'est à lui que correspond la valeur lue.
+          const boucle = (instant: number) => {
+            if (debut < 0) debut = instant;
+            valeurs.push([instant, Number(getComputedStyle(trace).opacity)]);
+            if (instant - debut < 900) requestAnimationFrame(boucle);
             else resolve(valeurs);
           };
-          boucle();
+          requestAnimationFrame(boucle);
         }),
       piece.index,
     );
@@ -291,13 +313,23 @@ test.describe('Mouvement maîtrisé (US2)', () => {
     await page.mouse.move(piece.x, piece.y);
     await attendre(page, 120);
     await page.mouse.move(5, 5);
-    const valeurs = await suivi;
-    let saut = 0;
-    for (let i = 1; i < valeurs.length; i++)
-      saut = Math.max(saut, Math.abs((valeurs[i] ?? 0) - (valeurs[i - 1] ?? 0)));
+    const mesures = await suivi;
+    const valeurs = mesures.map(([, opacite]) => opacite);
+    // Vitesse maximale de variation de l'opacité (par seconde) : un saut brutal la ferait exploser,
+    // alors qu'une image lente (machine chargée) ne l'augmente pas.
+    let vitesse = 0;
+    for (let i = 1; i < mesures.length; i++) {
+      const [t0, v0] = mesures[i - 1] ?? [0, 0];
+      const [t1, v1] = mesures[i] ?? [1, 0];
+      if (t1 > t0) vitesse = Math.max(vitesse, Math.abs(v1 - v0) / ((t1 - t0) / 1000));
+    }
     expect(Math.min(...valeurs)).toBeLessThan(0.75);
     expect(valeurs.at(-1)).toBe(1);
-    expect(saut).toBeLessThan(0.2);
+    expect(vitesse).toBeLessThan(12);
+    const evenements = await page.evaluate(
+      () => (window as unknown as { __ton: { fin: number; annule: number } }).__ton,
+    );
+    expect(evenements).toEqual({ fin: 1, annule: 0 });
     await expect(page.locator('.motif .t.i')).toHaveCount(0);
   });
 
@@ -382,6 +414,7 @@ test.describe('Mouvement maîtrisé (US2)', () => {
 
   test('sur tactile : un appui fait un cran, sans indice de survol ; le défilement fait pivoter de nombreuses pièces', async ({
     browser,
+    browserName,
   }) => {
     const contexte = await browser.newContext({
       hasTouch: true,
@@ -407,8 +440,10 @@ test.describe('Mouvement maîtrisé (US2)', () => {
     await attendre(page, 1200);
     expect(ecart(await angleDuCran(page, piece.index), base + 60)).toBeLessThan(0.6);
 
+    // Amélioration progressive (FR-008) : seul Chromium est vérifié ici. WebKit sous Linux (CI) annonce
+    // `animation-timeline: scroll()` sans animer ; WebKit sous macOS et Firefox sont couverts par le reste du test.
     const pris = await page.evaluate(() => CSS.supports('animation-timeline: scroll()'));
-    if (pris) {
+    if (pris && browserName === 'chromium') {
       const matrices = async (defilement: number) => {
         // « instant » : la page défile en douceur par défaut, ce qui fausserait la mesure.
         await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), defilement);

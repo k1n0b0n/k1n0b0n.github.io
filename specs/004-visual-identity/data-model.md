@@ -18,6 +18,7 @@ Constante dans `src/lib/truchet/forms.ts`.
 | `cols` | entier > 0 | colonnes, grille ×2 : c2 24, c3 18, c4 14, h1 16, h2 14, h3 11, h4 9, t2 12, t4 8, t6 6 |
 | `seed` | entier | graine fixe de la variante (changement volontaire documenté) |
 | `defaut` | booléen | vrai pour une seule forme : `h2` |
+| `retenue` | booléen | vrai au départ pour les dix formes ; faux si la mesure du coût écarte la forme (elle n'est alors ni émise ni tirée ; `h2` ne peut pas être écartée) |
 
 Règles dérivées (FR-026) :
 
@@ -38,9 +39,9 @@ Règles dérivées (FR-026) :
 | `d` | entier ≥ 0 | rang de la cascade d'arrivée (diagonale, 0 à 20) |
 | `s`, `len` | nombres | début et longueur de la plage de défilement (tactile) |
 | `sens` | `-1 \| 1` | sens du mouvement au défilement |
-| `w`, `r` | durée, angle | présents sur la vingtaine de pièces qui pivotent à l'arrivée : délai (échelonné, jamais deux au même instant) et angle final (un cran) |
+| `w`, `r` | durée, angle | présents sur les vingt pièces qui pivotent à l'arrivée : délai `w_k = 0,8 s + k × 0,115 s` (k de 0 à 19) et angle final `r` = un cran de la forme |
 
-Contraintes : `w` distincts deux à deux ; `nv = min(90, max(8, 16 % des pièces visibles))` pièces pivotent à l'arrivée, la spec fixe « une vingtaine » (la valeur retenue est consignée à l'implémentation, dans la limite de 5 s) ; les pièces dont le centre est hors du cadre sont rendues (bords) mais ne pivotent pas.
+Contraintes : exactement vingt pièces pivotent à l'arrivée, `w` distincts deux à deux ; dernier départ à 2,985 s, arrivée terminée 3,885 s au plus après son début (3,9 s), donc 4,9 s au plus après le chargement avec l'attente de la variante (FR-006) ; au plus 8 pivots simultanés (FR-004) ; les pièces dont le centre est hors du cadre sont rendues (bords) mais ne pivotent pas.
 
 ## Variante (sortie du build pour une forme)
 
@@ -48,7 +49,7 @@ Contraintes : `w` distincts deux à deux ; `nv = min(90, max(8, 16 % des pièces
 |---|---|---|
 | `forme` | `FormeDef` | |
 | `ratio` | largeur / hauteur | cadre à rapport fixe (aucun décalage de mise en page) |
-| `pieces` | `Piece[]` | de 58 (t6) à 384 (c2) |
+| `pieces` | `Piece[]` | de 76 (h4) à 384 (c2) |
 | `html` | chaîne | fragment : uniquement les `<span class="t …">` |
 | `remplacees` | entier | pièces mortes remplacées (statistique, consignée par le test) |
 | `octetsGz` | entier | ≤ 8 000 (plafond testé) ; le pire cas connu est c2 à environ 6 700 |

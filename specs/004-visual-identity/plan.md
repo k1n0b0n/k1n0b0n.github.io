@@ -11,7 +11,7 @@ Le site passe de « propre mais trop sobre » à une identité reconnaissable : 
 Approche technique, détaillée dans [research.md](./research.md) :
 
 - **Génération au build** : le banc d'essai (conservé dans [banc/](./banc/README.md)) est porté en TypeScript dans `src/lib/truchet/` ; dix variantes (carré, hexagone, triangle) sont émises en fichiers `dist/motif/<id>.html`, l'accueil n'embarquant que la variante par défaut (hexagone 2 sections).
-- **Mouvement en CSS** : arrivée de moins de 5 s (cascade puis une vingtaine de pièces qui pivotent), indice de survol par changement de ton, cran cumulatif par transition, effets liés au défilement sur tactile en amélioration progressive ; tout est coupé avec « réduire les animations ».
+- **Mouvement en CSS** : arrivée de moins de 5 s (cascade puis vingt pièces qui pivotent), indice de survol par changement de ton, cran cumulatif par transition, effets liés au défilement sur tactile en amélioration progressive ; tout est coupé avec « réduire les animations ».
 - **Un script en ligne de 1 Ko au plus** (exception encadrée du principe I, constitution v1.4.0) : clic cumulatif, indice joué jusqu'au bout, tirage de la forme à chaque affichage avec chargement d'un seul fichier.
 - **Qualité** : paires de contraste ajoutées sans assouplir un seuil, contrôle de budget qui compte la variante tirée, tests unitaires du générateur et E2E sur dix formes × deux thèmes, mesure du coût par variante, documents mis à jour.
 
@@ -33,7 +33,7 @@ Approche technique, détaillée dans [research.md](./research.md) :
 
 **Constraints**: accueil ≤ 150 Ko transférés et ≤ 10 requêtes (départ : 83 221 o, 7 requêtes ; cible du plan : environ 105 Ko et 8 requêtes, pire cas c2 compris) ; une seule police ; aucune ressource tierce ; script ≤ 1 Ko ; contenu complet sans JavaScript ; animations limitées à `transform` et `opacity` ; aucune couleur en dur hors `tokens.css`.
 
-**Scale/Scope**: 1 page d'accueil et 3 pages secondaires (deux déclarations, une page d'erreur) ; 10 variantes de 58 à 384 pièces ; 6 composants de contenu restylés ; aucun texte modifié.
+**Scale/Scope**: 1 page d'accueil et 3 pages secondaires (deux déclarations, une page d'erreur) ; 10 variantes de 76 à 384 pièces ; 6 composants de contenu restylés ; aucun texte modifié.
 
 ## Constitution Check
 
@@ -128,6 +128,7 @@ tests/
     └── identity.spec.ts, career.spec.ts, seo.spec.ts   # adaptés à la nouvelle identité
 
 README.md, specs/002-site-redesign/design-direction.md, src/content/declaration.yaml   # documents à jour
+.github/workflows/deploy.yml       # + Firefox et WebKit pour les specs du motif
 ```
 
 **Structure Decision**: projet unique Astro déjà en place ; le générateur devient un module TypeScript (`src/lib/truchet/`) appelé par les composants et par un point d'accès statique ; aucune application ni dossier de plus. Les anciens tests qui décrivaient l'ancien générateur sont réécrits pour le nouveau avec des assertions au moins aussi strictes (jamais supprimés ni assouplis sans équivalent) ; le dossier `banc/` n'est pas du code exécuté.
@@ -136,7 +137,7 @@ README.md, specs/002-site-redesign/design-direction.md, src/content/declaration.
 
 | Phase | Contenu | Stories | Dépend de |
 |---|---|---|---|
-| A. Mesure de départ | Captures et note des cinq relecteurs sur le site actuel, protocole consigné (D21) | US4 (SC-001) | rien ; **avant toute modification visuelle** |
+| A. Mesure de départ | Captures, texte visible des quatre pages et note des cinq relecteurs sur le site actuel, protocole consigné (D21) | US4 (SC-001) | rien ; **avant toute modification visuelle** |
 | B. Fondations | Jetons, police et repli, `check-contrast` (paires ajoutées), image de partage, icône, `theme-color` ; prise en charge Firefox et WebKit dans la configuration E2E ; `rolldown` en devDependency | US4, US3 | A |
 | C. Générateur et accueil | Port du banc en TypeScript et tests unitaires ; point d'accès des variantes ; `HeroMotif`, CSS du mouvement, script ; `check-budget` ; tests E2E du motif | US1, US2 | B |
 | D. Signature | Glyphes de titre, registre Spaghetti (frises, vignettes, appel à l'action), plaques, bandeau, rythme, pages secondaires | US3 | B (peut avancer en parallèle de C sur les parties qui ne touchent pas au motif) |
@@ -146,13 +147,14 @@ README.md, specs/002-site-redesign/design-direction.md, src/content/declaration.
 
 | Risque | Réponse |
 |---|---|
-| La variante tirée tarde : l'arrivée est retardée | Délai plafonné à 1 s ; au-delà, forme par défaut ; arrivée démarrée quand `data-etat` disparaît (D4) |
-| Coût CPU et DOM de `c2` (384 pièces), surtout sur mobile | Mesure en premier avec ralentissement ×4 (D18) ; si le seuil échoue, retirer `c2` du tirage (décision à consigner dans la spec) |
+| La variante tirée tarde : l'arrivée est retardée | Attente plafonnée à 1 s ; au-delà, forme par défaut ; arrivée de 3,9 s au plus démarrée quand `data-etat` disparaît : 4,9 s au plus après le chargement (D4, FR-006) |
+| Coût CPU et DOM de `c2` (384 pièces), surtout sur mobile | Mesure en premier avec ralentissement ×4 (D18) ; si le seuil échoue, passer `retenue` à faux pour `c2` (plus émise ni tirée ; décision à consigner dans la spec) |
 | `[forme].html.ts` ne produit pas `dist/motif/<id>.html` avec `trailingSlash: 'always'` | Vérifié au premier build (D3) ; repli : dix fichiers générés par une étape de build dédiée |
 | Une animation d'arrivée en cours coupe l'indice | Filtre sur le nom d'animation `ton` dans le script (D7) |
 | Animations liées au défilement absentes de Firefox ou WebKit | `@supports` : pavage fixe, aucune perte de contenu (FR-008) |
 | Repli de police qui décale la page (CLS) | Règle de repli à métriques ajustées, vérifiée par le CLS = 0 de Lighthouse (D12) |
-| WebKit non testé jusqu'ici | Projet WebKit dans la configuration E2E, exécuté avant la livraison ; sinon le noter comme limite dans la déclaration |
+| WebKit non testé jusqu'ici | Projet WebKit dans la configuration E2E, exécuté dans l'intégration continue avec Firefox pour les specs du motif ; sinon le noter comme limite dans la déclaration |
+| La bande mobile écraserait les pièces placées en pourcentage | Figure 3:2 pleine largeur recadrée par une bande à `overflow: hidden`, jamais de hauteur imposée au cadre ; test à 375 px et mesure du coût (D22) |
 | Spaghetti sans continuité des lignes entre tuiles | Limite connue (clarification du 2026-11-29), consignée dans README et déclaration ; amélioration ultérieure |
 | Le contrôle de contraste ne lit que les jetons sans chiffre | Noms sans chiffre pour les jetons contrôlés (D11) |
 

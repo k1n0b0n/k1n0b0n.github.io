@@ -5,7 +5,7 @@
 ## Point d'accès
 
 - Source : `src/pages/motif/[forme].html.ts` (point d'accès statique d'Astro avec `getStaticPaths` sur les dix identifiants).
-- Sortie : `dist/motif/<id>.html`, avec `<id>` ∈ `c2 c3 c4 h1 h2 h3 h4 t2 t4 t6`. Aucune autre adresse n'existe.
+- Sortie : `dist/motif/<id>.html`, avec `<id>` ∈ `c2 c3 c4 h1 h2 h3 h4 t2 t4 t6`. Aucune autre adresse n'existe. Seules les formes retenues (data-model.md : `FormeDef.retenue`) sont émises : une forme écartée par la mesure du coût n'a pas de fichier et n'est pas dans `data-formes`.
 - Méthode : `GET` seulement (fichier statique). Pas de paramètre.
 
 ## Réponse

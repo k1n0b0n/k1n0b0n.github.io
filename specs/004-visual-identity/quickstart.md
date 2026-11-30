@@ -14,7 +14,7 @@ Ce guide dit comment prouver, de bout en bout, que la fonctionnalité marche. Le
 
 ## 0. Avant tout changement : la note de départ (SC-001)
 
-1. Capturer l'accueil actuel, thèmes clair et sombre, à 375 et 1440 px.
+1. Capturer l'accueil actuel, thèmes clair et sombre, à 375 et 1440 px, et enregistrer le texte visible des quatre pages (`revue/texte-depart.json`).
 2. Faire noter la capture par cinq relecteurs indépendants (agents) selon le protocole de `revue/protocole.md` (une note « distinctif et professionnel » sur 5 et un adjectif, après 10 secondes d'observation).
 3. Consigner les notes dans `revue/depart.md`.
 
@@ -43,12 +43,14 @@ Dans Firefox (navigateur de l'auteur), puis Chromium :
 3. Avec « réduire les animations » activé dans le système : l'accueil s'affiche directement dans son état final, rien ne bouge au survol, au clic ni au défilement.
 4. Sur un appareil tactile (ou l'émulation) : un appui fait un cran ; le défilement fait pivoter de nombreuses pièces par vagues (si le navigateur prend en charge les animations liées au défilement).
 5. Avec JavaScript désactivé : l'accueil est complet et affiche l'hexagone 2 sections, sans clic ni indice.
-6. En contraste forcé (Windows ou émulation `forced-colors`) : le pavage est masqué, tout le contenu reste lisible.
+6. En contraste forcé (Windows ou émulation `forced-colors`) : le pavage, les frises, les vignettes et les glyphes sont masqués, tout le contenu reste lisible.
+7. À l'impression (aperçu d'impression) : toutes les décorations sont masquées, le texte est lisible sans fond coloré.
+8. À 375 px : le pavage est une bande recadrée dont les pièces ne sont pas déformées.
 
 ## 4. Tests E2E ciblés
 
 - `npx playwright test tests/e2e/motif.spec.ts` : matrice dix formes × deux thèmes (axe, débordement de 320 à 1920 px), survol sans déplacement, clic exact et cumulatif, mouvement réduit, script bloqué.
-- Autres navigateurs : `E2E_FIREFOX=1 npx playwright test tests/e2e/motif.spec.ts --project=firefox` et `E2E_WEBKIT=1 … --project=webkit`.
+- Autres navigateurs : `E2E_FIREFOX=1 npx playwright test tests/e2e/motif.spec.ts --project=firefox` et `E2E_WEBKIT=1 … --project=webkit` (exécutés aussi dans l'intégration continue).
 
 ## 5. Budget et coût
 

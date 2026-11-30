@@ -25,7 +25,7 @@ Projet unique Astro (voir plan.md) : `src/`, `tests/`, `scripts/`, `public/` à 
 **Purpose**: figer la note de départ avant tout changement visuel, puis préparer les dépendances et les navigateurs de test.
 
 - [ ] T001 Rédiger le protocole de relecture (SC-001, SC-002 : une note « distinctif et professionnel » sur 5 et un adjectif après 10 secondes d'observation, cinq relecteurs indépendants) dans `specs/004-visual-identity/revue/protocole.md`
-- [ ] T002 Capturer l'accueil actuel (thèmes clair et sombre, 375 et 1440 px), le faire noter par cinq relecteurs indépendants (agents) selon T001 et consigner les notes dans `specs/004-visual-identity/revue/depart.md` **avant** toute modification visuelle (T005 et suivantes)
+- [ ] T002 Capturer l'accueil actuel (thèmes clair et sombre, 375 et 1440 px), le faire noter par cinq relecteurs indépendants (agents) selon T001 et consigner les notes dans `specs/004-visual-identity/revue/depart.md`, et enregistrer le texte visible des quatre pages dans `specs/004-visual-identity/revue/texte-depart.json` (base de comparaison de FR-018 et SC-008), le tout **avant** toute modification visuelle (T005 et suivantes)
 - [ ] T003 Ajouter `@fontsource-variable/instrument-sans` 5.3.0 et `rolldown` 1.3.4 (devDependency épinglée), plus les scripts `test:e2e:firefox`, `test:e2e:webkit` et `measure:motif` dans `package.json`, puis mettre à jour `package-lock.json`
 - [ ] T004 [P] Ajouter le projet WebKit (derrière `E2E_WEBKIT`) à côté du projet Firefox existant (`E2E_FIREFOX`) dans `playwright.config.ts`
 
@@ -58,21 +58,21 @@ Projet unique Astro (voir plan.md) : `src/`, `tests/`, `scripts/`, `public/` à 
 
 ### Tests de la User Story 1 (à écrire d'abord, ils doivent échouer)
 
-- [ ] T013 [P] [US1] Écrire `tests/unit/truchet-forms.test.ts` : les dix formes, unicité (data-model.md : FormeDef.id), colonnes ×2 (FormeDef.cols), sections par côté et triangle toujours pair (FormeDef.m), nature de la pièce (FormeDef.kind), une seule forme par défaut `h2` (FormeDef.defaut), graine fixe (FormeDef.seed), pas de rotation et nombre de tours dérivés
-- [ ] T014 [P] [US1] Écrire `tests/unit/truchet-build.test.ts` pour chacune des dix variantes : sortie identique d'un build à l'autre ; suite des tons de la bordure conservée par chaque rotation autorisée (data-model.md : Piece.appariement, FR-026) ; aucune pièce sans effet (Piece.vivante, FR-027, SC-010) ; rang de cascade 0 à 20 (Piece.d) et sens ±1 (Piece.sens) ; délais d'arrivée tous distincts (Piece.w) ; nombre de pièces de 58 à 384 (Variante.pieces) ; rapport fixe (Variante.ratio) ; ni couleur en dur, ni texte, ni script, ni `href` (Variante.html) ; poids compressé ≤ 8 000 octets (Variante.octetsGz)
+- [ ] T013 [P] [US1] Écrire `tests/unit/truchet-forms.test.ts` : les dix formes, unicité (data-model.md : FormeDef.id), colonnes ×2 (FormeDef.cols), sections par côté et triangle toujours pair (FormeDef.m), nature de la pièce (FormeDef.kind), une seule forme par défaut `h2` (FormeDef.defaut), forme par défaut toujours retenue (FormeDef.retenue), graine fixe (FormeDef.seed), pas de rotation et nombre de tours dérivés
+- [ ] T014 [P] [US1] Écrire `tests/unit/truchet-build.test.ts` pour chacune des dix variantes : sortie identique d'un build à l'autre ; suite des tons de la bordure conservée par chaque rotation autorisée (data-model.md : Piece.appariement, FR-026) ; aucune pièce sans effet (Piece.vivante, FR-027, SC-010) ; rang de cascade 0 à 20 (Piece.d) et sens ±1 (Piece.sens) ; exactement vingt pièces pivotantes dont les départs valent `0,8 s + k × 0,115 s` (tous distincts), arrivée terminée en 3,9 s au plus et au plus 8 pivots simultanés (Piece.w), angle final égal à un cran de la forme (Piece.r) ; nombre de pièces de 76 à 384 (Variante.pieces) ; rapport fixe (Variante.ratio) ; ni couleur en dur, ni texte, ni script, ni `href` (Variante.html) ; poids compressé ≤ 8 000 octets (Variante.octetsGz)
 - [ ] T015 [P] [US1] Écrire `tests/unit/motif-script.test.ts` : script livré ≤ 1 024 octets, exactement un appel `fetch`, aucune URL absolue, aucune instruction `import`, syntaxe valide (`contracts/script-motif.md`)
-- [ ] T016 [P] [US1] Écrire `tests/e2e/motif.spec.ts` : forme imposée par `page.addInitScript` (remplacement de `Math.random`) pour chacune des dix formes × deux thèmes avec axe, débordement horizontal de 320 à 1920 px, contenu et mise en page autour inchangés ; forme par défaut sans JavaScript ; contraste forcé : pavage masqué ; chargement de variante en échec : forme par défaut sans erreur visible ni décalage
+- [ ] T016 [P] [US1] Écrire `tests/e2e/motif.spec.ts` : forme imposée par `page.addInitScript` (remplacement de `Math.random`) pour chacune des dix formes × deux thèmes avec axe, débordement horizontal de 320 à 1920 px, contenu et mise en page autour inchangés ; forme par défaut sans JavaScript ; à 375 px, bande recadrée sans déformation (rapport largeur sur hauteur d'une pièce égal à celui de 1440 px à 3 % près) ; contraste forcé : pavage masqué ; chargement de variante en échec : forme par défaut sans erreur visible ni décalage
 
 ### Implémentation de la User Story 1
 
-- [ ] T017 [US1] Créer `src/lib/truchet/forms.ts` : les dix `FormeDef` (data-model.md : FormeDef.id, FormeDef.kind, FormeDef.m, FormeDef.cols, FormeDef.seed, FormeDef.defaut) et les règles dérivées de rotation (carré 90° ou 180°, hexagone 60° ou 120°, triangle 120° avec nombre de sections pair)
-- [ ] T018 [P] [US1] Créer `src/lib/truchet/geometry.ts` : géométrie des pièces, accords de Bézier, faces à deux tons, polygones de découpe, positions (data-model.md : Piece.cx, Piece.cy, Piece.up), d'après `banc/01-outils-et-geometrie.mjs.txt` et `banc/02-polygones-de-decoupe.mjs.txt`
+- [ ] T017 [US1] Créer `src/lib/truchet/forms.ts` : les dix `FormeDef` (data-model.md : FormeDef.id, FormeDef.kind, FormeDef.m, FormeDef.cols, FormeDef.seed, FormeDef.defaut, FormeDef.retenue) et les règles dérivées de rotation (carré 90° ou 180°, hexagone 60° ou 120°, triangle 120° avec nombre de sections pair)
+- [ ] T018 [P] [US1] Créer `src/lib/truchet/geometry.ts` : géométrie des pièces, accords de Bézier, faces à deux tons (data-model.md : Piece.faces, seule la face du ton 1 est dessinée), polygones de découpe, positions (data-model.md : Piece.cx, Piece.cy, Piece.up), d'après `banc/01-outils-et-geometrie.mjs.txt` et `banc/02-polygones-de-decoupe.mjs.txt`
 - [ ] T019 [P] [US1] Créer `src/lib/truchet/matching.ts` : nombres de Catalan, tirage d'appariement sans croisement (data-model.md : Piece.appariement), rotation d'une pièce, test de pièce « vivante » (Piece.vivante), remplacement des pièces mortes (1 000 tirages au plus, sinon erreur de build)
-- [ ] T020 [US1] Créer `src/lib/truchet/build.ts` : `build(forme)` renvoie la variante (data-model.md : Variante.ratio, Variante.pieces, Variante.html, Variante.remplacees, Variante.octetsGz) avec les paramètres de chaque pièce (Piece.d, Piece.s, Piece.len, Piece.sens, Piece.w, Piece.r) ; balisage de `contracts/motif-dom.md` ; erreur de build si le plafond de poids est dépassé
+- [ ] T020 [US1] Créer `src/lib/truchet/build.ts` : `build(forme)` renvoie la variante (data-model.md : Variante.ratio, Variante.pieces, Variante.html, Variante.remplacees, Variante.octetsGz) avec les paramètres de chaque pièce (Piece.d, Piece.s, Piece.len, Piece.sens, Piece.w, Piece.r) ; vingt pièces pivotantes aux départs `0,8 s + k × 0,115 s` ; balisage de `contracts/motif-dom.md` ; erreur de build si le plafond de poids est dépassé
 - [ ] T021 [US1] Exposer dans `src/lib/motif.ts` la variante par défaut et la liste des identifiants, sans toucher aux anciens exports encore utilisés par `src/components/Achievements.astro`
 - [ ] T022 [US1] Créer le point d'accès `src/pages/motif/[forme].html.ts` (dix fichiers statiques) et vérifier après `npm run build` que `dist/motif/` contient exactement `c2 … t6`.html ; si le nom produit une autre adresse avec `trailingSlash: 'always'`, appliquer le repli du plan (dix fichiers générés par une étape de build dédiée)
 - [ ] T023 [US1] Créer `src/scripts/motif.js` (garde de mouvement réduit, tirage, `data-etat`, chargement avec délai de 1 s, substitution, retrait de `data-etat` dans tous les cas) et `src/lib/motif-script.ts` (minification par rolldown, 1 024 octets au plus)
-- [ ] T024 [US1] Réécrire `src/components/HeroMotif.astro` : conteneur `data-motif`, `aria-hidden`, `data-formes`, `data-defaut`, `data-source`, variante par défaut, `<script is:inline>` juste après, styles de mise en page à rapport fixe (hauteur réduite sous 48 rem), arrivée sous `prefers-reduced-motion: no-preference` et `:not([data-etat='attente'])`, masquage en `forced-colors: active` (`contracts/motif-dom.md`)
+- [ ] T024 [US1] Réécrire `src/components/HeroMotif.astro` : conteneur `data-motif`, `aria-hidden`, `data-formes`, `data-defaut`, `data-source`, variante par défaut, `<script is:inline>` juste après, styles de mise en page à rapport fixe (sous 48 rem : bande de 3,5 rem qui recadre au centre la figure 3:2 pleine largeur avec `overflow: hidden`, jamais de hauteur imposée au cadre), arrivée sous `prefers-reduced-motion: no-preference` et `:not([data-etat='attente'])`, masquage en `forced-colors: active` et sous `@media print` (`contracts/motif-dom.md`)
 - [ ] T025 [US1] Recomposer `src/components/Hero.astro` : hiérarchie nette entre titre, accroche, ouverture et bouton de contact, mobile et ordinateur, textes inchangés (FR-001, FR-018)
 - [ ] T026 [P] [US1] Ajouter `Disallow: /motif/` à chaque groupe de `src/pages/robots.txt.ts` et adapter `tests/e2e/seo.spec.ts`
 - [ ] T027 [P] [US1] Adapter les tests existants à la nouvelle structure (`.m1` devient `.t`, mêmes assertions et au moins aussi strictes, plus `getAnimations()` vide) dans `tests/e2e/accessibility.spec.ts`, `tests/e2e/identity.spec.ts` et `tests/e2e/career.spec.ts`
@@ -90,15 +90,15 @@ Projet unique Astro (voir plan.md) : `src/`, `tests/`, `scripts/`, `public/` à 
 
 ### Tests de la User Story 2 (à écrire d'abord, ils doivent échouer)
 
-- [ ] T029 [P] [US2] Écrire `tests/e2e/motif-mouvement.spec.ts` : mouvement réduit (`document.getAnimations()` vide dès le chargement, aucune requête vers `/motif/`, survol et clic sans effet, pièces visibles dans leur état final) ; aucun élément animé 5 secondes après le chargement sans geste ; décalage de mise en page nul ; seules `transform` et `opacity` sont animées ; survol (position et angle inchangés, ton qui revient en 0,6 s au plus, indice joué jusqu'au bout si le pointeur part, pas de cran) ; clic (un cran exact, deux clics rapides = deux crans, tour complet = dessin d'origine ; data-model.md : Cran.n) ; appui tactile = un cran, sans indice ; défilement tactile (Chromium) : au moins un tiers des pièces en mouvement ; script bloqué : forme par défaut complète
+- [ ] T029 [P] [US2] Écrire `tests/e2e/motif-mouvement.spec.ts` : mouvement réduit (`document.getAnimations()` vide dès le chargement, aucune requête vers `/motif/`, survol et clic sans effet, pièces visibles dans leur état final) ; aucun élément animé 5 secondes après le chargement sans geste ; décalage de mise en page nul ; seules `transform` et `opacity` sont animées ; survol (position et angle inchangés, ton qui revient en 0,6 s au plus, indice joué jusqu'au bout si le pointeur part, pas de cran) ; clic (un cran exact, deux clics rapides = deux crans, tour complet = dessin d'origine ; data-model.md : Cran.n) ; appui tactile = un cran, sans indice ; défilement tactile (Chromium) : au moins un tiers des pièces en mouvement ; script bloqué : forme par défaut complète ; en mouvement autorisé : cascade présente (retards échelonnés), exactement vingt pivots, au plus 8 simultanés, arrivée terminée au plus 4,9 s après le chargement même quand la réponse de `/motif/` est retardée de 900 ms (`page.route`)
 
 ### Implémentation de la User Story 2
 
-- [ ] T030 [US2] Compléter `src/scripts/motif.js` : clic délégué qui incrémente `--n` (data-model.md : Cran.n), `pointerenter` en capture (souris seulement, cible = une pièce) qui pose la classe d'indice, `animationend` filtré sur l'animation `ton` qui la retire ; `tests/unit/motif-script.test.ts` reste vert (≤ 1 024 octets)
-- [ ] T031 [US2] Compléter les styles de `src/components/HeroMotif.astro` : transition de 0,9 s du cran sur le `g` (`rotate(calc(var(--n) * var(--a)))`), animation `ton` (opacité seule, 0,5 s), curseur `pointer` avec pointeur précis, arrivée terminée en moins de 5 s, défilement tactile sous `@media (hover: none)` et `@supports (animation-timeline: scroll())`, toute animation et transition sous `prefers-reduced-motion: no-preference` (`contracts/motif-dom.md`)
+- [ ] T030 [US2] Compléter `src/scripts/motif.js` : clic délégué qui incrémente `--n` (data-model.md : Cran.n), `pointerenter` en capture (souris seulement, cible = une pièce) qui pose la classe d'indice (data-model.md : Cran.indice), `animationend` filtré sur l'animation `ton` qui la retire ; `tests/unit/motif-script.test.ts` reste vert (≤ 1 024 octets)
+- [ ] T031 [US2] Compléter les styles de `src/components/HeroMotif.astro` : transition de 0,9 s du cran sur le `g` (`rotate(calc(var(--n) * var(--a)))`, data-model.md : Cran.angle = n × a), animation `ton` (opacité seule, 0,5 s), curseur `pointer` avec pointeur précis, arrivée terminée en moins de 5 s, défilement tactile sous `@media (hover: none)` et `@supports (animation-timeline: scroll())`, toute animation et transition sous `prefers-reduced-motion: no-preference` (`contracts/motif-dom.md`)
 - [ ] T032 [P] [US2] Écrire `scripts/measure-motif-cost.mjs` (Chromium, protocole DevTools, ralentissement CPU ×4) : durée de script, de style, de mise en page et de peinture, nombre de calques, plus longue tâche, par variante ; commande `npm run measure:motif`
-- [ ] T033 [US2] Mesurer les dix variantes (carré 2 sections en premier), consigner les résultats dans `specs/004-visual-identity/revue/cout.md` ; si une variante dépasse les seuils (tâche longue après l'arrivée, INP ≥ 100 ms), la retirer du tirage dans `src/lib/truchet/forms.ts` et le consigner dans `specs/004-visual-identity/spec.md` (hypothèse « Forme différente à chaque affichage »)
-- [ ] T034 [US2] Exécuter `tests/e2e/motif.spec.ts` et `tests/e2e/motif-mouvement.spec.ts` dans Firefox (`E2E_FIREFOX=1`, ou le serveur Playwright MCP en Firefox si l'installation locale manque) et dans WebKit (`E2E_WEBKIT=1`) ; corriger les écarts et consigner les limites restantes dans la déclaration (T050)
+- [ ] T033 [US2] Mesurer les dix variantes (carré 2 sections en premier ; ordinateur et 375 px), consigner les résultats dans `specs/004-visual-identity/revue/cout.md` ; si une variante dépasse les seuils (tâche longue après l'arrivée, INP ≥ 100 ms), passer son champ `retenue` à faux dans `src/lib/truchet/forms.ts` (data-model.md : FormeDef.retenue ; elle n'est plus émise ni tirée, ses tests suivent la liste des formes retenues) et consigner la décision et le nouveau nombre de formes dans `specs/004-visual-identity/spec.md` (hypothèse « Forme différente à chaque affichage », FR-003, SC-006)
+- [ ] T034 [US2] Exécuter `tests/e2e/motif.spec.ts` et `tests/e2e/motif-mouvement.spec.ts` dans Firefox (`E2E_FIREFOX=1`, ou le serveur Playwright MCP en Firefox si l'installation locale manque) et dans WebKit (`E2E_WEBKIT=1`) ; corriger les écarts et consigner les limites restantes dans la déclaration (T050), puis ajouter ces deux exécutions (specs du motif dans Firefox et WebKit, installation avec `npx playwright install --with-deps firefox webkit`) à l'étape de vérification de `.github/workflows/deploy.yml`
 
 **Checkpoint**: US1 et US2 ensemble forment le MVP : accueil fort, mouvement maîtrisé, mesuré, testé dans trois navigateurs.
 
@@ -113,14 +113,14 @@ Projet unique Astro (voir plan.md) : `src/`, `tests/`, `scripts/`, `public/` à 
 ### Tests de la User Story 3 (à écrire d'abord, ils doivent échouer)
 
 - [ ] T035 [P] [US3] Écrire `tests/unit/spaghetti.test.ts` : tuiles de taille 1, 2 ou 3 sans recouvrement et couvrant toute la grille (data-model.md : Spaghetti.x, Spaghetti.y, Spaghetti.n), motif tiré dans la liste prévue (Spaghetti.motif), rotations 0, 90, 180 ou 270 (Spaghetti.rot), déterminisme, aucune couleur en dur, ni texte ni script
-- [ ] T036 [P] [US3] Écrire `tests/e2e/signature.spec.ts` : glyphe de titre sur chaque section ; plaques pour services et projets ; bandeau pleine largeur de teinte distincte ; survol d'une plaque ou d'un lien = couleur ou bordure seulement (aucun déplacement ni agrandissement) ; même soin dans les deux thèmes ; focus visible sur plaque et sur fond d'accent ; aucun débordement horizontal de 320 à 1920 px, avec zoom du texte à 200 % et titre de section très long ; pages secondaires à la même identité sans animation de fond ; textes visibles identiques à ceux de la spec 003 (FR-018)
+- [ ] T036 [P] [US3] Écrire `tests/e2e/signature.spec.ts` : glyphe de titre sur chaque section ; plaques pour services et projets ; bandeau pleine largeur de teinte distincte ; survol d'une plaque ou d'un lien = couleur ou bordure seulement (aucun déplacement ni agrandissement) ; même soin dans les deux thèmes ; focus visible sur plaque et sur fond d'accent ; aucun débordement horizontal de 320 à 1920 px, avec zoom du texte à 200 % et titre de section très long ; pages secondaires à la même identité sans animation de fond ; contraste forcé : frises, vignettes, bandeau d'appel à l'action et glyphes masqués (FR-014) ; impression : toutes les décorations masquées et texte lisible sans fond coloré (FR-028) ; textes visibles identiques à `revue/texte-depart.json` (FR-018, SC-008)
 
 ### Implémentation de la User Story 3
 
 - [ ] T037 [US3] Créer `src/lib/truchet/spaghetti.ts` (port de `banc/04-spaghetti.mjs.txt` : data-model.md : Spaghetti.x, Spaghetti.y, Spaghetti.n, Spaghetti.motif, Spaghetti.rot), sans animation de fond
 - [ ] T038 [US3] Dans `src/lib/motif.ts`, remplacer `renderVignette` par le registre Spaghetti (vignettes 8×4 à graine tirée du titre, frises 16×2), retirer l'ancien générateur (`generateTiles`, `renderMotif`, types associés) et réécrire `tests/unit/motif.test.ts` pour la façade (déterminisme, aucune couleur, poids borné, ni texte ni script)
 - [ ] T039 [US3] Mettre à jour `src/components/Achievements.astro` pour des vignettes Spaghetti (`aria-hidden`, `data-motif`)
-- [ ] T040 [US3] Ajouter dans `src/styles/global.css` le glyphe de titre en masque CSS (couleur par nom, sans hexadécimal, `background-color: var(--accent)`, masqué en `forced-colors: active`), l'alternance de fonds, l'échelle typographique plus marquée et les titres plus affirmés, sans modifier l'ordre ni le contenu des sections (FR-009, FR-012)
+- [ ] T040 [US3] Ajouter dans `src/styles/global.css` le glyphe de titre en masque CSS (couleur par nom, sans hexadécimal, `background-color: var(--accent)`, masqué en `forced-colors: active`), plus `@media print { [data-motif] { display: none } }` et le glyphe masqué à l'impression (FR-028), l'alternance de fonds, l'échelle typographique plus marquée et les titres plus affirmés, sans modifier l'ordre ni le contenu des sections (FR-009, FR-012)
 - [ ] T041 [P] [US3] Passer `src/components/Services.astro` aux plaques : cadre arrondi au rayon des boutons, sans ombre, filet d'accent en tête, en-tête Spaghetti ; survol par couleur ou bordure seulement (FR-007, FR-010)
 - [ ] T042 [P] [US3] Passer `src/components/Projects.astro` aux plaques, sur le même modèle que T041
 - [ ] T043 [P] [US3] Passer `src/components/Highlights.astro` au bandeau pleine largeur de teinte distincte, typographie plus grande que le texte courant (FR-011)
@@ -141,7 +141,7 @@ Projet unique Astro (voir plan.md) : `src/`, `tests/`, `scripts/`, `public/` à 
 ### Implémentation de la User Story 4
 
 - [ ] T047 [P] [US4] Étendre `scripts/check-budget.mjs` : lire `data-source` et `data-formes` dans `dist/index.html`, compter la variante compressée la plus lourde et une requête de plus, échouer si le script en ligne dépasse 1 024 octets ou charge autre chose qu'un fichier du site (`contracts/variantes-endpoint.md`) ; compléter `tests/unit/budget.test.ts`
-- [ ] T048 [US4] Lancer `npm run check` en entier (lint, format, types, tests unitaires, build, contrastes, budget, images, identité, E2E) et corriger jusqu'au vert, sans assouplir un seuil ni supprimer un test
+- [ ] T048 [US4] Lancer `npm run check` en entier (lint, format, types, tests unitaires, build, contrastes, budget, images, identité, E2E) et corriger jusqu'au vert, sans assouplir un seuil ni supprimer un test, et comparer le texte visible des quatre pages à `specs/004-visual-identity/revue/texte-depart.json` (0 différence)
 - [ ] T049 [US4] Lancer `npm run lhci` : Lighthouse ≥ 95 sur les quatre catégories, LCP < 1,5 s, CLS = 0, poids ≤ 150 000 octets ; corriger (repli de police, délai de substitution, poids)
 - [ ] T050 [P] [US4] Mettre à jour `src/content/declaration.yaml` : poids et requêtes mesurés, mouvement (arrivée de moins de 5 s, mouvement seulement sur geste, coupé en mouvement réduit), script de 1 Ko, coût par variante (T033), limites connues (continuité du Spaghetti, pièces cliquables décoratives sans équivalent clavier : WCAG 2.1.1, RGAA 7.1 et 7.3, WebKit)
 - [ ] T051 [P] [US4] Mettre à jour `README.md` : identité, dix variantes et point d'accès, script du motif et ses garde-fous, tests Firefox et WebKit (`E2E_FIREFOX`, `E2E_WEBKIT`), commande de mesure du coût (FR-021)
@@ -212,10 +212,10 @@ US3, après T038 :
 
 | Exigence | Tâches |
 |---|---|
-| FR-001 | T025 |
+| FR-001 | T016, T024, T025 |
 | FR-002, FR-006 | T024, T031, T029 |
 | FR-003 | T017, T020, T022, T014 |
-| FR-004 | T031, T029 |
+| FR-004 | T031, T029, T032, T033 |
 | FR-005 | T023, T024, T031, T029 |
 | FR-007 | T041, T042, T036 |
 | FR-008 | T031, T029 |
@@ -233,12 +233,13 @@ US3, après T038 :
 | FR-023 | T018, T019, T020, T037, T038 |
 | FR-024, FR-025 | T030, T031, T029 |
 | FR-026, FR-027 | T019, T014 |
+| FR-028 | T036, T040 |
 | SC-001, SC-002 | T001, T002, T054 |
 | SC-003 | T029 |
 | SC-004 | T047, T049 |
 | SC-005 | T016, T036, T053 |
 | SC-006 | T014, T016 |
 | SC-007 | T036 |
-| SC-008 | T016, T036, T048 |
+| SC-008 | T002, T016, T036, T048 |
 | SC-009 | T029 |
 | SC-010 | T014 |

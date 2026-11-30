@@ -23,6 +23,7 @@ Aucune clarification n'est restée ouverte en entrée du plan. Cette recherche c
 - **Décision** : `src/pages/motif/[forme].html.ts` (point d'accès statique) émet `/motif/<id>.html` pour les dix formes ; l'accueil embarque seulement la variante par défaut (hexagone 2 sections, `h2`). Les polygones de découpe (4 classes) sont dans le CSS global.
 - **Raison** : les dix formes pèsent 876 Ko bruts et 48 Ko compressés ; les embarquer toutes ferait analyser 876 Ko par visite pour n'en montrer qu'un dixième. Une variante isolée pèse de 57 à 154 Ko bruts et de 4 à 7 Ko compressés.
 - **Écarté** : dix `<template>` dans la page (poids et analyse HTML) ; du JSON reconstruit par script (plus de code, plus d'octets de script) ; un tirage au build seul (ne change pas à chaque affichage).
+- **Formes retenues** : seules les formes dont le champ `retenue` est vrai sont émises et tirées ; la mesure du coût (D18) peut en écarter une.
 - **À vérifier au premier build** : le nom `[forme].html.ts` produit bien `dist/motif/h2.html` malgré `trailingSlash: 'always'` (le précédent `llms.txt.ts` produit `llms.txt`).
 
 ## D4 — Tirage et substitution par un script en ligne placé juste après le motif
@@ -33,6 +34,7 @@ Aucune clarification n'est restée ouverte en entrée du plan. Cette recherche c
   3. remplace le contenu du motif, retire `data-etat` (l'arrivée démarre alors), ou retire `data-etat` sans rien remplacer si le chargement échoue (la forme par défaut joue son arrivée à ce moment).
 - **Raison** : un script classique en ligne s'exécute pendant l'analyse, avant la première image : pas de clignotement. Le conteneur a un `aspect-ratio` fixe : aucun décalage (CLS = 0). Le délai de 1 s protège le LCP (< 1,5 s) sur un réseau lent.
 - **Conséquence** : l'animation d'arrivée est écrite sous `.motif:not([data-etat='attente'])`, donc elle démarre quand l'attribut disparaît.
+- **Budget de temps (FR-006)** : attente de la variante 1 s au plus, plus arrivée 3,9 s au plus (cascade 1,04 s ; vingt pivots aux départs `0,8 s + k × 0,115 s`, durée 0,9 s) : 4,9 s au plus après le chargement. Au plus 8 pivots simultanés.
 - **Écarté** : script de module ou différé (affiche d'abord la forme par défaut puis la remplace, avec arrivée jouée deux fois) ; `<script>` traité par Astro (fichier séparé, requête de plus, exécution différée).
 
 ## D5 — Script : source lisible, livraison minifiée, 1 Ko au plus
@@ -105,11 +107,11 @@ Aucune clarification n'est restée ouverte en entrée du plan. Cette recherche c
 ## D17 — Tests : forcer la forme sans code de test en production
 
 - **Décision** : les tests E2E remplacent `Math.random` avec `page.addInitScript` pour imposer chaque forme, sans paramètre d'URL ni code ajouté au site. Matrice : dix formes × deux thèmes (axe, débordement horizontal de 320 à 1920 px, contraste, focus) ; mouvement réduit (aucune animation, `document.getAnimations()` vide, aucun effet du survol ni du clic) ; survol (position et angle inchangés, ton qui revient) ; clic (cran exact, cumul, tour complet) ; contraste forcé (motif masqué) ; script bloqué (forme par défaut complète).
-- **Navigateurs** : Chromium dans la chaîne (mobile et ordinateur) ; Firefox et WebKit derrière `E2E_FIREFOX` et `E2E_WEBKIT` (navigateurs à installer à part), avec un script `npm` dédié. Firefox via le serveur Playwright MCP si l'installation locale manque.
+- **Navigateurs** : Chromium dans la chaîne (mobile et ordinateur) ; Firefox et WebKit derrière `E2E_FIREFOX` et `E2E_WEBKIT` (navigateurs à installer à part), avec un script `npm` dédié, et exécutés aussi dans l'intégration continue (`.github/workflows/deploy.yml`) pour les specs du motif, afin que l'exigence « Chromium, Firefox et WebKit » soit une barrière automatique. Firefox via le serveur Playwright MCP si l'installation locale manque.
 
 ## D18 — Mesure du coût du mouvement, par variante
 
-- **Décision** : un script de mesure (Chromium, protocole DevTools) relève, par variante : durée de script, de calcul de style, de mise en page, de peinture pendant l'arrivée, nombre de calques, mémoire du DOM, et la plus longue tâche. Seuils : TBT inchangé (≤ 200 ms au Lighthouse existant), INP < 100 ms au clic, aucune tâche longue (> 50 ms) après l'arrivée. La plus lourde (`c2`, 384 pièces) est mesurée en premier, avec un ralentissement CPU ×4. Les résultats sont consignés dans la déclaration de sobriété.
+- **Décision** : un script de mesure (Chromium, protocole DevTools) relève, par variante : durée de script, de calcul de style, de mise en page, de peinture pendant l'arrivée, nombre de calques, mémoire du DOM, et la plus longue tâche. Seuils : TBT inchangé (≤ 200 ms au Lighthouse existant), INP < 100 ms au clic, aucune tâche longue (> 50 ms) après l'arrivée. La plus lourde (`c2`, 384 pièces) est mesurée en premier, avec un ralentissement CPU ×4, sur ordinateur et à 375 px (bande recadrée). Les résultats sont consignés dans la déclaration de sobriété.
 - **Raison** : le coût n'a pas été mesuré au banc, volontairement, avant le choix des formes ; il l'est ici sur les combinaisons retenues.
 
 ## D19 — Image de partage, icône et couleur d'interface
@@ -122,4 +124,14 @@ Aucune clarification n'est restée ouverte en entrée du plan. Cette recherche c
 
 ## D21 — Note de départ avant tout changement (SC-001)
 
-- **Décision** : avant la première modification visuelle, cinq relecteurs indépendants (agents, faute de relecteurs humains) notent le site actuel avec le protocole de SC-001, sur captures claires et sombres de l'accueil ; le protocole et les notes sont consignés dans `specs/004-visual-identity/revue/`. La même relecture est refaite à la fin.
+- **Décision** : avant la première modification visuelle, cinq relecteurs indépendants (agents, faute de relecteurs humains) notent le site actuel avec le protocole de SC-001, sur captures claires et sombres de l'accueil ; le protocole et les notes sont consignés dans `specs/004-visual-identity/revue/`. La même relecture est refaite à la fin. Le texte visible des quatre pages est enregistré au même moment (`revue/texte-depart.json`) : c'est la base de comparaison de FR-018 et SC-008. Les relecteurs notent la composition et l'identité sur captures fixes (ils ne jugent pas le mouvement).
+
+## D22 — Bande mobile : recadrer, jamais déformer
+
+- **Décision** : sous 48 rem, `.motif` est une bande de 3,5 rem de haut (`overflow: hidden`) qui contient la figure à rapport 3:2 et pleine largeur, centrée verticalement. Les pièces, positionnées en pourcentage du cadre, gardent leurs proportions.
+- **Raison** : forcer une hauteur de 3,5 rem sur le cadre lui-même écraserait les pièces. La bande garde l'essentiel du texte près du haut de page, comme aujourd'hui.
+- **Coût** : des pièces hors de la bande restent animées ; le coût est mesuré à 375 px (D18).
+
+## D23 — Impression
+
+- **Décision** : `@media print { [data-motif] { display: none } }` dans `global.css` (toute décoration porte `data-motif`) et le glyphe de titre est masqué de la même façon (FR-028).

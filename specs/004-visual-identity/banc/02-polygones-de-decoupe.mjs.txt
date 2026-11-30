@@ -1,0 +1,9 @@
+// ---- polygones de découpe (pour que le survol ne touche que la tuile visée)
+function clips(){ const infl=1.03, out=[];
+  const poly=(kind,up,h,cls)=>{ const g=geo(kind,1,up); const pts=g.V.map(([x,y])=>`${f(50+x*infl/h*50)}% ${f(50+y*infl/h*50)}%`).join(',');
+    out.push(`.${cls}{clip-path:polygon(${pts})}`); };
+  poly('carre',true,.5,'k-carre'); poly('hexa',true,1,'k-hexa'); poly('tri',true,1,'k-up'); poly('tri',false,1,'k-down'); return out.join('\n'); }
+
+const T={clair:{fond:'#f2f5f1',surface:'#ffffff',texte:'#10201c',doux:'#4a5a54',accent:'#0b6e5d',bord:'#d9e2dc',bordForte:'#6a7b74',m2:'#d6e6de'},
+ sombre:{fond:'#0a1512',surface:'#101d19',texte:'#e8f0ec',doux:'#9fb2aa',accent:'#4fd1b0',bord:'#1d2e28',bordForte:'#6f8a80',m2:'#13261f'}};
+const vars=(t)=>`--fond:${t.fond};--surface:${t.surface};--texte:${t.texte};--doux:${t.doux};--accent:${t.accent};--bord:${t.bord};--bord-forte:${t.bordForte};--m2:${t.m2};`;

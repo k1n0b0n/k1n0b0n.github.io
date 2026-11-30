@@ -1,0 +1,145 @@
+
+
+// ---- formes : grille « ×2 » figée (nombre de colonnes déjà doublé)
+const FORMES=[
+ {id:'c2',nom:'Carré, 2 sections',kind:'carre',m:2,cols:24},
+ {id:'c3',nom:'Carré, 3 sections',kind:'carre',m:3,cols:18},
+ {id:'c4',nom:'Carré, 4 sections',kind:'carre',m:4,cols:14},
+ {id:'h1',nom:'Hexagone, 1 section',kind:'hexa',m:1,cols:16},
+ {id:'h2',nom:'Hexagone, 2 sections',kind:'hexa',m:2,cols:14},
+ {id:'h3',nom:'Hexagone, 3 sections',kind:'hexa',m:3,cols:11},
+ {id:'h4',nom:'Hexagone, 4 sections',kind:'hexa',m:4,cols:9},
+ {id:'t2',nom:'Triangle, 2 sections',kind:'tri',m:2,cols:12},
+ {id:'t4',nom:'Triangle, 4 sections',kind:'tri',m:4,cols:8},
+ {id:'t6',nom:'Triangle, 6 sections',kind:'tri',m:6,cols:6},
+];
+const NB={carre:4,hexa:6,tri:3};
+// rotations autorisées : un nombre pair de points par côté garde les tons raccordés à chaque pas ; un nombre impair les inverse à chaque pas (seuls les doubles pas restent valides)
+function rotInfo(fm){ const n=NB[fm.kind]; if(fm.kind==='tri') return {step:120,tours:3}; const step=fm.m%2===0?360/n:720/n; return {step,tours:360/step}; }
+const catalan=(fm)=>CAT[NB[fm.kind]*fm.m/2];
+
+// tirage libre ; toute tuile identique à elle-même sous toutes les rotations autorisées est remplacée au build par une tuile qui change
+function build(fm,seed=20261128){
+  const {kind,m}=fm, h=kind==='carre'?0.5:1, {step:a,tours}=rotInfo(fm), r=mulberry32(seed), cols=fm.cols, k=m<=2?0.42:0.38;
+  let W,H,list=[];
+  if(kind==='carre'){ W=cols; H=W*2/3; for(let j=0;j<H;j++)for(let i=0;i<W;i++) list.push({i,j,cx:i+.5,cy:j+.5,up:true}); }
+  else { W=cols*S3; H=W/1.5;
+    if(kind==='hexa'){ for(let j=-1;j<H/1.5+2;j++)for(let i=-1;i<cols+2;i++){ const cx=i*S3+(((j%2)+2)%2?S3/2:0), cy=1.5*j; if(cx+S3/2>0&&cx-S3/2<W&&cy+1>0&&cy-1<H) list.push({i,j,cx,cy,up:true}); } }
+    else { for(let j=-1;j<H/1.5+2;j++)for(let i=-2;i<cols*2+3;i++){ const up=(((i+j)%2)+2)%2===0, cx=i*S3/2, y0=1.5*j, cy=up?y0+1:y0+.5; if(cx+1>0&&cx-1<W&&cy+1>0&&cy-1<H) list.push({i,j,cx,cy,up}); } } }
+  const g0=geo(kind,m,true), N=g0.N, pasRot=N*a/360;
+  const rotMt=(mt,s)=>{const o=new Array(N);for(let i=0;i<N;i++)o[(i+s)%N]=(mt[i]+s)%N;return o;};
+  const vivante=(mt)=>{const k0=mt.join(',');for(let j=1;j<tours;j++) if(rotMt(mt,(pasRot*j)%N).join(',')!==k0) return true; return false;};
+  const rp=mulberry32(seed^0x7f4a7c15), ra=mulberry32(seed^0x51ed270b);
+  const tireVivante=()=>{ for(let t=0;t<1000;t++){ const mt=randomMatching(N,ra); if(vivante(mt)) return mt; } return randomMatching(N,ra); };
+  const rr=mulberry32(seed^0x9e3779b9);
+  const visibles=list.map((t,idx)=>idx).filter(idx=>{const t=list[idx]; return t.cx>0&&t.cx<W&&t.cy>0&&t.cy<H;});
+  const nv=Math.max(8,Math.min(90,Math.round(visibles.length*0.16)));
+  const vset=[]; while(vset.length<Math.min(nv,visibles.length)){ const t=visibles[Math.floor(rr()*visibles.length)]; if(!vset.includes(t)) vset.push(t); }
+  const pas=Math.min(.14,2.6/nv); let remplacees=0;
+  const html=list.map((t,idx)=>{ const g=geo(kind,m,t.up); let mt=randomMatching(N,rp);
+    if(!vivante(mt)){ remplacees++; mt=tireVivante(); }
+    const c0=(kind==='carre'&&m%2===1)?(((t.i+t.j)%2)+2)%2:0;
+    const d=faces(g,mt,m,c0,k).filter(x=>x.couleur===1).map(x=>x.d).join('');
+    const q=vset.indexOf(idx), cls=['t','k-'+(kind==='tri'?(t.up?'up':'down'):kind)]; if(q>=0) cls.push('v');
+    const lp=q<0&&r()<.35; if(lp) cls.push('lp');
+    const st=[`left:${f((t.cx-h)/W*100)}%`,`top:${f((t.cy-h)/H*100)}%`,`--d:${Math.max(0,Math.round((t.cx+t.cy)/(W+H)*20))}`,`--s:${Math.floor(r()*280)}`,`--len:${140+Math.floor(r()*120)}`,`--sens:${r()<.5?-1:1}`];
+    if(q>=0) st.push(`--w:${(1.0+q*pas).toFixed(2)}s`,`--r:${a}deg`);
+    if(lp) st.push(`--p:${(6+r()*4).toFixed(1)}s`,`--ld:${(r()*8).toFixed(1)}s`);
+    return `<span class="${cls.join(' ')}" style="${st.join(';')}"><svg viewBox="${-h} ${-h} ${2*h} ${2*h}" aria-hidden="true" focusable="false"><g><path d="${d}"/></g></svg></span>`; }).join('');
+  const nom=`${fm.nom} · ${tours} rotations de ${a}°`;
+  return {n:list.length,html:`<figure class="fig" data-key="${fm.id}" data-n="${list.length}" data-repl="${remplacees}" hidden><figcaption>${nom}</figcaption><div class="mot" style="aspect-ratio:${f(W)}/${f(H)};--bw:${f(2*h/W*100)}%;--bh:${f(2*h/H*100)}%;--a:${a}deg"><div class="base"></div>${html}</div></figure>`}; }
+
+mkdirSync(new URL('./frag6/',import.meta.url),{recursive:true});
+const stats=[];
+for(const fm of FORMES){ const b=build(fm); writeFileSync(new URL(`./frag6/${fm.id}.html`,import.meta.url),b.html); stats.push(`${fm.id}:${b.n}t/${(b.html.length/1024).toFixed(0)}Ko`); }
+
+const css=`
+:root{${vars(T.clair)}--ease:cubic-bezier(.22,1,.36,1)}
+@media(prefers-color-scheme:dark){:root{${vars(T.sombre)}}}
+:root[data-theme=dark]{${vars(T.sombre)}}:root[data-theme=light]{${vars(T.clair)}}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:1rem/1.5 system-ui,sans-serif}
+.panneau{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--bord-forte);padding:.6rem 1rem;display:grid;gap:.45rem;font-size:.88rem}
+.panneau .l{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:center}.panneau b{min-width:6.5rem}
+.panneau label{cursor:pointer;white-space:nowrap}
+button{font:inherit;padding:.3rem .8rem;border:1px solid var(--bord-forte);background:var(--fond);color:var(--texte);border-radius:.4rem;cursor:pointer}
+.c{max-width:60rem;margin:1.5rem auto 2rem;padding:0 1.25rem}
+.lab[data-vue=toutes] .c{max-width:88rem}
+.g{display:grid;gap:2.25rem 1.75rem}.lab[data-vue=toutes] .g{grid-template-columns:repeat(auto-fit,minmax(min(100%,34rem),1fr))}
+.fig{margin:0}.fig figcaption{font-size:.95rem;font-weight:600;margin:0 0 .6rem}
+.lab:not([data-vue=toutes]) .fig figcaption{font-weight:400;color:var(--doux);font-size:.9rem}
+.mot{position:relative;overflow:hidden;border-radius:.5rem;background:var(--m2);outline:1px solid var(--bord-forte);outline-offset:8px}
+.base{position:absolute;inset:0;background:var(--m2)}
+.t{position:absolute;width:var(--bw);height:var(--bh)}
+.t svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(var(--r,0deg))}
+.t g{transform:rotate(calc(var(--n,0)*var(--a)));transition:transform .9s var(--ease)}
+.t path{fill:var(--accent);stroke:var(--accent);stroke-width:1.2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+${clips()}
+@keyframes pose{from{opacity:0;transform:scale(.5)}}
+@keyframes pivote{from{transform:rotate(0deg)}}
+@keyframes indice{35%{transform:rotate(calc(var(--a)*var(--k,.15)))}}
+@keyframes ton{35%{opacity:var(--o,.5)}}
+@keyframes defile{to{transform:rotate(calc(var(--r,0deg) + var(--sens)*var(--a)))}}
+@keyframes boucle{0%,40%{transform:rotate(var(--r,0deg))}50%,90%{transform:rotate(calc(var(--r,0deg) + var(--a)))}100%{transform:rotate(var(--r,0deg))}}
+/* « réduire les animations » coupe tout : ni arrivée, ni indice, ni clic, ni défilement (état final immobile) */
+.lab.calme .t g{transition:none}
+@media(prefers-reduced-motion:reduce){.t g{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+ .lab[data-arrivee=on]:not(.calme) .t{animation:pose .48s var(--ease) backwards;animation-delay:calc(var(--d)*28ms)}
+ .lab[data-arrivee=on]:not(.calme) .v svg{animation:pivote .9s var(--ease) backwards;animation-delay:var(--w)}
+ .lab[data-clic=on]:not(.calme) .t{cursor:pointer}
+ .lab[data-demo=on]:not(.calme) .lp svg{animation:boucle var(--p) var(--ease) var(--ld) infinite}
+}
+@media(prefers-reduced-motion:no-preference){
+ .lab[data-hover=on]:not(.calme) .t.i path{animation:indice .5s ease-in-out}
+ .lab[data-indice=osc3]{--k:.05}
+ .lab[data-indice=ton][data-hover=on]:not(.calme) .t.i path{animation:ton .5s ease-in-out}
+ .lab[data-indice=tonrot][data-hover=on]:not(.calme) .t.i path{--k:.05;--o:.6;animation:indice .5s ease-in-out,ton .5s ease-in-out}
+}
+@supports (animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){
+ .lab[data-scroll=on]:not(.calme) .t svg{animation:defile linear forwards;animation-timeline:scroll(root);animation-range:calc(var(--s)*1px) calc(var(--s)*1px + var(--len)*1px)}
+ .lab[data-scroll=on]:not(.calme) .v svg{animation:pivote .9s var(--ease) backwards,defile linear forwards;animation-delay:var(--w),0s;animation-timeline:auto,scroll(root);animation-range:normal,calc(var(--s)*1px) calc(var(--s)*1px + var(--len)*1px)}
+}}
+.note{margin:0 0 1rem;color:var(--doux)}.rem{margin-top:1rem;color:var(--doux);font-size:.9rem}.bloc{height:80vh;margin-top:2rem;border-top:1px solid var(--bord);padding-top:1rem;color:var(--doux)}
+`;
+
+const radios=(name,items,def)=>items.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}"${v===def?' checked':''}> ${l}</label>`).join('');
+const infos=Object.fromEntries(FORMES.map(fm=>{const {step,tours}=rotInfo(fm);return [fm.id,`${catalan(fm).toLocaleString('fr-FR')} tuiles possibles, ${tours} rotations de ${step}° ${fm.m%2&&fm.kind!=='tri'?`(avec un nombre impair de sections, un pas de ${step/2}° inverserait les tons : seuls les doubles pas sont valides)`:'(tous les pas gardent les tons raccordés)'}.`];}));
+const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banc d’essai : clic, survol et défilement (grille ×2)</title><style>${css}</style></head><body><div class="lab" id="lab" data-vue="une" data-arrivee="on" data-clic="on" data-hover="on" data-scroll="off" data-demo="off">
+<div class="panneau">
+<div class="l"><b>Vue</b>${radios('v',[['une','Une forme'],['toutes','Toutes les formes côte à côte']],'une')}</div>
+<div class="l"><b>Forme</b>${radios('f',FORMES.map(x=>[x.id,x.nom]),'h2')}</div>
+<div class="l"><b>Mouvement</b>${radios('t',[['auto','Selon l’appareil (recommandé)'],['souris','Souris : indice au survol, clic'],['tactile','Tactile : clic et défilement'],['demo','Démo continue (banc d’essai seulement)'],['rien','Aucun (5 s puis immobile)']],'auto')}</div>
+<div class="l"><b>Indice au survol</b>${radios('i',[['osc9','Oscillation 9°'],['osc3','Oscillation 3°'],['ton','Changement de ton'],['tonrot','Ton + oscillation 3°']],'ton')}</div>
+<div class="l"><label><input type="checkbox" id="calme"> Simuler « réduire les animations » (tout est coupé : état final, immobile)</label><button id="rejouer">Rejouer l’arrivée</button><button id="theme">Clair / sombre</button></div></div>
+<div class="c"><p class="note" id="note"></p><div class="g"></div>
+<p class="rem">Souris : le survol fait osciller la tuile de quelques degrés (elle revient seule, rien ne reste) pour suggérer qu’on peut cliquer ; chaque clic la fait tourner d’un cran et elle reste là. Tactile : chaque appui fait tourner la tuile d’un cran, et le défilement fait pivoter les tuiles par vagues. Tirage libre ; les tuiles qui gardent le même dessin à toute rotation sont remplacées par des tuiles qui changent.</p>
+<div class="bloc">Zone de défilement : en mode tactile, les tuiles pivotent pendant les 500 premiers pixels.</div><div class="bloc">Fin de page.</div></div></div>
+<script>
+const lab=document.getElementById('lab'),infos=${JSON.stringify(infos)},FORMES=${JSON.stringify(FORMES.map(x=>x.id))};
+const hov=matchMedia('(hover:hover)').matches,val=n=>document.querySelector('[name='+n+']:checked').value;
+const reduit=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||lab.classList.contains('calme');
+async function charge(f){ if(document.querySelector('.fig[data-key="'+f+'"]')) return; const rep=await fetch('frag6/'+f+'.html'); document.querySelector('.g').insertAdjacentHTML('beforeend',await rep.text()); }
+async function etat(){const f=val('f'),v=val('v'),t=val('t'),voulues=v==='toutes'?FORMES:[f];
+ document.getElementById('note').textContent='Chargement…';
+ await Promise.all(voulues.map(charge));
+ document.querySelectorAll('.fig').forEach(x=>x.hidden=!voulues.includes(x.dataset.key));
+ const souris=t==='souris'||t==='demo'||(t==='auto'&&hov), tactile=t==='tactile'||(t==='auto'&&!hov);
+ lab.dataset.vue=v;lab.dataset.indice=val('i');lab.dataset.clic=(souris||tactile)&&t!=='demo'?'on':'off';lab.dataset.hover=souris&&t!=='demo'?'on':'off';lab.dataset.scroll=tactile?'on':'off';lab.dataset.demo=t==='demo'?'on':'off';
+ const vis=[...document.querySelectorAll('.fig:not([hidden])')],n=vis.reduce((a,x)=>a+ +x.dataset.n,0),d=vis.reduce((a,x)=>a+ +x.dataset.repl,0);
+ document.getElementById('note').textContent=(v==='une'?infos[f]+' ':'')+n+' tuiles, dont '+d+' ('+Math.round(100*d/n)+' %) remplacées parce qu’elles gardaient le même dessin à toute rotation autorisée.';}
+function rejoue(){document.querySelectorAll('.fig:not([hidden]) .mot').forEach(m=>{m.querySelectorAll('.t').forEach(t=>t.style.removeProperty('--n'));m.replaceWith(m.cloneNode(true));});}
+/* le script du site : chaque clic fait avancer la tuile d'un cran (compteur --n lu par le CSS) ; l'entrée de la souris joue l'indice jusqu'au bout */
+const pas=t=>t.style.setProperty('--n',(+t.style.getPropertyValue('--n')||0)+1);
+const g=document.querySelector('.g');
+g.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&e.target.classList&&e.target.classList.contains('t')) e.target.classList.add('i'); },true);
+g.addEventListener('animationend',e=>{ const t=e.target.closest&&e.target.closest('.t'); if(t) t.classList.remove('i'); });
+g.addEventListener('click',e=>{ if(lab.dataset.clic!=='on'||reduit()) return; const t=e.target.closest('.t'); if(t) pas(t); });
+document.querySelectorAll('input[name]').forEach(i=>i.addEventListener('change',async()=>{await etat();rejoue();}));
+document.getElementById('rejouer').onclick=rejoue;
+document.getElementById('calme').onchange=e=>lab.classList.toggle('calme',e.target.checked);
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark')?'light':'dark'};
+for(const kv of location.hash.slice(1).split(',')){const [k,v]=kv.split('=');if(k.length===1&&'fvti'.includes(k)&&v){const i=document.querySelector('[name='+k+'][value="'+v+'"]');if(i)i.checked=true;}else if(k==='calme')lab.classList.add('calme');else if(k==='dark')document.documentElement.dataset.theme='dark';}
+etat();
+</script></body></html>`;
+writeFileSync(new URL('./anim6.html',import.meta.url),html);
+console.log('ok',stats.join(' '));

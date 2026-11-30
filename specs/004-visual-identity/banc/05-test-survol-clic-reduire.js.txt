@@ -1,0 +1,44 @@
+async function essai(nav, br, base) {
+  const out = [];
+  const suivreJs = ([i, ms]) => new Promise(res => { const t = [...document.querySelectorAll('.fig:not([hidden]) .t')][i]; const p = t.querySelector('path'), g = t.querySelector('g'); const r = [], t0 = performance.now(); const A = e => { const m = e.getCTM(); return Math.atan2(m.b, m.a) * 180 / Math.PI; }; const f = () => { r.push([Math.round(performance.now() - t0), +A(p).toFixed(1), +A(g).toFixed(1)]); if (performance.now() - t0 < ms) requestAnimationFrame(f); else res(r); }; f(); });
+  const infoJs = () => { const ts = [...document.querySelectorAll('.fig:not([hidden]) .t')]; const m = document.querySelector('.fig:not([hidden]) .mot').getBoundingClientRect(); const cx = m.x + m.width / 2, cy = m.y + m.height / 2; let best = 0, bd = 1e9; ts.forEach((t, i) => { const r = t.getBoundingClientRect(); const d = Math.hypot(r.x + r.width / 2 - cx, r.y + r.height / 2 - cy); if (d < bd) { bd = d; best = i; } }); const r = ts[best].getBoundingClientRect(); return { idx: best, cx: r.x + r.width / 2, cy: r.y + r.height / 2, a: getComputedStyle(document.querySelector('.fig:not([hidden]) .mot')).getPropertyValue('--a') }; };
+  const resume = (nom, s) => { const hint = s.map(([t, p, g]) => { let d = p - g; d = ((d + 540) % 360) - 180; return d; }); const pic = Math.max(...hint.map(Math.abs)); const gmax = Math.max(...s.map(x => Math.abs(((x[2] + 540) % 360) - 180))); const fin = hint[hint.length - 1]; let saut = 0; for (let i = 1; i < hint.length; i++) saut = Math.max(saut, Math.abs(hint[i] - hint[i - 1])); out.push(`${nom}: indice max ${pic.toFixed(1)}°, final ${fin.toFixed(1)}°, cran (g) max ${gmax.toFixed(1)}°, plus grand saut entre deux images ${saut.toFixed(1)}°`); };
+  const ctx = await br.newContext({ viewport: { width: 1300, height: 900 } });
+  const pg = await ctx.newPage();
+  await pg.goto(base + '#f=h2,t=souris');
+  await pg.waitForSelector('.fig:not([hidden]) .t');
+  await pg.waitForTimeout(5500);
+  const inf = await pg.evaluate(infoJs);
+  out.push(`${nav} h2 tuile ${inf.idx} (--a ${inf.a})`);
+  await pg.mouse.move(5, 5); await pg.waitForTimeout(400);
+  // A. survol, la souris reste
+  let p = pg.evaluate(suivreJs, [inf.idx, 1000]); await pg.waitForTimeout(60); await pg.mouse.move(inf.cx, inf.cy, { steps: 2 }); resume('A survol, souris immobile 1 s', await p);
+  // B. sortie à ~150 ms
+  await pg.mouse.move(5, 5); await pg.waitForTimeout(600);
+  p = pg.evaluate(suivreJs, [inf.idx, 700]); await pg.waitForTimeout(60); await pg.mouse.move(inf.cx, inf.cy); await pg.waitForTimeout(150); await pg.mouse.move(5, 5); resume('B survol puis sortie à 150 ms', await p);
+  // C. nouveau survol : l'indice rejoue
+  await pg.waitForTimeout(500);
+  p = pg.evaluate(suivreJs, [inf.idx, 800]); await pg.waitForTimeout(60); await pg.mouse.move(inf.cx, inf.cy); resume('C nouveau survol', await p);
+  // D. clic, souris dessus
+  await pg.waitForTimeout(300);
+  p = pg.evaluate(suivreJs, [inf.idx, 1400]); await pg.waitForTimeout(60); await pg.mouse.click(inf.cx, inf.cy); resume('D clic (souris dessus)', await p);
+  await pg.mouse.move(5, 5);
+  // E. tactile : le survol ne fait rien, le clic fait un cran
+  await pg.goto('about:blank'); await pg.goto(base + '#f=h2,t=tactile'); await pg.waitForSelector('.fig:not([hidden]) .t'); await pg.waitForTimeout(5500);
+  const i2 = await pg.evaluate(infoJs); await pg.mouse.move(5, 5); await pg.waitForTimeout(300);
+  p = pg.evaluate(suivreJs, [i2.idx, 800]); await pg.waitForTimeout(60); await pg.mouse.move(i2.cx, i2.cy); resume('E mode tactile, survol', await p);
+  p = pg.evaluate(suivreJs, [i2.idx, 1400]); await pg.waitForTimeout(60); await pg.mouse.click(i2.cx, i2.cy); resume('E mode tactile, clic', await p);
+  await ctx.close();
+  // F. « réduire les animations » du navigateur
+  const rc = await br.newContext({ viewport: { width: 1300, height: 900 }, reducedMotion: 'reduce' });
+  const rp = await rc.newPage();
+  await rp.goto(base + '#f=h2,t=souris'); await rp.waitForSelector('.fig:not([hidden]) .t'); await rp.waitForTimeout(150);
+  const arr = await rp.evaluate(() => { const ts = [...document.querySelectorAll('.fig:not([hidden]) .t')]; return { anims: document.getAnimations().length, opaques: ts.filter(t => getComputedStyle(t).opacity === '1').length, n: ts.length }; });
+  out.push(`F réduire : après 150 ms, ${arr.anims} animation(s) en cours, ${arr.opaques}/${arr.n} tuiles déjà visibles`);
+  const i3 = await rp.evaluate(infoJs);
+  p = rp.evaluate(suivreJs, [i3.idx, 800]); await rp.waitForTimeout(60); await rp.mouse.move(i3.cx, i3.cy); resume('F réduire, survol', await p);
+  p = rp.evaluate(suivreJs, [i3.idx, 1200]); await rp.waitForTimeout(60); await rp.mouse.click(i3.cx, i3.cy); resume('F réduire, clic', await rp.evaluate(() => 0).then(() => p));
+  await rc.close();
+  return out.join('\n');
+}
+export { essai };

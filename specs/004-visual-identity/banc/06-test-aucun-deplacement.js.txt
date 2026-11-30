@@ -1,0 +1,20 @@
+const essai8 = async (nav, br, base) => {
+  const out = [];
+  const ctx = await br.newContext({ viewport: { width: 1300, height: 900 } });
+  const pg = await ctx.newPage();
+  await pg.goto(base + '#f=h2,t=souris');
+  await pg.waitForSelector('.fig:not([hidden]) .t');
+  await pg.waitForTimeout(5500);
+  const inf = await pg.evaluate(() => { const ts = [...document.querySelectorAll('.fig:not([hidden]) .t')]; const m = document.querySelector('.fig:not([hidden]) .mot').getBoundingClientRect(); const cx = m.x + m.width / 2, cy = m.y + m.height / 2; let best = 0, bd = 1e9; ts.forEach((t, i) => { const r = t.getBoundingClientRect(); const d = Math.hypot(r.x + r.width / 2 - cx, r.y + r.height / 2 - cy); if (d < bd) { bd = d; best = i; } }); const r = ts[best].getBoundingClientRect(); return { idx: best, cx: r.x + r.width / 2, cy: r.y + r.height / 2 }; });
+  await pg.mouse.move(5, 5); await pg.waitForTimeout(400);
+  const suivi = (ms) => pg.evaluate(([i, ms]) => new Promise(res => { const t = [...document.querySelectorAll('.fig:not([hidden]) .t')][i]; const p = t.querySelector('path'), g = t.querySelector('g'), s = t.querySelector('svg'); const r = [], t0 = performance.now(); const f = () => { const m = p.getCTM(), tr = t.getBoundingClientRect(), pb = p.getBoundingClientRect(), sb = s.getBoundingClientRect(); r.push({ t: Math.round(performance.now() - t0), e: +m.e.toFixed(2), f: +m.f.toFixed(2), tx: +tr.x.toFixed(2), ty: +tr.y.toFixed(2), sx: +sb.x.toFixed(2), sy: +sb.y.toFixed(2), px: +(pb.x + pb.width / 2).toFixed(2), py: +(pb.y + pb.height / 2).toFixed(2), origin: getComputedStyle(p).transformOrigin, box: getComputedStyle(p).transformBox, tr: getComputedStyle(p).transform }); if (performance.now() - t0 < ms) requestAnimationFrame(f); else res(r); }; f(); }), [inf.idx, ms]);
+  const p = suivi(700); await pg.waitForTimeout(60); await pg.mouse.move(inf.cx, inf.cy, { steps: 2 }); const s = await p;
+  const pic = s.reduce((a, b) => Math.abs(parseFloat((b.tr.split(',')[1] || '0'))) > Math.abs(parseFloat((a.tr.split(',')[1] || '0'))) ? b : a);
+  const plage = k => { const v = s.map(x => x[k]); return `${Math.min(...v)}..${Math.max(...v)}`; };
+  out.push(`${nav}: origine=${s[0].origin} boîte=${s[0].box}`);
+  out.push(`  CTM e: ${plage('e')}  f: ${plage('f')}  | boîte tuile x: ${plage('tx')} y: ${plage('ty')} | boîte svg x: ${plage('sx')} y: ${plage('sy')}`);
+  out.push(`  centre de la boîte du tracé x: ${plage('px')} y: ${plage('py')}`);
+  out.push(`  au pic: ${pic.tr}`);
+  await ctx.close();
+  return out.join('\n');
+};

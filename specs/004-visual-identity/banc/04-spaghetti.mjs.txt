@@ -1,0 +1,39 @@
+// ---- variante « spaghetti » : arcs concentriques fins, tuiles de 1x1 à 3x3 (inspirée de Spaghetti Turtellini)
+function spaghetti({cols,rows,seed,animate=false}){
+  const r=mulberry32(seed), used=Array.from({length:rows},()=>Array(cols).fill(false)), tiles=[];
+  const free=(x,y,n)=>{ if(x+n>cols||y+n>rows) return false; for(let dy=0;dy<n;dy++)for(let dx=0;dx<n;dx++) if(used[y+dy][x+dx]) return false; return true; };
+  const put=(x,y,n)=>{ for(let dy=0;dy<n;dy++)for(let dx=0;dx<n;dx++) used[y+dy][x+dx]=true; tiles.push({x,y,n}); };
+  for(const [n,want] of [[3,Math.round(cols*rows/16)],[2,Math.round(cols*rows/6)]]){ let got=0; for(let t=0;t<400&&got<want;t++){ const x=Math.floor(r()*cols),y=Math.floor(r()*rows); if(free(x,y,n)){put(x,y,n);got++;} } }
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++) if(!used[y][x]) put(x,y,1);
+  const L=6, g=(v)=>+v.toFixed(3);
+  const fan=(n)=>{let d='';for(let i=1;i<=n*L;i++){const p=n*i/(n*L);d+=`M${g(p)} 0A${g(p)} ${g(p)} 0 0 1 0 ${g(p)}`;}return d;};
+  const half=(n)=>{let d='';for(let i=1;i<=n*L/2;i++){const p=i/L;d+=`M${g(n/2-p)} 0A${g(p)} ${g(p)} 0 0 0 ${g(n/2+p)} 0`;}return d;};
+  const circ=(n)=>{let d='';for(let i=1;i<=n*L/2;i++){const p=i/L;d+=`M${g(n/2-p)} ${g(n/2)}A${g(p)} ${g(p)} 0 1 0 ${g(n/2+p)} ${g(n/2)}A${g(p)} ${g(p)} 0 1 0 ${g(n/2-p)} ${g(n/2)}`;}return d;};
+  const body=tiles.map((t,idx)=>{
+    const {x,y,n}=t, cx=x+n/2, cy=y+n/2, rot=[0,90,180,270][Math.floor(r()*4)], q=r(); let inner='';
+    const arcs=(d,rotate)=>`<path class="sp" d="${d}" transform="rotate(${rotate} ${n/2} ${n/2})"/>`;
+    const mask=(d,rotate)=>`<path class="spm" d="${d}" transform="rotate(${rotate} ${n/2} ${n/2})"/>`;
+    const quarter=`M0 0L${n} 0A${n} ${n} 0 0 1 0 ${n}Z`, halfd=`M0 0A${n/2} ${n/2} 0 0 0 ${n} 0Z`.replace('M0 0A',`M${g(0)} 0A`);
+    const halfDisc=`M0 0L${g(n)} 0A${g(n/2)} ${g(n/2)} 0 0 1 0 0Z`;
+    if(q<0.38) inner=arcs(fan(n),0);
+    else if(q<0.62) inner=arcs(fan(n),0)+mask(quarter,180)+arcs(fan(n),180);
+    else if(q<0.77) inner=arcs(half(n),0);
+    else if(q<0.88) inner=arcs(circ(n),0);
+    else inner=arcs(half(n),0)+mask(halfDisc,180)+arcs(half(n),180);
+    const v=idx%5===0&&n>1?1.4+(idx%7)*0.35:undefined;
+    const cls=`t${animate?' pose':''}${animate&&v!==undefined?' vit':''}`;
+    return `<g class="${cls}" style="--d:${x+y};transform-box:view-box;transform-origin:${cx}px ${cy}px${v!==undefined?`;--v:${g(Math.min(v,3.7))}s`:''}"><g transform="translate(${x} ${y}) rotate(${rot} ${n/2} ${n/2})">${inner}</g></g>`; }).join('');
+  return `<svg viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="m2" width="${cols}" height="${rows}"/>${body}</svg>`; }
+
+const dirs={
+ a:{nom:'A · Crayon rouge',police:'Bricolage Grotesque',fichier:'bricolage-grotesque',poidsTitre:700,
+   clair:{fond:'#f4f6f8',surface:'#ffffff',texte:'#14181f',doux:'#4d5663',accent:'#c8321a',accentTexte:'#ffffff',bord:'#dde2ea',bordForte:'#6b7585',m2:'#e6e9ee',teinte:'#f8e3dd'},
+   sombre:{fond:'#0e1116',surface:'#151a22',texte:'#eef0f3',doux:'#a8afba',accent:'#ff7a59',accentTexte:'#0e1116',bord:'#232a35',bordForte:'#6f7886',m2:'#1c222c',teinte:'#2a1a16'}},
+ b:{nom:'B · Calque viridian',police:'Instrument Sans',fichier:'instrument-sans',poidsTitre:600,
+   clair:{fond:'#f2f5f1',surface:'#ffffff',texte:'#10201c',doux:'#4a5a54',accent:'#0b6e5d',accentTexte:'#ffffff',bord:'#d9e2dc',bordForte:'#6a7b74',m2:'#d6e6de',teinte:'#dcebe4'},
+   sombre:{fond:'#0a1512',surface:'#101d19',texte:'#e8f0ec',doux:'#9fb2aa',accent:'#4fd1b0',accentTexte:'#0a1512',bord:'#1d2e28',bordForte:'#6f8a80',m2:'#13261f',teinte:'#10281f'}},
+ c:{nom:'C · Encre violette',police:'Archivo',fichier:'archivo',poidsTitre:700,
+   clair:{fond:'#f6f4fb',surface:'#ffffff',texte:'#16132a',doux:'#55507a',accent:'#5b3fd6',accentTexte:'#ffffff',bord:'#e2def2',bordForte:'#7a75a0',m2:'#e0d9f6',teinte:'#e3dcf7'},
+   sombre:{fond:'#0f0c1f',surface:'#161230',texte:'#efedfa',doux:'#aaa5cc',accent:'#b4a2ff',accentTexte:'#0f0c1f',bord:'#272150',bordForte:'#7f79b0',m2:'#1b1638',teinte:'#1d1740'}},
+};
+const vars=(t)=>`--fond:${t.fond};--surface:${t.surface};--texte:${t.texte};--doux:${t.doux};--accent:${t.accent};--accent-texte:${t.accentTexte};--bord:${t.bord};--bord-forte:${t.bordForte};--m2:${t.m2};--teinte:${t.teinte};`;

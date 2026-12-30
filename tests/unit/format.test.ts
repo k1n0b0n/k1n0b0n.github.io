@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMonth, formatPeriod } from '../../src/lib/format';
+import { formatMonth } from '../../src/lib/format';
 
 describe('formatMonth', () => {
   it('abrège le mois AAAA-MM à la française', () => {
@@ -28,14 +28,5 @@ describe('formatMonth', () => {
   });
   it('refuse un mois invalide', () => {
     expect(() => formatMonth('2020-13')).toThrow(/invalide/);
-  });
-});
-
-describe('formatPeriod', () => {
-  it('formate une période terminée', () => {
-    expect(formatPeriod('2025-11', '2026-10')).toBe('nov.\u00a02025 – oct.\u00a02026');
-  });
-  it('formate une période en cours', () => {
-    expect(formatPeriod('2025-11')).toBe('depuis nov.\u00a02025');
   });
 });

@@ -14,9 +14,6 @@ export const varianteParDefaut = () => variante(formeDe(FORME_PAR_DEFAUT));
 /** Identifiants des formes tirables au hasard, séparés par des espaces (attribut data-formes). */
 export const formesTirables = (): string => FORMES_RETENUES.map((forme) => forme.id).join(' ');
 
-/** Graine fixe des décorations qui ne dépendent d'aucun titre. */
-export const GRAINE_DECORATION = 20261128;
-
 /** Petit pavage décoratif propre à un titre, pour illustrer une réalisation sans image à publier. */
 export function renderVignette(title: string): string {
   return renderSpaghetti({ cols: 8, rows: 4, seed: seedFrom(title) });

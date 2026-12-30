@@ -25,7 +25,6 @@ export const profileSchema = z.object({
   tagline: nonEmpty.max(240),
   story: nonEmpty.max(320),
   since: year,
-  summary: z.array(nonEmpty).min(1).max(3),
   links: z
     .array(linkSchema)
     .min(1)
@@ -161,6 +160,7 @@ export const offerSchema = z.object({
   }),
   openness: nonEmpty.max(120),
   modes: z.array(nonEmpty).min(1).max(3),
+  /** Évaluée au build : relancer le déploiement une fois la date passée. */
   validUntil: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, 'Date attendue au format AAAA-MM-JJ')

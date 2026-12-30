@@ -22,9 +22,3 @@ export function formatMonth(value: string): string {
   }
   return `${name}\u00a0${year}`;
 }
-
-export function formatPeriod(start: string, end?: string): string {
-  return end === undefined
-    ? `depuis ${formatMonth(start)}`
-    : `${formatMonth(start)} – ${formatMonth(end)}`;
-}

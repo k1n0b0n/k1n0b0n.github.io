@@ -11,7 +11,6 @@ const profile: Profile = {
   tagline: 'Une offre.',
   story: 'Un parcours.',
   since: 2010,
-  summary: ['Un résumé.'],
   links: [
     { label: 'GitHub', url: 'https://github.com/exemple' },
     { label: 'Profil LinkedIn', url: 'https://www.linkedin.com/in/exemple/' },

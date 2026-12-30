@@ -98,7 +98,10 @@ Pas de formulaire : un lien `mailto:` et l'adresse en clair. Utiliser un **alias
 domaine à toi (par exemple `contact@kobbo.fr`), redirigé vers la vraie boîte et remplaçable si
 le spam devient gênant.
 
-Le bouton « Proposer une mission » ouvre un message déjà rédigé (objet et canevas de
+L'ouverture aux missions peut porter une date de fin (`validUntil` dans `offer.yaml`). Elle est évaluée au
+build : une fois la date passée, relancer le workflow à la main (_Run workflow_) pour masquer la phrase.
+
+Le bouton « Contactez-moi » ouvre un message déjà rédigé (objet et canevas de
 `src/content/contact.yaml`). Offre, services, réalisations et canevas se modifient dans
 `src/content/{offer,services,achievements,contact}.yaml` : aucun fait, chiffre ni client ne doit
 y figurer sans avoir été vérifié (les clients sous confidentialité ne sont jamais nommés).

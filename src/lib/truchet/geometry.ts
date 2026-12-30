@@ -1,5 +1,5 @@
-// Géométrie des pièces : sommets, points de raccord sur la bordure, accords de Bézier, faces à deux tons
-// et polygones de découpe. Port du banc d'essai (specs/004-visual-identity/banc/).
+// Géométrie des pièces : sommets, points de raccord sur la bordure, accords de Bézier, faces à deux
+// tons. Port du banc d'essai (specs/004-visual-identity/banc/).
 import { SIDES, type Kind } from './forms';
 
 export const S3 = Math.sqrt(3);
@@ -147,22 +147,3 @@ export function tonsDeBordure(P: Geometrie, mt: readonly number[], c0: number): 
   }
   return tons;
 }
-
-/** Polygone de découpe d'une pièce (légèrement agrandi pour ne laisser aucun jour entre voisines). */
-export function polygoneDeDecoupe(kind: Kind, up: boolean): string {
-  const inflation = 1.03;
-  const demi = kind === 'carre' ? 0.5 : 1;
-  const P = geo(kind, 1, up);
-  return P.V.map(
-    ([x, y]) =>
-      `${arrondi(50 + ((x * inflation) / demi) * 50)}% ${arrondi(50 + ((y * inflation) / demi) * 50)}%`,
-  ).join(',');
-}
-
-/** Classes de découpe des pièces : `k-carre`, `k-hexa`, `k-up` et `k-down`. */
-export const CLASSES_DE_DECOUPE: readonly { classe: string; kind: Kind; up: boolean }[] = [
-  { classe: 'k-carre', kind: 'carre', up: true },
-  { classe: 'k-hexa', kind: 'hexa', up: true },
-  { classe: 'k-up', kind: 'tri', up: true },
-  { classe: 'k-down', kind: 'tri', up: false },
-];

@@ -2,13 +2,12 @@
 
 **Spec**: [../spec.md](../spec.md) (FR-013, FR-015, FR-022, SC-005)
 
-Valeurs de départ (direction « calque viridian ») ; la valeur finale de chaque jeton est celle qui passe `scripts/check-contrast.mjs`, jamais l'inverse (aucun seuil n'est assoupli).
+Valeurs de départ (direction « calque viridian ») ; la valeur finale de chaque jeton est celle qui passe `scripts/check-contrast.mjs`, jamais l'inverse (aucun seuil n'est assoupli). Le jeton `surface-haute`, jamais utilisé, a été retiré le 2026-12-30.
 
 | Jeton | Clair | Sombre |
 |---|---|---|
 | `fond` | `#f2f5f1` | `#0a1512` |
 | `surface` | `#ffffff` | `#101d19` |
-| `surface-haute` | `#e6ede8` | `#17261f` |
 | `texte` | `#10201c` | `#e8f0ec` |
 | `texte-doux` | `#4a5a54` | `#9fb2aa` |
 | `accent` | `#0b6e5d` | `#4fd1b0` |
@@ -23,7 +22,7 @@ Valeurs de départ (direction « calque viridian ») ; la valeur finale de chaqu
 
 ## Paires contrôlées (premier plan, arrière-plan, seuil)
 
-Existantes, inchangées : `texte/fond`, `texte/surface`, `texte/surface-haute`, `texte-doux/fond`, `texte-doux/surface`, `texte-doux/surface-haute`, `accent/fond`, `accent/surface`, `accent-texte/accent` (4,5 chacune) ; `focus/fond`, `focus/surface`, `bordure-forte/fond`, `bordure-forte/surface` (3).
+Existantes, inchangées : `texte/fond`, `texte/surface`, `texte-doux/fond`, `texte-doux/surface`, `accent/fond`, `accent/surface`, `accent-texte/accent` (4,5 chacune) ; `focus/fond`, `focus/surface`, `bordure-forte/fond`, `bordure-forte/surface` (3).
 
 Ajoutées : `texte/teinte`, `texte-doux/teinte`, `accent/teinte` (4,5) ; `focus/teinte`, `bordure-forte/teinte`, `focus-sur-accent/accent` (3).
 

@@ -31,7 +31,6 @@ const profile = {
   tagline: 'Des produits web durables.',
   story: 'Un parcours.',
   since: 2010,
-  summary: ['Un paragraphe.'],
   links: [link, linkedin],
 };
 
@@ -53,12 +52,6 @@ describe('Profile', () => {
     expect(profileSchema.safeParse({ ...profile, story: 'x'.repeat(321) }).success).toBe(false);
     expect(profileSchema.safeParse({ ...profile, story: 'x'.repeat(320) }).success).toBe(true);
     expect(profileSchema.safeParse({ ...profile, story: '' }).success).toBe(false);
-  });
-  it('exige de 1 à 3 paragraphes de résumé', () => {
-    expect(profileSchema.safeParse({ ...profile, summary: [] }).success).toBe(false);
-    expect(profileSchema.safeParse({ ...profile, summary: ['a', 'b', 'c', 'd'] }).success).toBe(
-      false,
-    );
   });
   it('exige au moins un lien', () => {
     expect(profileSchema.safeParse({ ...profile, links: [] }).success).toBe(false);

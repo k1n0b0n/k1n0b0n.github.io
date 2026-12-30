@@ -33,10 +33,8 @@ const ratio = (a, b) => {
 const pairs = [
   ['texte', 'fond', 4.5],
   ['texte', 'surface', 4.5],
-  ['texte', 'surface-haute', 4.5],
   ['texte-doux', 'fond', 4.5],
   ['texte-doux', 'surface', 4.5],
-  ['texte-doux', 'surface-haute', 4.5],
   ['accent', 'fond', 4.5],
   ['accent', 'surface', 4.5],
   ['accent-texte', 'accent', 4.5],

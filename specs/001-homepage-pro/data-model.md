@@ -13,7 +13,7 @@ de session, aucune transition d'état.
 | `title` | texte | non vide ; titre professionnel affiché |
 | `location` | texte | non vide |
 | `tagline` | texte | non vide, ≤ 200 caractères |
-| `summary` | liste de textes | 1 à 3 paragraphes courts |
+| `summary` | liste de textes | 1 à 3 paragraphes courts ; retiré le 2026-12-30, plus affiché depuis la spec 002 |
 | `links` | liste de `Link` | au moins un lien ; URL en `https://` ; aucun lien ne doit révéler l'identité réelle |
 
 **Link** : `label` (texte non vide), `url` (URL `https`). Le téléphone et le nom réel n'existent pas

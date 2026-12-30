@@ -2,7 +2,7 @@
 // fragment HTML servi par le site. Port du banc d'essai (specs/004-visual-identity/banc/), avec vingt
 // pièces qui pivotent à l'arrivée. Entièrement déterministe : même forme, même sortie.
 import { gzipSync } from 'node:zlib';
-import { FORMES_RETENUES, SIDES, rotationDe, type FormeDef } from './forms';
+import { SIDES, rotationDe, type FormeDef } from './forms';
 import { S3, arrondi, at, faces, geo, type Face } from './geometry';
 import { estVivante, randomMatching, tirerVivante } from './matching';
 import { mulberry32 } from './prng';
@@ -128,9 +128,6 @@ export function variante(forme: FormeDef): Variante {
   cacheVariantes.set(forme.id, resultat);
   return resultat;
 }
-
-/** Variantes émises au build, dans l'ordre des formes retenues. */
-export const variantesRetenues = (): Variante[] => FORMES_RETENUES.map((forme) => variante(forme));
 
 /** Construit une variante sans passer par le cache (les tests comparent deux constructions). */
 export function construire(forme: FormeDef): Variante {

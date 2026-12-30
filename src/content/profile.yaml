@@ -16,10 +16,6 @@ kinobo:
   since: 2010
   tagline: 'Concepteur d’applications web durables et basées sur le métier, depuis 2010.'
   story: 'Ingénieur diplômé d’une grande école, j’ai mis mes compétences au service de nombreux projets : en agence de communication d’abord, chez un éditeur de logiciel ensuite, puis comme indépendant.'
-  summary:
-    - Plus de quinze ans de développement fullstack et une formation d’ingénieur. À l’aise sur le frontend Vue.js et TypeScript comme sur le backend PHP, avec Laravel et Symfony.
-    - Je préfère reprendre et faire évoluer l’existant plutôt que tout réécrire, partir des besoins des utilisateurs et construire pour durer, avec des revues de code, de l’analyse statique et des tests.
-    - J’intègre l’assistance par IA au quotidien, cadrée par des règles d’architecture et des contrôles automatiques, avec une relecture humaine.
   links:
     - label: GitHub
       url: https://github.com/k1n0b0n

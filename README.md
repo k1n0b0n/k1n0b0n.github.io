@@ -86,6 +86,7 @@ nulle part : le nom de famille complet, un numéro de téléphone, une adresse p
 
 - La liste des termes interdits n'est **jamais versionnée** : fichier local `.identity-denylist`
   (ignoré par git, un terme par ligne) et secret GitHub Actions `IDENTITY_DENYLIST`.
+- Les noms des clients sous confidentialité vont dans cette même liste, en local et dans le secret.
 - `scripts/check-identity.mjs` les cherche dans `dist/` (contenu, noms de fichiers, métadonnées
   d'images) et détecte aussi les numéros de téléphone. En CI, une liste absente ou vide fait échouer.
 - L'identifiant GitHub `k1n0b0n` et les adresses de dépôts ne changent pas ; les commits utilisent

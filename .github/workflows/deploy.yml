@@ -9,8 +9,9 @@ on:
 permissions:
   contents: read
 
+# Un groupe par branche ou PR : une PR ne peut pas annuler un déploiement de main en attente.
 concurrency:
-  group: pages
+  group: verifier-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -41,6 +42,10 @@ jobs:
     needs: check
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    # Un seul déploiement à la fois, quelle que soit la branche.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write

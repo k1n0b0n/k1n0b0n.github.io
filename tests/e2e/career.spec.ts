@@ -1,4 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 test.describe('Expertise et parcours (US3)', () => {
@@ -83,23 +82,6 @@ test.describe('Expertise et parcours (US3)', () => {
       await expect(item.locator('[data-testid="achievement-need"]')).not.toBeEmpty();
       await expect(item.locator('[data-testid="achievement-action"]')).not.toBeEmpty();
       await expect(item.locator('[data-motif]')).toHaveAttribute('aria-hidden', 'true');
-    }
-  });
-
-  test('ne nomme aucun client sous confidentialité (liste locale facultative)', async ({
-    page,
-  }) => {
-    await page.goto('/');
-    const text = (await page.locator('#realisations').innerText()).toLowerCase();
-    const file = '.client-denylist';
-    const names = existsSync(file)
-      ? readFileSync(file, 'utf8')
-          .split('\n')
-          .map((line) => line.trim().toLowerCase())
-          .filter(Boolean)
-      : [];
-    for (const name of names) {
-      expect(text).not.toContain(name);
     }
   });
 

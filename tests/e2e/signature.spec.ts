@@ -234,20 +234,16 @@ test.describe('Signature visuelle (US3)', () => {
   });
 
   // Un zoom à 200 % rend la fenêtre deux fois plus étroite en pixels CSS (méthode de accessibility.spec.ts).
-  // L'espacement du texte modifié est appliqué jusqu'à 640 px, comme le test existant : l'en-tête
-  // (navigation dès 48 rem, spec 002) ne le supporte pas à 768 px, limite connue consignée dans la déclaration.
   for (const largeur of [320, 640, 768, 1280, 1920]) {
     test(`aucun débordement horizontal à ${largeur} px (zoom 200 % compris), espacement du texte modifié et titre très long`, async ({
       page,
     }) => {
       await page.setViewportSize({ width: largeur, height: 900 });
       await page.goto('/');
-      if (largeur <= 640) {
-        await page.addStyleTag({
-          content:
-            '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}',
-        });
-      }
+      await page.addStyleTag({
+        content:
+          '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}',
+      });
       await page.evaluate(() => {
         const titre = document.querySelector('#services .section__titre');
         if (titre) titre.textContent = 'Anticonstitutionnellement et intergouvernementalement';

@@ -162,7 +162,7 @@ désactivé ; tout le contenu reste présent et lisible (SC-004, SC-005).
   la lecture du titre, de l'accroche ni des actions. Son emplacement MUST être conçu pour qu'un motif
   dynamique puisse le remplacer plus tard sans modifier la mise en page.
 - **FR-003**: Le site MUST afficher un en-tête fixe, visible à toute position de défilement, sur
-  mobile comme sur ordinateur. Il contient toujours le nom et l'action de contact ; à partir de 48 rem
+  mobile comme sur ordinateur. Il contient toujours le nom et l'action de contact ; à partir de 64 rem (48 rem avant le 2026-12-30)
   de large, il contient aussi la navigation par sections. Sous cette largeur, les sections
   s'atteignent par défilement et par le lien d'évitement. Aucune navigation ne dépend de JavaScript.
 - **FR-004**: Le site MUST adopter une hiérarchie typographique et un rythme d'espacement cohérents

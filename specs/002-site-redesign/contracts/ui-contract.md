@@ -25,7 +25,7 @@ Repères de la page : un `<header>`, un `<nav aria-label>`, un `<main>`, un `<fo
 
 ## En-tête fixe
 
-- Contient la marque, la navigation par ancres (masquée sous 48 rem) et le bouton de contact `mailto:`.
+- Contient la marque, la navigation par ancres (masquée sous 64 rem ; 48 rem avant le 2026-12-30) et le bouton de contact `mailto:`.
 - Le bouton de contact est visible à toute position de défilement et à toute largeur.
 - `html { scroll-padding-top }` égal à la hauteur de l'en-tête : ni ancre ni focus ne passent dessous.
 - Lien d'évitement vers `#contenu`, premier élément focalisable.

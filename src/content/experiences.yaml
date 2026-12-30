@@ -54,3 +54,10 @@ bobelweb:
   end: 2020-02
   summary: 'J’ai créé un produit SaaS avec ses futurs utilisateurs, de l’API au frontend, puis encadré des développeurs juniors et des alternants.'
   technologies: [AngularJS, Laravel, Algolia]
+moonda:
+  role: Ingénieur logiciel
+  organization: MOONDA, Bordeaux
+  start: 2010-06
+  end: 2013-05
+  summary: 'J’ai développé des applications interactives pour de grands écrans tactiles, installées lors de festivals et de séminaires, ainsi que des modules interactifs pour le web.'
+  technologies: [Flash, ActionScript 3]

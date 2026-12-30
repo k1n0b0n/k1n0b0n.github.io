@@ -1,41 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { parse } from 'yaml';
 
 const SECTIONS = ['services', 'realisations', 'expertise', 'methode', 'parcours', 'projets'];
-const TEXTE_DE_DEPART = JSON.parse(
-  readFileSync('specs/004-visual-identity/revue/texte-depart.json', 'utf8'),
-) as Record<string, { titre: string; header: string; main: string; footer: string }>;
-
-/**
- * Seuls changements de texte autorisés par la spec (FR-021, US4 : les déclarations disent ce que fait le
- * site) : la date et la méthode d'évaluation, les limites ajoutées et les trois lignes ajoutées à la
- * liste « Ce que ce site s'impose ». Tout autre écart de texte fait échouer le test.
- */
-const declaration = (
-  parse(readFileSync('src/content/declaration.yaml', 'utf8')) as {
-    declaration: { method: string; limits: string[] };
-  }
-).declaration;
-const ANCIENNE_METHODE =
-  'Auto-évaluation en cours, avec des contrôles automatiques et une revue manuelle.';
-const LIGNES_AJOUTEES_RGESN = [
-  'Un seul petit script (1 Ko au plus), réservé au pavage décoratif de l’accueil : il n’affiche aucun contenu et la navigation n’en dépend pas.',
-  'Du mouvement seulement à l’arrivée (moins de 5 secondes), puis quand le visiteur agit ; aucune animation avec « réduire les animations ».',
-  'Mesuré : 97 Ko et 8 requêtes au plus, forme la plus lourde du pavage comprise ; aucune tâche longue après l’arrivée du pavage, clic traité en moins de 100 ms (processeur ralenti quatre fois).',
-];
-const sansChangementsAutorises = (chemin: string, main: string) => {
-  if (chemin !== '/accessibilite/' && chemin !== '/ecoconception/') return main;
-  const retires = [
-    ...declaration.limits.slice(1),
-    ...(chemin === '/ecoconception/' ? LIGNES_AJOUTEES_RGESN : []),
-  ];
-  return retires
-    .reduce((texte, morceau) => texte.replace(morceau, ''), main)
-    .replace(declaration.method, ANCIENNE_METHODE)
-    .replace('30 novembre 2026', '28 novembre 2026');
-};
-
 const boite = (page: Page, selecteur: string) =>
   page.evaluate((s) => {
     const element = document.querySelector(s)?.getBoundingClientRect();
@@ -274,29 +239,6 @@ test.describe('Signature visuelle (US3)', () => {
       expect(identite.fond).toBe('rgb(242, 245, 241)');
       expect(identite.police).toContain('Instrument Sans');
       expect(identite.animations).toBe(0);
-    });
-  }
-
-  for (const [chemin, attendu] of Object.entries(TEXTE_DE_DEPART)) {
-    test(`le texte visible de ${chemin} est identique à celui d’avant le travail (FR-018, SC-008)`, async ({
-      page,
-    }) => {
-      await page.goto(chemin);
-      const texte = await page.evaluate(() => {
-        const norm = (el: Element) => {
-          const copie = el.cloneNode(true) as Element;
-          copie.querySelectorAll('[data-motif], script, style').forEach((n) => n.remove());
-          return (copie.textContent ?? '').replace(/\s+/g, ' ').trim();
-        };
-        const get = (s: string) => [...document.querySelectorAll(s)].map(norm).join(' | ');
-        return {
-          titre: document.title,
-          header: get('header'),
-          main: get('main'),
-          footer: get('footer'),
-        };
-      });
-      expect({ ...texte, main: sansChangementsAutorises(chemin, texte.main) }).toEqual(attendu);
     });
   }
 

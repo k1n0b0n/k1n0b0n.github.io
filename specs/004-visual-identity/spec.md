@@ -190,7 +190,7 @@ Le design ne coûte rien aux engagements du site : budget de chargement, accessi
 - **Titres de section** (précisé à l'implémentation) : le glyphe de titre est un triangle puis un quart de disque en `clip-path` (comme la maquette validée), non un masque ; la colonne des titres fait 16 rem et les titres de section vont jusqu'à 2,25 rem, pour qu'aucun mot ne se coupe.
 - **Images** : seules des vignettes générées illustrent les réalisations ; de vraies captures clients ne sont pas requises.
 - **Contenu** : aucun texte, aucune section ni aucun ordre de sections ne change ; l'identité du site (nom public, liens) est inchangée.
-- **Note de départ** : la note « distinctif et professionnel » est mesurée avant le travail avec le même protocole qu'après. Le texte visible des quatre pages est aussi enregistré avant le travail, pour vérifier FR-018 et SC-008 (0 différence rédactionnelle).
+- **Note de départ** : la note « distinctif et professionnel » est mesurée avant le travail avec le même protocole qu'après. Le texte visible des quatre pages est aussi enregistré avant le travail, pour vérifier FR-018 et SC-008 (0 différence rédactionnelle). Contrôle fait à la livraison (2026-11-30), puis retiré des tests le 2026-12-30 : il aurait bloqué toute évolution ultérieure des textes.
 - **Hors périmètre** : réécriture des textes, nouvelles sections ou fonctionnalités, images de stock ou produites par un service externe, bascule manuelle de thème.
 
 ## Dépendances

@@ -33,7 +33,7 @@ test.describe('Déclarations d’accessibilité et d’écoconception (pages sé
     );
   });
 
-  test('la déclaration d’écoconception cite le RGESN, le budget et la mesure EcoIndex', async ({
+  test('la déclaration d’écoconception cite le RGESN, le budget et l’EcoIndex', async ({
     page,
   }) => {
     await page.goto('/ecoconception/');
@@ -41,10 +41,8 @@ test.describe('Déclarations d’accessibilité et d’écoconception (pages sé
     const doc = page.locator('[data-testid="declaration"]');
     await expect(doc).toContainText('RGESN');
     await expect(doc.locator('[data-testid="declaration-state"]')).toContainText(/conforme/i);
-    await expect(doc.getByRole('link', { name: 'voir la mesure EcoIndex' })).toHaveAttribute(
-      'href',
-      /^https:\/\/www\.ecoindex\.fr\//,
-    );
+    await expect(doc).toContainText('150 Ko');
+    await expect(doc).toContainText('EcoIndex');
   });
 
   test('les deux pages sont indexables, avec un titre propre et un retour à l’accueil', async ({

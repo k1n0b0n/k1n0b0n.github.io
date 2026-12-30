@@ -63,8 +63,9 @@ séparément pour les thèmes clair et sombre (`prefers-color-scheme`, sans basc
 - `scripts/check-budget.mjs` vérifie le budget de la page d'accueil : 150 Ko, 10 requêtes, aucun
   tiers, une police.
 - Le site vise le RGAA niveau AA et le RGESN. La déclaration d'accessibilité et de sobriété est dans
-  `src/content/declaration.yaml` et s'affiche dans les pages `/accessibilite/` et `/ecoconception/`, liées depuis le pied de page : ses états ne passent à `total`
-  qu'après la revue manuelle (clavier, lecteur d'écran, 200 %, contraste forcé).
+  `src/content/declaration.yaml` et s'affiche dans les pages `/accessibilite/` et `/ecoconception/`, liées depuis le pied de page : le RGAA reste à
+  `none` (« non conforme ») tant qu'aucun audit complet n'a été mené, comme le référentiel le demande, et un état ne
+  passe à `total` qu'après la revue manuelle (clavier, lecteur d'écran, 200 %, contraste forcé).
 - Le pavage de l'accueil est généré au build par `src/lib/truchet/` (graines fixes, dix formes : carré,
   hexagone, triangle). La page n'embarque que l'hexagone à 2 sections ; les neuf autres sont des fichiers
   statiques `dist/motif/<forme>.html`, dont **un seul** est chargé, tiré au hasard à chaque affichage.

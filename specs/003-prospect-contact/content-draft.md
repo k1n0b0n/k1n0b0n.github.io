@@ -52,7 +52,7 @@ Rédigé à partir du CV, des dépôts publics et de `research.md` (D6, D7). Auc
    - Résultat : « Un projet open source dont le code est consultable. » **? ajoutez l'adresse d'une démo en ligne si elle existe**
    - Preuve : « Voir le code sur GitHub » → https://github.com/k1n0b0n/balise
 
-Autres candidats tirés du CV, si vous préférez : application de suivi d'une flotte d'objets connectés en temps réel (NDA), carte de suivi de coursiers, référentiel de contacts avec recherche tolérante aux fautes de frappe, pratique de l'UX installée dans une équipe de développeurs (le client a recruté un spécialiste).
+Autres candidats tirés du CV, si vous préférez : application de suivi d'une flotte d'objets connectés en temps réel, carte de suivi de coursiers, référentiel de contacts avec recherche tolérante aux fautes de frappe, pratique de l'UX installée dans une équipe de développeurs (le client a recruté un spécialiste).
 
 ## 5. Projets et contributions (`open-source.yaml`, une phrase propre à chacun)
 
